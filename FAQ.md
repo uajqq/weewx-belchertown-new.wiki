@@ -74,4 +74,4 @@
 * A: `sudo weectl extension uninstall Belchertown`
 ---
 * Q: Why is Belchertown so slow after upgrading to weewx v5 ?
-* A: [See above.](#database)
+* A: [See this discussion](https://github.com/uajqq/weewx-belchertown-new/wiki/Database-schema)
