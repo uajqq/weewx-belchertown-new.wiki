@@ -1,4 +1,4 @@
-### You must be running weewx 4.0 or newer!
+Note: You must be running weewx 4.0 or newer!
 
 ---
 
