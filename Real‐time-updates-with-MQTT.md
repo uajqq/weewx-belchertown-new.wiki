@@ -1,0 +1,37 @@
+MQTT is a publish / subscribe system. Mostly used for IoT devices, but it works great for a live weather website. 
+
+MQTT Websockets allows websites such as this to connect to the MQTT broker to subscribe to a topic and get updates. 
+
+You will need to use an MQTT broker (aka server) to publish your data to. You can install your own broker pretty easily, or use a public one (some free, some paid). 
+
+Your weewx server will **publish** it's weather data to a broker (using the [weewx-mqtt](https://github.com/weewx/weewx/wiki/mqtt) extension) and visitors to your website will **subscribe** to those updates using MQTT Websockets built in to this skin. When data is published the subscribers get that data immediately by way of the website updating without reloading. 
+
+With the [`weewx-mqtt` extension](https://github.com/weewx/weewx/wiki/mqtt) installed, everytime weewx generates a LOOP it'll automatically publish that data to MQTT which will update your website in real time. Once ARCHIVE is published, your website will reload the forecast data, earthquake data and graphs automatically.
+
+A sample `weewx-MQTT` extension config is below. Update the `server_url`, `topic`, and `unit_system` to suit your needs. Keep `binding` as archive and loop. Remove the tls section if your broker is not using SSL/TLS. Update the `unit_system` if needed.
+
+```
+    [[MQTT]]
+        server_url = mqtt://username:password@mqtt.hostname:port/
+        topic = the/topic/to/publish/to
+        unit_system = US
+        binding = archive, loop
+        aggregation = aggregate
+        [[[tls]]]
+            tls_version = tlsv1
+            ca_certs = /etc/ssl/certs/ca-certificates.crt
+```
+
+**Note: I did not write the MQTT extension, so please direct any questions or problems about it to the [user forums](https://groups.google.com/forum/#!forum/weewx-user).**
+
+### MQTT Brokers
+
+#### Install your own MQTT Broker
+If you want to run your own MQTT broker, you can set one up on your own server. For now, you'll have to Google a bit to find out how to do that. Up-to-date tutorial hopefully coming soon!
+
+#### Use a Public Broker
+These public brokers have been tested as working with MQTT and Websockets. If you have others to add the to the list, let me know.
+
+* [HiveMQ Public Broker](http://www.mqtt-dashboard.com)
+* [test.mosquitto.org](http://test.mosquitto.org)
+* [You can also try some from this list](https://github.com/mqtt/mqtt.github.io/wiki/public_brokers)
