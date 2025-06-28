@@ -13,7 +13,7 @@ A sample `weewx-MQTT` extension config is below. Update the `server_url`, `topic
 ```
     [[MQTT]]
         server_url = mqtt://username:password@mqtt.hostname:port/
-        topic = the/topic/to/publish/to
+        topic = weather
         unit_system = US
         binding = archive, loop
         aggregation = aggregate
@@ -27,7 +27,7 @@ A sample `weewx-MQTT` extension config is below. Update the `server_url`, `topic
 ### MQTT Brokers
 
 #### Install your own MQTT Broker
-If you want to run your own MQTT broker, you can set one up on your own server. For now, you'll have to Google a bit to find out how to do that. Up-to-date tutorial hopefully coming soon!
+If you want to run your own MQTT broker, you can set one up on your own server. A good online tutorial can be found [here](https://medium.com/gravio-edge-iot-platform/how-to-set-up-a-mosquitto-mqtt-broker-securely-using-client-certificates-82b2aaaef9c8).
 
 #### Use a Public Broker
 These public brokers have been tested as working with MQTT and Websockets. If you have others to add the to the list, let me know.
