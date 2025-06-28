@@ -8,17 +8,39 @@ Proper formatting of dates and times displayed by the Belchertown skin relies up
 
 Measurement system units used to display observation data (*e.g.* <sup>o</sup>C *vs.* <sup>o</sup>F) are changed by adding entries to weewx.conf in the same way it is done for most WeeWX skins.
 
-More detail on how to localize the Belchertown skin follows:
+## Translating the Skin
 
-## Translating the Skin ##
+The skin uses the "default labels" for every text and title on the page. This allows you to translate, or simply just change the words to something else easily. You can either edit the `[Labels]` `[[Generic]]` section within skin.conf, or (**preferred**) **copy** these labels to your `[Belchertown]` skin settings within weewx.conf's. If you edit them within skin.conf, your **changes will be lost on upgrades**. Here is a sample weewx.conf config:
 
-The skin uses variable labels set to default values for virtually every text item and title on the generated web pages. This allows you to translate, or change, the words within the skin easily. You can either edit the variables listed in the `[Labels]` `[[Generic]]` section within skin.conf or, (the preferred method) **copy** these to weewx.conf's `[[[Labels]]]` `[[[[Generic]]]]` stanza and edit them there. If you edit them within skin.conf, your **changes will be lost on upgrades**. 
+```
+    [[Belchertown]]
+        skin = Belchertown
+        HTML_ROOT = belchertown
+        [[[Extras]]]
+            forecast_enabled = 1
+            ... other Extras options here ...
+        [[[Labels]]]
+            [[[[Generic]]]]
+                home_page_header = "Belchertown Weather Conditions"
+                twitter_owner = PatOBrienPhoto
+                twitter_hashtags = "PWS #weewx #weather #wx"
+                rain = My Custom Rain Label
+                graphs_page_day_button = Today
+```
 
-##  Date and Time Formatting for Your Locale ##
+## A Note About Date and Time Formatting in Your Locale
 
-Starting with version 0.9 of the skin virtually all date and time formats are managed by Javascript using the [moment.js](https://momentjs.com/docs/#/parsing/string-format/) library. You can read the thoughts, comments and commits of the skin's author [here](https://github.com/uajqq/weewx-belchertown-new/issues/56). Moment.js formats the date and time a lot more elegantly than Python. There are so many areas in this skin that use date and time that the author has chosen to let moment.js format these automatically based on the locale and timezone setting on the server running WeeWX. The downside is in order to change the way moment.js formats an item, you'll need to manually edit skins/Belchertown/js/belchertown.js.tmpl to make those updates.
+You can modify the moment.js string formats using the skin.conf Labels section and look for the moment.js section beneath. For a list of all string formats that moment.js can use, check https://momentjs.com/docs/#/parsing/string-format/
 
-If you notice date, time or timezone formatting that looks wrong, check to see what the system locale is set for on the computer running WeeWX. On most Linux systems you simply issue the `locale` command to do this. On Windows 10 machines, you can [check](https://www.isunshare.com/windows-10/change-system-locale-in-windows-10.html) the system locale in the Control Panel.  If necessary, please set the proper locale and timezone on your WeeWX server, and restart your server.
+If you notice that there are date, time and timezone formatting that looks wrong for your locale, you can set the proper locale and timezone on your weewx server, and restart your server, or don't use moment.js locale aware string formats and use a manual definition instead. For example if you want `Wednesday 15 May 20:25` you would use this formatting: `dddd DD MMM HH:mm`. 
+
+Explanation (this comes right from the moment.js documentation):
+
+* `dddd` gives you full day name, like Saturday. `ddd` would give you short day name like Sat
+* `DD` would give you the day's date as a number with a leading 0, like 05. If you want just 5 it would be `D`
+* `MMM` gives you the short name of the month like "Jan". If you want "January" it'd be `MMMM`
+* `HH` is the hour in 24 hour format with a leading 0, like 02. If you don't want the leading 0 it would be `H`.
+* `mm` is the minute with a leading 0, like 08. If you don't want the leading 0, use `m`.
 
 ## Measurement System Units ##
 
