@@ -14,6 +14,11 @@ sudo weectl extension install weewx-belchertown-x.x.tar.gz
 
 4) Tailor the skin to meet your needs using the [custom option variables. There's a lot of them](https://github.com/poblabs/weewx-belchertown#skin-options).
 
+
+These settings need to be enabled in order for the skin to work. Within `weewx.conf`, under `[Station]` make sure you have: 
+* `latitude` - used for forecasting and earthquake data
+* `longitude` - used for forecasting and earthquake data
+
 5) [Restart weewx](https://weewx.com/docs/5.1/quickstarts/pip/#run-weewxd).
 
 6) Wait for an archive period, or run `sudo weectl report run` to force an update.
