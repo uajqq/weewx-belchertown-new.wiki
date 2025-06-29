@@ -936,7 +936,7 @@ To create the wind rose, use this in your graphs.conf:
 
 ---
 
-### Hays Chart
+#### Hays Chart
 
 ```
 [[exampleChart]]
@@ -965,7 +965,7 @@ The `yAxis_softMax` allows you to specify a soft max for the yAxis if you want a
 
 ---
 
-### AQI chart
+#### AQI chart
 
 ```
 [[exampleChart]]
