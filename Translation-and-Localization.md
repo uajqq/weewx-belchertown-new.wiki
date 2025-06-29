@@ -32,7 +32,7 @@ The skin uses the "default labels" for every text and title on the page. This al
 
 You can modify the moment.js string formats using the skin.conf Labels section and look for the moment.js section beneath. For a list of all string formats that moment.js can use, check https://momentjs.com/docs/#/parsing/string-format/
 
-If you notice that there are date, time and timezone formatting that looks wrong for your locale, you can set the proper locale and timezone on your weewx server, and restart your server, or don't use moment.js locale aware string formats and use a manual definition instead. For example if you want `Wednesday 15 May 20:25` you would use this formatting: `dddd DD MMM HH:mm`. 
+If you notice that there are date, time and timezone formatting that looks wrong for your locale, you can set the proper locale and timezone on your WeeWx server, and restart your server, or don't use moment.js locale aware string formats and use a manual definition instead. For example if you want `Wednesday 15 May 20:25` you would use this formatting: `dddd DD MMM HH:mm`. 
 
 Explanation (this comes right from the moment.js documentation):
 
@@ -44,7 +44,7 @@ Explanation (this comes right from the moment.js documentation):
 
 ## Measurement System Units ##
 
-Measurement system units for observation values displayed by the Belchertown skin (*e.g.* <sup>o</sup>C *vs.* <sup>o</sup>F) are controlled by entries in the `[StdReport]` stanza of weewx.conf. A description of how to change those units to reflect the weewx user's desired display is [well documented](http://weewx.com/docs/customizing.htm#how_to_change_units "Changing Units") in the WeeWX Customization Guide.
+Measurement system units for observation values displayed by the Belchertown skin (*e.g.* <sup>o</sup>C *vs.* <sup>o</sup>F) are controlled by entries in the `[StdReport]` stanza of weewx.conf. A description of how to change those units to reflect the WeeWx user's desired display is [well documented](http://weewx.com/docs/customizing.htm#how_to_change_units "Changing Units") in the WeeWX Customization Guide.
 
 Please note: setting the units used in the WeeWX database does **NOT** impact units used to show observation values. As described [here](http://weewx.com/docs/usersguide.htm#StdConvert "WeeWX User's Guide - StdConvert") in the WeeWX Users Guide, changes to the `[StdConvert]` WeeWX service has nothing to do with what units are displayed in plots or files.
 

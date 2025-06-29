@@ -27,7 +27,7 @@
 ```
 ---
 * Q: My NOAA reports are blank.
-* A: If this is right after you installed the skin, give weewx an archive interval (or two, or three...) in order to populate this data
+* A: If this is right after you installed the skin, give WeeWx an archive interval (or two, or three...) in order to populate this data
 ---
 * Q: I see errors like these:
     * `No such file or directory '/home/weewx/skins/Belchertown/about.inc'` 
@@ -35,7 +35,7 @@
 * A: You probably skipped the step [Creating About Page and Records Page](https://github.com/poblabs/weewx-belchertown#creating-about-page-and-records-page). Please give that a try. 
 ---
 * Q: Do I have to use MQTT?
-* A: Nope! If you disable the MQTT option, then weewx will still create a website for you, it just will be done on the archive interval. weewx will still generate these pages for you if you have MQTT enabled, the benefit is that you do not have to reload the website. 
+* A: Nope! If you disable the MQTT option, then WeeWx will still create a website for you, it just will be done on the archive interval. WeeWx will still generate these pages for you if you have MQTT enabled, the benefit is that you do not have to reload the website. 
 ---
 * Q: What MQTT broker should I use?
 * A: If you want to use a free one, there are a number of them out there and they all have different limitations. Check their terms to make sure it will suite your needs. Otherwise, you can install and run your own broker. 
@@ -68,10 +68,10 @@
 * A: Check your system log file. You should see the skin output something along the lines of "New forecast file downloaded" or "New earthquake file downloaded". It will also display errors and what the error was if there was a failure. 
 ---
 * Q: How come I'm seeing `NAN` in some areas?
-* A: This is because weewx hasn't gathered enough data from your station yet. Give it a few more archive intervals. 
+* A: This is because WeeWx hasn't gathered enough data from your station yet. Give it a few more archive intervals. 
 ---
 * Q: How do I uninstall this skin?
 * A: `sudo weectl extension uninstall Belchertown`
 ---
-* Q: Why is Belchertown so slow after upgrading to weewx v5 ?
+* Q: Why is Belchertown so slow after upgrading to WeeWx v5 ?
 * A: [See this discussion](https://github.com/uajqq/weewx-belchertown-new/wiki/Database-schema)

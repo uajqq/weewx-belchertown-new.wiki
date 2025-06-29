@@ -1,4 +1,4 @@
-Note: You must be running weewx 4.0 or newer!
+Note: You must be running WeeWx 4.0 or newer!
 
 ## Installing Belchertown skin
 

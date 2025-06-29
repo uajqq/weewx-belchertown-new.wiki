@@ -1,6 +1,6 @@
 Sitemap files are part of the SEO strategy which helps the Search Engine crawlers index your site more efficiently. The result (in addition with other SEO practices) helps visitors find your website through web searches.
 
-Currently with the way that weewx creates websites there is no built-in method which can create a sitemap file automatically.
+Currently with the way that WeeWx creates websites there is no built-in method which can create a sitemap file automatically.
 
 There is a [forked and updated sitemap generator script which will crawl your website and generate the sitemap.xml for you](https://github.com/poblabs/sitemap-generator). Run it on the same server as your webserver, and add it to your crontab for automatic sitemap.xml updates.
 
@@ -21,4 +21,4 @@ Then insert the following line at the bottom of the `skins/Belchertown/robots.tx
 Sitemap: http://YOURWEBSITE/sitemap.xml
 ```
 
-Restart weewx for the changes to robots.txt to update.
+Restart WeeWx for the changes to robots.txt to update.
