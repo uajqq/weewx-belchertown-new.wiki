@@ -12,7 +12,7 @@ sudo weectl extension install weewx-belchertown-x.x.tar.gz
 
 3) Edit your `weewx.conf` to [add the required configuration](#required-configuration) (see below). 
 
-4) Tailor the skin to meet your needs using the [custom option variables. There's a lot of them](https://github.com/poblabs/weewx-belchertown#skin-options).
+4) Tailor the skin to meet your needs using the [custom option variables. There's a lot of them](https://github.com/uajqq/weewx-belchertown-new/wiki/Skin-options).
 
 5) [Restart weewx](https://weewx.com/docs/5.1/quickstarts/pip/#run-weewxd).
 
