@@ -43,6 +43,9 @@ Restart WeeWx once you add your custom options and wait for an archive period to
 | radar_html_dark | None | Full HTML allowed. Overrides the default dark mode radar image.
 | radar_zoom | 8 | Initial zoom level for radar. 11 = highest zoom, 1 = lowest zoom.
 | radar_marker | 0 | Shows a marker on the radar indicating the position of the weather station, if using the Windy.com radar. 1 = enable, 0 = disable.
+| radar_rain | default | Sets the rain unit for the Windy.com radar widget. The available choices are mm, in, or default.
+| radar_temp | default | Sets the temperature unit for the Windy.com radar widget. The available choices are C, F, or default.
+| radar_wind | default | Sets the wind speed unit for the Windy.com radar widget. The available choices are kt, m/s, km/h, mph, bft, or default.
 | almanac_extras | 1 | Show the extra almanac details if available. **Requires pyephem to be installed on your machine.** Refer to the WeeWx user guide on more information.
 | highcharts_enabled | 1 | Show the charts on the website. 1 = enable, 0 = disable.
 | graph_page_show_all_button | 1 | Setting to 1 will enable an "All" button which will allow visitors to see all your graphs on one page in a condensed format with 2 graphs on a row (like the home page).
