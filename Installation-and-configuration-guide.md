@@ -7,7 +7,7 @@ Note: You must be running WeeWx 4.0 or newer!
 2) Run the installer as below. Replace `x.x` with the version number that you've downloaded. You can also point the installer at the Belchertown folder, if you've already unpacked it or if you have cloned the repo locally.
 
 ```
-sudo weectl extension install weewx-belchertown-x.x.tar.gz
+weectl extension install weewx-belchertown-x.x.tar.gz
 ```
 
 3) Edit your `weewx.conf` to [add the required configuration](#required-configuration) (see below). 
