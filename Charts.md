@@ -88,7 +88,7 @@ Although specifying and defining the graphs and charts displayed can seem comple
     - [Multiple yAxis Labels defined but not for the last observation](#multiple-yaxis-labels-defined-but-not-for-the-last-observation)
     - [Multiple yAxis Labels defined for all observations](#multiple-yaxis-labels-defined-for-all-observations)
     - [Removing a yAxis label](#removing-a-yaxis-label)
-    - [An unknown observation and it's label](#an-unknown-observation-and-its-label)
+    - [An unknown observation and its label](#an-unknown-observation-and-its-label)
 - [Tips](#tips)
 - [What to do if you need help](#what-to-do-if-you-need-help)
 
@@ -985,7 +985,7 @@ The categories used are the default US-EPA labels in American English: â€œgood,â
 
 ```
 [[solarRadGraph]]
-    title = Solar Radiation and  UV Index
+    title = Solar Radiation and UV Index
     [[[radiation]]]
        name = Solar Radiation
        zIndex = 1
