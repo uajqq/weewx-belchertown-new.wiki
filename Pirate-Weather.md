@@ -1,0 +1,3 @@
+As of v1.7, Pirate Weather (https://pirateweather.net/) is now an optional forecast source instead of Aeris/Xweather. Unlike Aeris/Xweather, you do not have to submit data to the network to use it (similar to the late departed DarkSky). 
+
+To use, set `forecast_provider` to `pirateweather`, and supply the API key from Pirate Weather under `forecast_api_id`. Please note Pirate Weather does not (currently) provide AQI data, so that part of the skin will not work. 
