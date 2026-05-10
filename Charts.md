@@ -800,13 +800,7 @@ Add `tooltip_date_format` to the graph group, and define the time format you wan
 
 If the locale aware string formats aren't working for you then go long hand with the formatting. For example if you want `Wednesday 15 May 20:25` you would use this formatting: `dddd DD MMM HH:mm`.
 
-Explanation (this comes right from the moment.js documentation):
-
-- `dddd` gives you full day name, like Saturday. `ddd` would give you short day name like Sat
-- `DD` would give you the day's date as a number with a leading 0, like 05. If you want just 5 it would be `D`
-- `MMM` gives you the short name of the month like "Jan". If you want "January" it'd be `MMMM`
-- `HH` is the hour in 24 hour format with a leading 0, like 02. If you don't want the leading 0 it would be `H`.
-- `mm` is the minute with a leading 0, like 08. If you don't want the leading 0, use `m`.
+For a full explanation of the format tokens, see the [Translation and Localization](Translation-and-Localization#a-note-about-date-and-time-formatting-in-your-locale) page.
 
 ![image](https://user-images.githubusercontent.com/3484775/57779527-3c766280-76f4-11e9-81a4-bdb07e2b70ae.png)
 
@@ -1681,7 +1675,6 @@ Setting the yAxis label is easy! Just see one of the examples above.
 
 ## What to do if you need help
 
-If your charts aren't rendering properly, enable the `belchertown_debug` setting in your skin.conf and restart weewx. Then run the reports (or wait for an archive interval). Using your browsers Developer Tools ([Chrome](https://developers.google.com/web/tools/chrome-devtools/console/), [Firefox](https://developer.mozilla.org/en-US/docs/Tools/Browser_Console), [Edge](https://docs.microsoft.com/en-us/microsoft-edge/devtools-guide/console)) open the JavaScript console and refresh your page. This console will have a lot of information which can help you determine what may have gone wrong. Such as a malformed graphs.conf, a graph group missing, etc. Check these debug messages first to see if it can clue you in to what may have gone wrong.
+If your charts aren't rendering properly, enable the `belchertown_debug` setting in your skin.conf and restart weewx. Then run the reports (or wait for an archive interval). Using your browsers Developer Tools ([Chrome](https://developer.chrome.com/docs/devtools/), [Firefox](https://developer.mozilla.org/en-US/docs/Tools/Browser_Console), [Edge](https://learn.microsoft.com/en-us/microsoft-edge/devtools-guide-chromium/console/)) open the JavaScript console and refresh your page. This console will have a lot of information which can help you determine what may have gone wrong. Such as a malformed graphs.conf, a graph group missing, etc. Check these debug messages first to see if it can clue you in to what may have gone wrong.
 
-The best place to find help if you encounter problems is the Google weewx-users group ([https://groups.google.com/forum/#!forum/weewx-user](https://groups.google.com/forum/#!forum/weewx-user "Google weewx-users group")). This is the official WeeWX place to post questions and request help. The current maintainer of the Belchertown skin is active there as are other WeeWX developers and many knowledgeable users. All are helpful to those who encounter issues with WeeWX implementations.
-If your issue is caused by a bug you find in the Belchertown skin, or you have a feature request, you can open an Issue on the uajqq/weewx-belchertown-new GitHub repository ([https://github.com/uajqq/weewx-belchertown-new/issues](https://github.com/uajqq/weewx-belchertown-new/issues "uajqq weewx-belchertown-new issues")). If you are testing release candidates of the Belchertown skin, this is probably the best place to note any problems or bugs you encounter.
+For general help with WeeWX or to report a bug, see the [Getting Help](Translation-and-Localization#getting-help) section.

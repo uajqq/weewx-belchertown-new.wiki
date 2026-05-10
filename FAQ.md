@@ -1,20 +1,5 @@
 * Q: How do I change my site title and page headers? I don't want to be called "My Weather Website"...
-* A: As of version 1.0, the skin has a lot of labels which are used for [Translating the Skin](#translating-the-skin). As a result certain Extras options which were all text are now under Labels so that they are more in line with the other text items which can be translated. Take a look in skin.conf and you'll find all the text items which can be translated under `Labels` --> `Generic`. My advice would be to **copy** the labels you want to change to weewx.conf under `[Belchertown]` so that they are not lost during upgrades since skin.conf gets erased and reinstalled on upgrades. Here's how you do that in weewx.conf:
-```
-    [[Belchertown]]
-        skin = Belchertown
-        HTML_ROOT = belchertown
-        [[[Extras]]]
-            forecast_enabled = 1
-            ... other Extras options here ...
-        [[[Labels]]]
-            [[[[Generic]]]]
-                home_page_header = "Belchertown Weather Conditions"
-                twitter_owner = PatOBrienPhoto
-                twitter_hashtags = "PWS #weewx #weather #wx"
-                rain = My Custom Rain Label
-                graphs_page_day_button = Today
-```
+* A: The skin uses labels for all text and titles on the page, making it easy to translate or customise. Copy the labels you want to change into your `[Belchertown]` section in `weewx.conf` so they survive upgrades — see the [Translating the Skin](Translation-and-Localization#translating-the-skin) page for a full example and instructions.
 ---
 * Q: My units are wrong in the station observation or other MQTT enabled field.
 * A: You need to configure your MQTT extension to send the units you want. For example if you're using METRIC and your rain in MQTT is in centimeters, but you want to show rain as MM, you need to use the code below as an example:
