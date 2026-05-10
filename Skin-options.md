@@ -38,7 +38,7 @@ Restart WeeWx once you add your custom options and wait for an archive period to
 | beaufort_category_gusts | 0 | If enabled, the Beaufort category is reported based on wind gust speed, not wind speed. `beaufort_category` must be set to 1.
 | manifest_name | "My Weather Website" | Progressive Webapp: This is the name of your site when adding it as an app to your mobile device.
 | manifest_short_name | "MWW" | Progressive Webapp: This is the name of the icon on your mobile device for your website's app.
-| aeris_map | 0 | If set to 1, a static map from AerisWeather is displayed that does not require sharing location. The map switches from light to dark mode automatically, unless one of the overrides below is set. Aeris API keys must be set; see the "Forecast" section.
+| aeris_map | 0 | If set to 1, a static map from Xweather is displayed that does not require sharing location. The map switches from light to dark mode automatically, unless one of the overrides below is set. Xweather API keys must be set; see the "Forecast" section.
 | radar_html | A windy.com iFrame | Full HTML Allowed. Recommended size 650 pixels wide by 360 pixels high. This URL will be used as the radar iFrame or image hyperlink in light mode, or in both light and dark mode if no dark mode option is set. If you are using windy.com for live radar, they have instructions on how to embed their maps. Go to windy.com, click on Weather Radar on the right, then click on embed widget on page. Make sure you use the sizes recommended earier in this description.
 | radar_html_dark | None | Full HTML allowed. Overrides the default dark mode radar image.
 | radar_zoom | 8 | Initial zoom level for radar. 11 = highest zoom, 1 = lowest zoom.
@@ -50,7 +50,7 @@ Restart WeeWx once you add your custom options and wait for an archive period to
 | highcharts_enabled | 1 | Show the charts on the website. 1 = enable, 0 = disable.
 | graph_page_show_all_button | 1 | Setting to 1 will enable an "All" button which will allow visitors to see all your graphs on one page in a condensed format with 2 graphs on a row (like the home page).
 | graph_page_default_graphgroup | "day" | This is the graph group that will load when visitors go to your Graphs page and have not clicked on a button to select a specific group. You can select "all" here and it will load all your graph groups within graphs.conf
-| highcharts_homepage_graphgroup | "day" | This allows you to have a different graph group on the front page. Please see the [Chart Wiki Page](https://github.com/uajqq/weewx-belchertown-new/wiki/Belchertown-Charts-Documentation).
+| highcharts_homepage_graphgroup | "day" | This allows you to have a different graph group on the front page. Please see the [Charts wiki page](https://github.com/uajqq/weewx-belchertown-new/wiki/Charts).
 | highcharts_decimal | "auto" | This allows you to specify a custom decimal point. If set to auto or missing, the default locale decimal point will be used. 
 | highcharts_thousands | "auto" | This allows you to specify a custom thousands separator. If set to auto or missing, the default locale thousands separator will be used. 
 | googleAnalyticsId | "" | Enter your Google Analytics ID if you are using one
@@ -103,12 +103,12 @@ Restart WeeWx once you add your custom options and wait for an archive period to
 | forecast_provider | "aeris" | The weather forecast provider. Options currently are "aeris" or "pirateweather"
 | forecast_api_id | "" | Your AerisWeather API ID or Pirate Weather API key
 | forecast_api_secret | "" | Your AerisWeather API secret
-| forecast_units | "us" | The units to use for the AerisWeather forecast. Other unit options options are: `us`, `si`, `ca` and `uk2`. Check the [Forecast Units](#forecast-units) section for an explanation of the differences.
-| forecast_lang | "en" | **Only applies to DarkSky Weather** Change the language used in the DarkSky forecast. Read the DarkSky API for valid language options.
+| forecast_units | "us" | The units to use for the AerisWeather forecast. Other unit options are: `us`, `si`, `ca` and `uk2`. Check the [Forecast Units](#forecast-units) section for an explanation of the differences.
+| forecast_lang | "en" | Change the language used in the forecast (if supported by the provider). Check your provider's API documentation for valid language options.
 | forecast_stale | 3540 | The number of seconds before the skin will download a new forecast update. Default is 59 minutes so that on the next archive interval at 60 minutes it will download a new file (based on 5 minute archive intervals (see weewx.conf, archive_interval)). ***WARNING*** 1 hour is recommended. Setting this too low will result in being blocked by AerisWeather. Their free tier gives you 1,000 downloads a day, but **the skin uses 3 downloads per interval to download all the data it needs**. Use at your own risk. 3540 seconds = 59 minutes. 3600 seconds = 1 hour. 1800 seconds = 30 minutes. 900 = 15 minutes.
 | forecast_aeris_use_metar | 1 | **AerisWeather Only** The metar option gets observations located at airports or permanent weather stations. If you select this to 0 to disable METAR, then Aeris will get your weather conditions data from local personal weather stations instead.
 | forecast_interval_hours | 24 | **AerisWeather Only** Determines which forecast is displayed when a new browser session is opened.  It can take one of four values: 0,1,3,24.  If 0 it has the effect of hiding all forecasts.  1, 3 or 24 specify the interval between forecasts.  If forecast_interval_hours is not included in skin.conf and forecast_enabled = 1, a 24 hour interval forecast is displayed with no user options.
-| forecast_alert_enabled | 0 | Alerts are only supported for USA and Canada**. Set to 1 to enable weather alerts that are included with the AerisWeather or Pirate Weather data. If you are using MQTT for automatic page updates, the alerts will appear and disappear as they are refreshed with the forecast update interval via `forecast_stale`. 
+| forecast_alert_enabled | 0 | Alerts are only supported for USA and Canada. Set to 1 to enable weather alerts that are included with the AerisWeather or Pirate Weather data. If you are using MQTT for automatic page updates, the alerts will appear and disappear as they are refreshed with the forecast update interval via `forecast_stale`. 
 | forecast_alert_limit | 1 | The number of alerts to show for your location. Max of 10.
 | forecast_show_daily_forecast_link | 0 | Show a link beneath each forecast day to an external website with more details of the forecast.
 | forecast_daily_forecast_link | "" | **Only applies to AerisWeather Alerts**. The actual link to the external detailed forecast site of your choosing. You must provide all relevant URL links like location, lat/lon, etc., but you can use `YYYY` to specify the 4 digit year, `MM` to specify the 2 digit month and `DD` to specify the 2 digit day of the forecast link. For example: `https://wx.aerisweather.com/local/us/ma/belchertown/forecast/YYYY/MM/DD`
@@ -144,5 +144,5 @@ These are the options for the social media sharing section at the top right of e
 | twitter_hashtags | "weewx #weather" | The hashtags to include in the share button's text. 
 | social_share_html | "" | This is the URL which users who click on your social share will be sent back to. Typically set this to your homepage.
 | twitter_text | "Check out my website: My Weather Website Weather Conditions" | **Located under the labels section** - This is the text which will get auto-generated for the Twitter share button
-| twitter_owner | "YourTwitterUsernameHere" | **Located under the labels section** - This is the username or owner of the Twitter account that will be mentioned in shares
-| twitter_hashtags | "weewx #weather" | **Located under the labels section** - The hashtags to include in the Twitter share. Do not include the first hashtag since it is already provided as part of the share code.
+| twitter_owner_label | "YourTwitterUsernameHere" | **Located under the labels section** - This is the username or owner of the Twitter account that will be mentioned in shares
+| twitter_hashtags_label | "weewx #weather" | **Located under the labels section** - The hashtags to include in the Twitter share. Do not include the first hashtag since it is already provided as part of the share code.

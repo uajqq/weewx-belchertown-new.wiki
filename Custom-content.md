@@ -3,7 +3,7 @@ There are 4 locations on the front page where you can add your own content. Full
 * Below the station info: `skins/Belchertown/index_hook_after_station_info.inc`
 * Below the forecast: `skins/Belchertown/index_hook_after_forecast.inc`
 * Below the records snapshot: `skins/Belchertown/index_hook_after_snapshot.inc`
-* Below the charts: `skins/belchertown/index_hook_after_charts.inc`
+* Below the charts: `skins/Belchertown/index_hook_after_charts.inc`
 
 Check out this visual representation:
 

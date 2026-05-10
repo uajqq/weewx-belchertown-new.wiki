@@ -94,7 +94,7 @@ Although specifying and defining the graphs and charts displayed can seem comple
 
 ## Quick Start
 
-The Belchertown skin charting system is extremely powerful and flexible. However it is set up so that upon installation of the skin, a set of standard graphs will automatically be generated. If you don't want any graphs generated (not sure why you'd want to do that :confused:), just add `highcharts_enabled = 0` in the `[[Belchertown]] [[[Extras]]]` stanza of `weewx.conf`.
+The Belchertown skin charting system is extremely powerful and flexible. However it is set up so that upon installation of the skin, a set of standard graphs will automatically be generated. If you don't want any graphs generated, just add `highcharts_enabled = 0` in the `[[Belchertown]] [[[Extras]]]` stanza of `weewx.conf`.
 
 To enable changing the specific observations graphed, their order or details such as type of plot or color of the lines on the charts shown, first make a copy of `graphs.conf.example` and name it `graphs.conf`.
 
@@ -123,7 +123,7 @@ That's it - pretty clear-cut! Just note that the syntax of the settings must be 
 
 - **Chart group**: as noted above, these stanzas `[day]`, `[week]`, `[month]` and `[year]` must be present. They are actually the names of the json files generated to plot the graphs.
 - **Chart group level options** : if a chart within the group does not specify an option, it’ll inherit this option. As described above, the default options generally will include the `time_length` covered by the graph and the `gapsize` which determines how long a period of missing observation data results in a gap in the plotted line.
-- **Chart ID Name** (contained within a double bracket stanza`[[xxx]]`): this is used by highcharts and can be anything we want. I recommend choosing a name that signifies the graph to plotted. In the infographic below, the names "temmplt" and "humplt" are used for denote "temperature plot" and "humidity plot". But any names could have been used.
+- **Chart ID Name** (contained within a double bracket stanza`[[xxx]]`): this is used by highcharts and can be anything we want. I recommend choosing a name that signifies the graph to be plotted. In the infographic below, the names "temmplt" and "humplt" are used to denote "temperature plot" and "humidity plot". But any names could have been used.
 - **Chart-level options**: Under the **Chart ID Name** are the chart-level options that define things such as the graph's title, yAxis parameters, etc.
 - **Observations to be plotted** (contained within a triple bracket stanza`[[[xxx]]]`): these are the observations to graph in the chart. The names are case-sensitive and must match the name of the observation in the archive schema. For example `outTemp` or `inTemp` or `barometer`.
 - **Observation specific options**: Under the **Observations to be plotted** are specific overrides, such as `color`, `zIndex` (which determines which plotted line appears plotted on top of other lines on a multi-line graph) and name of the observation in the legend. If name is omitted, the default WeeWx name will be applied. For example instead of default “Outside Temperature”, you can specify just “Temperature” with the name option.
@@ -615,16 +615,12 @@ This is the Highcharts chart type. Some valid ones are `line`, `spline`, `column
 
 ### xAxis_groupby
 
-In version 1.0 and 1.0.1 this was `xaxis_groupby`
-
 - Example config: `xAxis_groupby = year`
 - Available options: `hour`, `day`, `month`, `year`. Defaults to `month`
 
 If you wish to group database values by a month or by a year you would want to use the `xAxis_groupby` option. This tells the Graph Generator to take the values received and group them by either month, or by year. Typically this is used in partnership with `xAxis_categories`
 
 ### xAxis_categories
-
-In version 1.0 and 1.0.1 this was `xaxis_categories`
 
 - Example config: `xAxis_categories = 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'`
 
@@ -773,7 +769,7 @@ This setting allows you to enable or disable the legend on the chart. This optio
 
 - Example config: `tooltip_date_format = "dddd LL"`
 
-The charts all have a tooltip - which is the hovering box of chart value information. There's defaults for the date and time formatting - mostly it's automatic based on your locale. If you find that you want to change the tooltip date time format, then the ` tooltip_date_forma`t allows you to do that. The tooltips use moment.js for its formatting. You will need to [refer to their documentation on the strings to use to format](https://momentjs.com/docs/#/parsing/string-format/) the text.
+The charts all have a tooltip - which is the hovering box of chart value information. There's defaults for the date and time formatting - mostly it's automatic based on your locale. If you find that you want to change the tooltip date time format, then the `tooltip_date_format` allows you to do that. The tooltips use moment.js for its formatting. You will need to [refer to their documentation on the strings to use to format](https://momentjs.com/docs/#/parsing/string-format/) the text.
 
 In the example above, `dddd LL` would return Friday May 31 2019 if your locale was United States English. That's because `LL` is a special locale aware format.
 
@@ -794,7 +790,7 @@ If you find an option that isn't documented here, but is on the [Highcharts docu
 
 Please share any unique charts with the community!
 
-# Example plot definitions
+## Example plot definitions
 
 ### Tooltip date time formatting
 
@@ -1679,13 +1675,13 @@ Setting the yAxis label is easy! Just see one of the examples above.
             name = Theoretical Max Solar Radiation
 ```
 
-- It is possible to specify different plots (and/or plot definitions) on the Belchertown home page than those on the Today Graphs page. For instance the front page can show plots since midnight of the current day, while the Today Graphs page can show those same (or different) plots with data from the past 24 hours. To do this, just change the entries under the Chart Group section in **graphs.conf** called `[homepage]`. Under this section add the graphs you want plotted on the home page with their associated options. If you want to mirror an existing Chart Group (_e.g._ `[week]`) and don't want to copy all of the entries from that Chart Group to the `[homepage]` Chart Group, you can just add highcharts_homepage_graphgroup = week to the \[\[Belchertown\]\] \[\[\[Extras\]\]\] stanza in the weewx.conf file. (The variable highcharts_homepage_graphgroup is set to homepage by default in skin.conf). Be sure to reload WeeWX or restart it if you make a change in weewx.conf and then run a wee_reports (or wait for an archive interval).
+- It is possible to specify different plots (and/or plot definitions) on the Belchertown home page than those on the Today Graphs page. For instance the front page can show plots since midnight of the current day, while the Today Graphs page can show those same (or different) plots with data from the past 24 hours. To do this, just change the entries under the Chart Group section in **graphs.conf** called `[homepage]`. Under this section add the graphs you want plotted on the home page with their associated options. If you want to mirror an existing Chart Group (_e.g._ `[week]`) and don't want to copy all of the entries from that Chart Group to the `[homepage]` Chart Group, you can just add highcharts_homepage_graphgroup = week to the \[\[Belchertown\]\] \[\[\[Extras\]\]\] stanza in the weewx.conf file. (The variable highcharts_homepage_graphgroup is set to homepage by default in skin.conf). Be sure to reload WeeWX or restart it if you make a change in weewx.conf and then run `weectl report run` (or wait for an archive interval).
 
 - Additionally, a plot can be added to any Belchertown page that supports `.inc` files (e.g. Records page, About page and the home page `index_hooks`)! For example let's work on the About page. To do this, add a new Chart Group section in **graphs.conf** called `[about]` and add one or more plot definitions there. Then open your `about.inc` file and at the top enter this: `<script type='text/javascript'>showChart("about");</script>`. Then within the content of your About page, you would place a line like this where you want the chart to appear: `<div id="**YOUR-CHART-ID**"></div>`. Replace `YOUR-CHART-ID` with the Chart ID name (or names) that you gave the chart under the `[about]` section in graphs.conf. Repeat this `<div>` for each custom chart you wish to display, changing the `id=` with your chart ID. An example can be seen at [https://belchertownweather.com/about/](https://belchertownweather.com/about/ "Belchertown Weather About page")
 
 ## What to do if you need help
 
-If your charts aren't rendering properly, enable the `belchertown_debug` setting in your skin.conf and restart weewx. Then run the reports (or wait for an archive interval). Using your browsers Developer Tools ([Chrome](https://developers.google.com/web/tools/chrome-devtools/console/), [Firefox](https://developer.mozilla.org/en-US/docs/Tools/Browser_Console), [Edge](https://docs.microsoft.com/en-us/microsoft-edge/devtools-guide/console)) open the JavaScript console and refresh your page. This console will have a lot of information which can help you determine what may have went wrong. Such as a malformed graphs.conf, a graph group missing, etc. Check these debug messages first to see if it can clue you in to what may have went wrong.
+If your charts aren't rendering properly, enable the `belchertown_debug` setting in your skin.conf and restart weewx. Then run the reports (or wait for an archive interval). Using your browsers Developer Tools ([Chrome](https://developers.google.com/web/tools/chrome-devtools/console/), [Firefox](https://developer.mozilla.org/en-US/docs/Tools/Browser_Console), [Edge](https://docs.microsoft.com/en-us/microsoft-edge/devtools-guide/console)) open the JavaScript console and refresh your page. This console will have a lot of information which can help you determine what may have gone wrong. Such as a malformed graphs.conf, a graph group missing, etc. Check these debug messages first to see if it can clue you in to what may have gone wrong.
 
 The best place to find help if you encounter problems is the Google weewx-users group ([https://groups.google.com/forum/#!forum/weewx-user](https://groups.google.com/forum/#!forum/weewx-user "Google weewx-users group")). This is the official WeeWX place to post questions and request help. The current maintainer of the Belchertown skin is active there as are other WeeWX developers and many knowledgeable users. All are helpful to those who encounter issues with WeeWX implementations.
 If your issue is caused by a bug you find in the Belchertown skin, or you have a feature request, you can open an Issue on the uajqq/weewx-belchertown-new GitHub repository ([https://github.com/uajqq/weewx-belchertown-new/issues](https://github.com/uajqq/weewx-belchertown-new/issues "uajqq weewx-belchertown-new issues")). If you are testing release candidates of the Belchertown skin, this is probably the best place to note any problems or bugs you encounter.

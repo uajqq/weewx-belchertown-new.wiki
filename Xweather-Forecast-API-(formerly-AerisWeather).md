@@ -5,7 +5,7 @@ Xweather's Forecast API (formerly AerisWeather) is where the current observation
 * If you haven't already; sign up for pwsweather at [https://www.pwsweather.com/register](https://www.pwsweather.com/register)
 * Add a new station, and configure your weewx.conf to start sending your weather data to pwsweather.
 * Then sign up for a free Xweather developer account by linking your pwsweather account here [https://signup.xweather.com/pws-contributor](https://signup.xweather.com/pws-contributor)
-* Once you are logged in, you should make a Demo Project as part of the sign up process, then go to [https://account.xweather.com/data/apps](https://account.xweather.com/data/apps) and and save these keys as `forecast_api_id` and `forecast_api_secret`.
+* Once you are logged in, you should make a Demo Project as part of the sign up process, then go to [https://account.xweather.com/data/apps](https://account.xweather.com/data/apps) and save these keys as `forecast_api_id` and `forecast_api_secret`.
 * The rest of the options can be found below in the [Forecast Options](#forecast-options) table.
 
 ### Forecast Units
@@ -29,4 +29,4 @@ SI units are as follows:
 -   `visibility`: Kilometers.
 
 ### Forecast Translation
-Xweather provides the observations in "weather codes" which allows you to translate these codes to your language. Take a look at the skin.conf and all the `forecast_` labels. As with anything in skin.conf, it's advised to copy this to weewx.conf so your changes aren't lost on upgrades. See how to do this in the [Translating the Skin](#translating-the-skin) section.
+Xweather provides the observations in "weather codes" which allows you to translate these codes to your language. Take a look at the skin.conf and all the `forecast_` labels. As with anything in skin.conf, it's advised to copy this to weewx.conf so your changes aren't lost on upgrades. See how to do this in the [Translating the Skin](Translation-and-Localization#translating-the-skin) section.

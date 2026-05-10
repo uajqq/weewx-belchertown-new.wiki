@@ -1,12 +1,12 @@
-# Localization - Modifying the Belchertown Skin for other Languages, Date/Time representations and Measurement systems #
+# Localization - Modifying the Belchertown Skin for other Languages, Date/Time representations and Measurement systems
 
-## Philosophy ##
+## Philosophy
 
 To make the Belchertown skin "localization friendly" virtually all of the text values displayed on the skin's web pages have been defined as variables in the skin.conf file. As a result, the variable values can be changed to the appropriate language in skin.conf or, to prevent them from being reset when the skin is updated, they can be added to the weewx.conf file.
 
 Proper formatting of dates and times displayed by the Belchertown skin relies upon the appropriate setting of the system **locale** on the computer running WeeWX.
 
-Measurement system units used to display observation data (*e.g.* <sup>o</sup>C *vs.* <sup>o</sup>F) are changed by adding entries to weewx.conf in the same way it is done for most WeeWX skins.
+Measurement system units used to display observation data (*e.g.* °C *vs.* °F) are changed by adding entries to weewx.conf in the same way it is done for most WeeWX skins.
 
 ## Translating the Skin
 
@@ -42,14 +42,14 @@ Explanation (this comes right from the moment.js documentation):
 * `HH` is the hour in 24 hour format with a leading 0, like 02. If you don't want the leading 0 it would be `H`.
 * `mm` is the minute with a leading 0, like 08. If you don't want the leading 0, use `m`.
 
-## Measurement System Units ##
+## Measurement System Units
 
-Measurement system units for observation values displayed by the Belchertown skin (*e.g.* <sup>o</sup>C *vs.* <sup>o</sup>F) are controlled by entries in the `[StdReport]` stanza of weewx.conf. A description of how to change those units to reflect the WeeWx user's desired display is [well documented](http://weewx.com/docs/customizing.htm#how_to_change_units "Changing Units") in the WeeWX Customization Guide.
+Measurement system units for observation values displayed by the Belchertown skin (*e.g.* °C *vs.* °F) are controlled by entries in the `[StdReport]` stanza of weewx.conf. A description of how to change those units to reflect the WeeWx user's desired display is [well documented](https://weewx.com/docs/customizing.htm#how_to_change_units "Changing Units") in the WeeWX Customization Guide.
 
-Please note: setting the units used in the WeeWX database does **NOT** impact units used to show observation values. As described [here](http://weewx.com/docs/usersguide.htm#StdConvert "WeeWX User's Guide - StdConvert") in the WeeWX Users Guide, changes to the `[StdConvert]` WeeWX service has nothing to do with what units are displayed in plots or files.
+Please note: setting the units used in the WeeWX database does **NOT** impact units used to show observation values. As described [here](https://weewx.com/docs/usersguide.htm#StdConvert "WeeWX User's Guide - StdConvert") in the WeeWX Users Guide, changes to the `[StdConvert]` WeeWX service has nothing to do with what units are displayed in plots or files.
 
-## Getting Help ##
+## Getting Help
 
-The best place to find help if you encounter problems is the Google weewx-users group ([https://groups.google.com/forum/#!forum/weewx-user](https://groups.google.com/forum/#!forum/weewx-user "Google weewx-users group")). This is the official WeeWX place to post questions and request help. The developer of the Belchertown skin is active there as are other WeeWX developers and many knowledgeable users. All are helpful to those who encounter issues with WeeWX implementations. 
+The best place to find help if you encounter problems is the Google weewx-users group ([https://groups.google.com/forum/#!forum/weewx-user](https://groups.google.com/forum/#!forum/weewx-user "Google weewx-users group")). This is the official WeeWX place to post questions and request help. The current maintainer of the Belchertown skin is active there as are other WeeWX developers and many knowledgeable users. All are helpful to those who encounter issues with WeeWX implementations. 
 
 If your issue is caused by a bug you find in the Belchertown skin, or you have a feature request, you can open an Issue on the uajqq/weewx-belchertown-new GitHub repository ([https://github.com/uajqq/weewx-belchertown-new/issues](https://github.com/uajqq/weewx-belchertown-new/issues "uajqq weewx-belchertown-new issues")). If you are testing release candidates of the Belchertown skin, this is probably the best place to note any problems or bugs you encounter.
