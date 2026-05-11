@@ -963,7 +963,7 @@ The `yAxis_softMax` allows you to specify a soft max for the yAxis if you want a
     [[[aqiChart]]]
 ```
 
-If `forecast_enabled = 1` and `forecast_provider = “aeris”` are set in weewx.conf, you can configure a special chart that graphs current AQI. AQI is taken from the closest reporting station within 25 miles. The color of the chart changes to match the US-EPA AQI category standards: green for healthy, up through dark maroon for hazardous. The colors have been adjusted a little bit to match the skin colors better.
+If `forecast_enabled = 1` and `forecast_provider = “aeris”` are set in weewx.conf, you can configure a special gauge chart that graphs current AQI (see below for custom gauge charts). AQI is taken from the closest reporting station within 25 miles. The color of the chart changes to match the US-EPA AQI category standards: green for healthy, up through dark maroon for hazardous. The colors have been adjusted a little bit to match the skin colors better.
 
 The categories used are the default US-EPA labels in American English: “good,” “moderate,” “unhealthy for some” (modified from “unhealthy for sensitive groups”), “unhealthy,” “very unhealthy,” and “hazardous.” You can update those labels in either weewx.conf or skin.conf as necessary—see the “Translating the skin” section of the readme.
 
@@ -1041,6 +1041,29 @@ Color can be set to change based on the value being displayed. If this option is
 ```
 
 ![6F1B90B3-A452-4CDB-BE8D-4538B0241DA8](https://user-images.githubusercontent.com/46248396/103161638-c16f9c00-47b2-11eb-8029-e0c571c1ac66.jpeg)
+
+If desired, the colors can be manually controlled. You can set as many custom positions as you want, like so:
+
+```
+[[exampleGauge]]
+    title = UV Radiation Index
+    type = gauge
+    [[[UV]]]
+        yAxis_min = 0
+        yAxis_max = 150
+        rounded = 1
+        colors_enabled = 1
+        color1_position = 0
+        color1 = "#71bc3c"
+        color2_position = 20
+        color2 = "#ffd966"
+        color3_position = 50
+        color3 = "#ff7f00"
+        color4_position = 90
+        color4 = "#f44336"
+        color5_position = 140
+        color5 = "#6a329f"
+```
 
 Use the `time_length`, `aggregate_type`, and `aggregate_interval` options together to display max/min/average values over a desired timespan. For example, maximum wind gust for the past week, or average humidity for today.
 
