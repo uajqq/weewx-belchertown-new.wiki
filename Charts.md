@@ -2,9 +2,9 @@
 
 ## Introduction
 
-The main configuration file, `graphs.conf`, is located in the `skins/Belchertown` directory and can be modified to define the graphs and charts displayed on the home page as well as the _Today_, _Week_, _Month_ and _Year_ graphs pages.
+The main configuration file, `graphs.conf`, is located in the `skins/Belchertown` directory and can be modified to define the charts displayed on the home page as well as the _Today_, _Week_, _Month_ and _Year_ charts pages.
 
-Although specifying and defining the graphs and charts displayed can seem complex at first, the good news is that even if `graphs.conf` does not exist, a default set of graphs will be displayed. Editing `graphs.conf`, though, will allow you to define the charts shown, their order, and their appearance. The following sections of this document will describe:
+Although specifying and defining the charts displayed can seem complex at first, the good news is that even if `graphs.conf` does not exist, a default set of charts will be displayed. Editing `graphs.conf`, though, will allow you to define the charts shown, their order, and their appearance. The following sections of this document will describe:
 
 - [Quick Start](#quick-start)
 - [Key Files](#key-files)
@@ -94,7 +94,7 @@ Although specifying and defining the graphs and charts displayed can seem comple
 
 ## Quick Start
 
-The Belchertown skin charting system is extremely powerful and flexible. However it is set up so that upon installation of the skin, a set of standard graphs will automatically be generated. If you don't want any graphs generated, just add `highcharts_enabled = 0` in the `[[Belchertown]] [[[Extras]]]` stanza of `weewx.conf`.
+The Belchertown skin charting system is extremely powerful and flexible. However it is set up so that upon installation of the skin, a set of standard charts will automatically be generated. If you don't want any charts generated, just add `highcharts_enabled = 0` in the `[[Belchertown]] [[[Extras]]]` stanza of `weewx.conf`.
 
 To enable changing the specific observations graphed, their order or details such as type of plot or color of the lines on the charts shown, first make a copy of `graphs.conf.example` and name it `graphs.conf`.
 
@@ -104,13 +104,13 @@ The `graphs.conf.example` (and `graphs.conf` copy of it) have a number of commen
 
 There are 2 new files related to the new graphing capabilities of the Belchertown skin that users need to be aware of. They are `graphs.conf.example` and `graphs.conf`. Both are located in the Belchertown skins directory. This is typically `/etc/weewx/skins/Belchertown` in Linux systems where WeeWX was installed using a package via DEB or RPM. For implementations of WeeWX that used `setup.py`, the files are located in `/home/weewx/skins/Belchertown`.
 
-Upon installation, `graphs.conf.example` is placed in the `skins/Belchertown` directory. `graphs.conf` does not exist until the user creates it in order to specify changes to the default graphs which are displayed. Otherwise, the default graphs defined in `graphs.conf.example` are displayed on the Belchertown web pages.
+Upon installation, `graphs.conf.example` is placed in the `skins/Belchertown` directory. `graphs.conf` does not exist until the user creates it in order to specify changes to the default charts which are displayed. Otherwise, the default charts defined in `graphs.conf.example` are displayed on the Belchertown web pages.
 
 ## File Structure
 
 The file structure of both `graphs.conf.example` and `graphs.conf` are the same and straightforward. At the beginning of the file are detailed comments outlining the chart types and options, a description of the rainTotal observation, some tips and tricks, and a description of the Settings options available.
 
-Next come the observations and their settings for each of the graphs to be plotted on the four "Graphs" pages: "Today" (including graphs plotted on the main web page); "Week"; "Month"; and "Year". The observations and settings for each page are located under their corresponding section stanza (`[day]`, `[week]`, `[month]` and `[year]`).
+Next come the observations and their settings for each of the charts to be plotted on the four "Charts" pages: "Today" (including charts plotted on the main web page); "Week"; "Month"; and "Year". The observations and settings for each page are located under their corresponding section stanza (`[day]`, `[week]`, `[month]` and `[year]`).
 
 That's it - pretty clear-cut! Just note that the syntax of the settings must be carefully followed. That syntax is described in the next section of this document.
 
@@ -119,9 +119,9 @@ That's it - pretty clear-cut! Just note that the syntax of the settings must be 
 - First are some global default settings including the `aggregate_type`. `aggregate_type` determines if the observation data is averaged (avg), listed as the maximum value (max), minimum value (min) or summed (sum) over the aggregate_interval. Next are the default plot line colors - 10 of them. _Note, the colors are chosen so that they show well whether the skin is in light mode or dark mode._ So if you choose to set a particular color for a plot line on a graph (instead of letting Highcharts choose it for you), you should consider using one of the 10 defaults listed.
 
 - Next are each of the four **Chart group** stanzas listed below `[day]`, `[week]`, `[month]` and `[year]`. These **_must_** be present and cannot be renamed.
-  Under each of the four **Chart group** stanzas is a series of lower level stanzas defining the graphs to be plotted and their settings. The syntax of the file is described below:
+    Under each of the four **Chart group** stanzas is a series of lower level stanzas defining the charts to be plotted and their settings. The syntax of the file is described below:
 
-- **Chart group**: as noted above, these stanzas `[day]`, `[week]`, `[month]` and `[year]` must be present. They are actually the names of the json files generated to plot the graphs.
+- **Chart group**: as noted above, these stanzas `[day]`, `[week]`, `[month]` and `[year]` must be present. They are actually the names of the json files generated to plot the charts.
 - **Chart group level options** : if a chart within the group does not specify an option, it’ll inherit this option. As described above, the default options generally will include the `time_length` covered by the graph and the `gapsize` which determines how long a period of missing observation data results in a gap in the plotted line.
 - **Chart ID Name** (contained within a double bracket stanza`[[xxx]]`): this is used by highcharts and can be anything we want. I recommend choosing a name that signifies the graph to be plotted. In the infographic below, the names "temmplt" and "humplt" are used to denote "temperature plot" and "humidity plot". But any names could have been used.
 - **Chart-level options**: Under the **Chart ID Name** are the chart-level options that define things such as the graph's title, yAxis parameters, etc.
@@ -130,7 +130,7 @@ That's it - pretty clear-cut! Just note that the syntax of the settings must be 
 
 ![Infographic](https://github.com/uajqq/weewx-belchertown-new/blob/master/assets/graphs.conf.structure.png)
 
-The syntax of the stanzas within `graphs.conf` file **_must_** be carefully followed. If the graphs fail to load, check the syntax for errors and revert any errors.
+The syntax of the stanzas within `graphs.conf` file **_must_** be carefully followed. If the charts fail to load, check the syntax for errors and revert any errors.
 
 ## Default Color Palette
 
@@ -246,18 +246,18 @@ This will change the position of the credits. In the example config, this moves 
 
 ### title
 
-The title value directly beneath the graph group name (like `[day]` or `[week]`) will be the title of the graph group on the graphs page. This will also be useful for the All Graphs page so you can give each section their own individual title.
+The title value directly beneath the graph group name (like `[day]` or `[week]`) will be the title of the graph group on the charts page. This will also be useful for the All Charts page so you can give each section their own individual title.
 
 ### page_content
 
-You can specify a graphs page content or description using full HTML with the `page_content` setting. This area shows up under the page's title and above the graphs. The setting can be on 1 single line, or you can expand it onto multiple lines if you use 3 `"` which denote a multi-line string in Python. A multi line string only has an advantage on the readability of the content. Otherwise they act exactly the same.
+You can specify a charts page content or description using full HTML with the `page_content` setting. This area shows up under the page's title and above the charts. The setting can be on 1 single line, or you can expand it onto multiple lines if you use 3 `"` which denote a multi-line string in Python. A multi line string only has an advantage on the readability of the content. Otherwise they act exactly the same.
 
 Full HTML is accepted (div, center, bold, underline, etc.).
 
 Here's an example on each way to use it:
 
 **Single Line**:
-`page_content = "This graphs page shows all the observation readings from <b>this week</b>`
+`page_content = "This charts page shows all the observation readings from <b>this week</b>`
 
 **Multi Line**:
 
@@ -415,13 +415,13 @@ This is the year which you want to chart for. Must be used with "time_length = y
 
 - Example config: `show_button = true`
 
-Values are "true" or "false". This will show or hide the graph button on the Graphs page.
+Values are "true" or "false". This will show or hide the graph button on the Charts page.
 
 ### button_text
 
 - Example config: `button_text = Today`
 
-This is the text of the button on the Graphs page. If no text is specified, the graph group name will be used.
+This is the text of the button on the Charts page. If no text is specified, the graph group name will be used.
 
 ### color
 
@@ -870,7 +870,7 @@ In this example below, we are letting WeeWx define how many decimals from weewx.
             yAxis = 1
             yAxis_max = 360
             lineWidth = 0
-            # This plot is to be shown on the Graphs Week page. So here we override the timespan default aggregate type to one specific to this chart
+            # This plot is to be shown on the Charts Week page. So here we override the timespan default aggregate type to one specific to this chart
             aggregate_type = avg
             [[[[marker]]]]
                 enabled = true
@@ -963,7 +963,7 @@ The `yAxis_softMax` allows you to specify a soft max for the yAxis if you want a
     [[[aqiChart]]]
 ```
 
-If `forecast_enabled = 1` and `forecast_provider = “aeris”` are set in weewx.conf, you can configure a special gauge chart that graphs current AQI (see below for custom gauge charts). AQI is taken from the closest reporting station within 25 miles. The color of the chart changes to match the US-EPA AQI category standards: green for healthy, up through dark maroon for hazardous. The colors have been adjusted a little bit to match the skin colors better.
+If `forecast_enabled = 1` and `forecast_provider = “aeris”` are set in weewx.conf, you can configure a special gauge chart that displays current AQI (see below for custom gauge charts). AQI is taken from the closest reporting station within 25 miles. The color of the chart changes to match the US-EPA AQI category standards: green for healthy, up through dark maroon for hazardous. The colors have been adjusted a little bit to match the skin colors better.
 
 The categories used are the default US-EPA labels in American English: “good,” “moderate,” “unhealthy for some” (modified from “unhealthy for sensitive groups”), “unhealthy,” “very unhealthy,” and “hazardous.” You can update those labels in either weewx.conf or skin.conf as necessary—see the “Translating the skin” section of the readme.
 
@@ -1659,7 +1659,7 @@ Setting the yAxis label is easy! Just see one of the examples above.
 
 ## Tips
 
-- **_Caution!_** The more charts you have, the slower things can become. This is especially true for graphs defined beneath the `[year]` Chart Group (graphs which are displayed on the Graphs YEAR page). Charts are interactive and have to be generated from the database on every archive interval. This could result in large file sizes that are generated, and that your website visitors have to download. You're welcome to customize as many charts as you want, but be warned things could slow down if you do too much!
+- **_Caution!_** The more charts you have, the slower things can become. This is especially true for charts defined beneath the `[year]` Chart Group (charts which are displayed on the Charts YEAR page). Charts are interactive and have to be generated from the database on every archive interval. This could result in large file sizes that are generated, and that your website visitors have to download. You're welcome to customize as many charts as you want, but be warned things could slow down if you do too much!
   The defaults in this skin have proven to be a good baseline for the number of charts and options without overwhelming your system.
 
 - A line plot (like `windSpeed`) and a scatter plot (like `windDir`) cannot exist on the same chart and have working tooltips (the bubble that pops up). But according to this post, you can "trick" highcharts into doing almost the same thing. [https://stackoverflow.com/a/43992380/1177153](https://stackoverflow.com/a/43992380/1177153 "Line and Scatter plots on same Graph"). However the graph which has `windSpeed` and `windDir` inside **graphs.conf.example** utilize line charts. The line chart for `windDir` has the line width removed, so it appears as a scatter chart. I have been referring to this trick as a `line-as-scatter`.
@@ -1692,7 +1692,7 @@ Setting the yAxis label is easy! Just see one of the examples above.
             name = Theoretical Max Solar Radiation
 ```
 
-- It is possible to specify different plots (and/or plot definitions) on the Belchertown home page than those on the Today Graphs page. For instance the front page can show plots since midnight of the current day, while the Today Graphs page can show those same (or different) plots with data from the past 24 hours. To do this, just change the entries under the Chart Group section in **graphs.conf** called `[homepage]`. Under this section add the graphs you want plotted on the home page with their associated options. If you want to mirror an existing Chart Group (_e.g._ `[week]`) and don't want to copy all of the entries from that Chart Group to the `[homepage]` Chart Group, you can just add highcharts_homepage_graphgroup = week to the \[\[Belchertown\]\] \[\[\[Extras\]\]\] stanza in the weewx.conf file. (The variable highcharts_homepage_graphgroup is set to homepage by default in skin.conf). Be sure to reload WeeWX or restart it if you make a change in weewx.conf and then run `weectl report run` (or wait for an archive interval).
+- It is possible to specify different plots (and/or plot definitions) on the Belchertown home page than those on the Today Charts page. For instance the front page can show plots since midnight of the current day, while the Today Charts page can show those same (or different) plots with data from the past 24 hours. To do this, just change the entries under the Chart Group section in **graphs.conf** called `[homepage]`. Under this section add the charts you want plotted on the home page with their associated options. If you want to mirror an existing Chart Group (_e.g._ `[week]`) and don't want to copy all of the entries from that Chart Group to the `[homepage]` Chart Group, you can just add highcharts_homepage_graphgroup = week to the \[\[Belchertown\]\] \[\[\[Extras\]\]\] stanza in the weewx.conf file. (The variable highcharts_homepage_graphgroup is set to homepage by default in skin.conf). Be sure to reload WeeWX or restart it if you make a change in weewx.conf and then run `weectl report run` (or wait for an archive interval).
 
 - Additionally, a plot can be added to any Belchertown page that supports `.inc` files (e.g. Records page, About page and the home page `index_hooks`)! For example let's work on the About page. To do this, add a new Chart Group section in **graphs.conf** called `[about]` and add one or more plot definitions there. Then open your `about.inc` file and at the top enter this: `<script type='text/javascript'>showChart("about");</script>`. Then within the content of your About page, you would place a line like this where you want the chart to appear: `<div id="**YOUR-CHART-ID**"></div>`. Replace `YOUR-CHART-ID` with the Chart ID name (or names) that you gave the chart under the `[about]` section in graphs.conf. Repeat this `<div>` for each custom chart you wish to display, changing the `id=` with your chart ID. An example can be seen at [https://belchertownweather.com/about/](https://belchertownweather.com/about/ "Belchertown Weather About page")
 

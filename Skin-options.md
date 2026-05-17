@@ -48,8 +48,8 @@ Restart WeeWx once you add your custom options and wait for an archive period to
 | radar_wind | default | Sets the wind speed unit for the Windy.com radar widget. The available choices are kt, m/s, km/h, mph, bft, or default.
 | almanac_extras | 1 | Show the extra almanac details if available. **Requires pyephem to be installed on your machine.** Refer to the WeeWx user guide on more information.
 | highcharts_enabled | 1 | Show the charts on the website. 1 = enable, 0 = disable.
-| graph_page_show_all_button | 1 | Setting to 1 will enable an "All" button which will allow visitors to see all your graphs on one page in a condensed format with 2 graphs on a row (like the home page).
-| graph_page_default_graphgroup | "day" | This is the graph group that will load when visitors go to your Graphs page and have not clicked on a button to select a specific group. You can select "all" here and it will load all your graph groups within graphs.conf
+| graph_page_show_all_button | 1 | Setting to 1 will enable an "All" button which will allow visitors to see all your charts on one page in a condensed format with 2 charts on a row (like the home page).
+| graph_page_default_graphgroup | "day" | This is the graph group that will load when visitors go to your Charts page and have not clicked on a button to select a specific group. You can select "all" here and it will load all your chart groups within graphs.conf
 | highcharts_homepage_graphgroup | "day" | This allows you to have a different graph group on the front page. Please see the [Charts wiki page](https://github.com/uajqq/weewx-belchertown-new/wiki/Charts).
 | highcharts_decimal | "auto" | This allows you to specify a custom decimal point. If set to auto or missing, the default locale decimal point will be used. 
 | highcharts_thousands | "auto" | This allows you to specify a custom thousands separator. If set to auto or missing, the default locale thousands separator will be used. 
@@ -71,7 +71,7 @@ Restart WeeWx once you add your custom options and wait for an archive period to
 | Name | Default | Description
 | ---- | ------- | -----------
 | home_page_header | "My Station Weather Conditions" | The header text to show on the Home page
-| graphs_page_header | "Weather Observation Graphs" | The header text to show on the Graphs page
+| graphs_page_header | "Weather Observation Charts" | The header text to show on the Charts page
 | reports_page_header | "Weather Observation Reports" | The header text to show on the Reports page
 | records_page_header | "Weather Observation Records" | The header text to show on the Records page
 | about_page_header | "About This Site" | The header text to show on the About page
