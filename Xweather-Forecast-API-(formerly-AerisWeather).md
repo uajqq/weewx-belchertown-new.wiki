@@ -29,4 +29,4 @@ SI units are as follows:
 -   `visibility`: Kilometers.
 
 ### Forecast Translation
-Xweather provides the observations in "weather codes" which allows you to translate these codes to your language. Take a look at the skin.conf and all the `forecast_` labels. As with anything in skin.conf, it's advised to copy this to weewx.conf so your changes aren't lost on upgrades. See how to do this in the [Translating the Skin](Translation-and-Localization#translating-the-skin) section.
+Xweather provides the observations in "weather codes" which allows you to translate these codes to your language. In `skin.conf`, look for label keys that start with the `forecast_` prefix. As with anything in `skin.conf`, it's advised to copy these to `weewx.conf` so your changes aren't lost on upgrades. See how to do this in the [Translating the Skin](Translation-and-Localization#translating-the-skin) section.

@@ -25,7 +25,7 @@ The skin uses the "default labels" for every text and title on the page. This al
                 twitter_owner = PatOBrienPhoto
                 twitter_hashtags = "PWS #weewx #weather #wx"
                 rain = My Custom Rain Label
-                graphs_page_day_button = Today
+                charts_page_all_button = All
 ```
 
 ## A Note About Date and Time Formatting in Your Locale

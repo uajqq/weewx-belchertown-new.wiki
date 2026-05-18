@@ -2,14 +2,14 @@
 
 ## Introduction
 
-The main configuration file, `graphs.conf`, is located in the `skins/Belchertown` directory and can be modified to define the charts displayed on the home page as well as the _Today_, _Week_, _Month_ and _Year_ charts pages.
+The main configuration file, `charts.conf`, is located in the `skins/Belchertown` directory and can be modified to define the charts displayed on the home page as well as the _Today_, _Week_, _Month_ and _Year_ charts pages.
 
-Although specifying and defining the charts displayed can seem complex at first, the good news is that even if `graphs.conf` does not exist, a default set of charts will be displayed. Editing `graphs.conf`, though, will allow you to define the charts shown, their order, and their appearance. The following sections of this document will describe:
+Although specifying and defining the charts displayed can seem complex at first, the good news is that even if `charts.conf` does not exist, a default set of charts will be displayed. Editing `charts.conf`, though, will allow you to define the charts shown, their order, and their appearance. The following sections of this document will describe:
 
 - [Quick Start](#quick-start)
 - [Key Files](#key-files)
 - [File Structure](#file-structure)
-- [Syntax within graphs.conf](#syntax-within-graphsconf)
+- [Syntax within charts.conf](#syntax-within-chartsconf)
 - [Default Color Palette](#default-color-palette)
 - [The rainTotal observation](#the-raintotal-observation)
 - [The weatherRange observation](#the-weatherrange-observation)
@@ -60,28 +60,28 @@ Although specifying and defining the charts displayed can seem complex at first,
   - [Tooltip date time formatting](#tooltip-date-time-formatting)
   - [Decimal point, thousands grouping and the number of digits after the decimal point - string formatting](#decimal-point-thousands-grouping-and-the-number-of-digits-after-the-decimal-point---string-formatting)
   - [Example Chart Types](#example-chart-types)
-    - [Wind Graph with scatter, area, and line plots](#wind-graph-with-scatter-area-and-line-plots)
+    - [Wind Chart with scatter, area, and line plots](#wind-chart-with-scatter-area-and-line-plots)
     - [Wind Rose](#wind-rose)
     - [Hays Chart](#hays-chart)
     - [Air Quality Index (AQI) chart](#aqi-chart)
     - [UV and Solar Radiation](#uv-and-solar-radiation)
     - [Gauge Chart](#gauge-chart)
-    - [Stacked Column Graph](#stacked-column-graph)
+    - [Stacked Column Chart](#stacked-column-chart)
     - [Mirrored Stacked Column Chart](#mirrored-stacked-column-chart)
     - [Average Climate Values Chart](#average-climate-values-chart)
     - [Grouping rain totals](#grouping-rain-totals)
     - [Using data_binding](#using-data_binding)
     - [Your chart!](#your-chart)
   - [Time Scales for Charts](#time-scales-for-charts)
-    - [To graph days ago](#to-graph-days-ago)
-    - [To graph weeks ago](#to-graph-weeks-ago)
-    - [To graph months ago](#to-graph-months-ago)
-    - [To graph years ago](#to-graph-years-ago)
-    - [To graph a specific day](#to-graph-a-specific-day)
-    - [To graph a specific month](#to-graph-a-specific-month)
-    - [To graph a specific year](#to-graph-a-specific-year)
-    - [To graph a specific time span](#to-graph-a-specific-time-span)
-    - [To graph all times in your database](#to-graph-all-times-in-your-database)
+    - [To chart days ago](#to-chart-days-ago)
+    - [To chart weeks ago](#to-chart-weeks-ago)
+    - [To chart months ago](#to-chart-months-ago)
+    - [To chart years ago](#to-chart-years-ago)
+    - [To chart a specific day](#to-chart-a-specific-day)
+    - [To chart a specific month](#to-chart-a-specific-month)
+    - [To chart a specific year](#to-chart-a-specific-year)
+    - [To chart a specific time span](#to-chart-a-specific-time-span)
+    - [To chart all times in your database](#to-chart-all-times-in-your-database)
   - [yAxis Labels](#yaxis-labels)
     - [No yAxisLabel override defined](#no-yaxislabel-override-defined)
     - [yAxis Label Override at the top of the observation group](#yaxis-label-override-at-the-top-of-the-observation-group)
@@ -96,41 +96,41 @@ Although specifying and defining the charts displayed can seem complex at first,
 
 The Belchertown skin charting system is extremely powerful and flexible. However it is set up so that upon installation of the skin, a set of standard charts will automatically be generated. If you don't want any charts generated, just add `highcharts_enabled = 0` in the `[[Belchertown]] [[[Extras]]]` stanza of `weewx.conf`.
 
-To enable changing the specific observations graphed, their order or details such as type of plot or color of the lines on the charts shown, first make a copy of `graphs.conf.example` and name it `graphs.conf`.
+To enable changing the specific observations charted, their order or details such as type of plot or color of the lines on the charts shown, first make a copy of `charts.conf.example` and name it `charts.conf`.
 
-The `graphs.conf.example` (and `graphs.conf` copy of it) have a number of comments at the beginning of the file describing the layout and structure of the file, as well as some of the options you can specify within it.
+The `charts.conf.example` (and `charts.conf` copy of it) have a number of comments at the beginning of the file describing the layout and structure of the file, as well as some of the options you can specify within it.
 
 ## Key Files
 
-There are 2 new files related to the new graphing capabilities of the Belchertown skin that users need to be aware of. They are `graphs.conf.example` and `graphs.conf`. Both are located in the Belchertown skins directory. This is typically `/etc/weewx/skins/Belchertown` in Linux systems where WeeWX was installed using a package via DEB or RPM. For implementations of WeeWX that used `setup.py`, the files are located in `/home/weewx/skins/Belchertown`.
+There are 2 new files related to the new charting capabilities of the Belchertown skin that users need to be aware of. They are `charts.conf.example` and `charts.conf`. Both are located in the Belchertown skins directory. This is typically `/etc/weewx/skins/Belchertown` in Linux systems where WeeWX was installed using a package via DEB or RPM. For implementations of WeeWX that used `setup.py`, the files are located in `/home/weewx/skins/Belchertown`.
 
-Upon installation, `graphs.conf.example` is placed in the `skins/Belchertown` directory. `graphs.conf` does not exist until the user creates it in order to specify changes to the default charts which are displayed. Otherwise, the default charts defined in `graphs.conf.example` are displayed on the Belchertown web pages.
+Upon installation, `charts.conf.example` is placed in the `skins/Belchertown` directory. `charts.conf` does not exist until the user creates it in order to specify changes to the default charts which are displayed. Otherwise, the default charts defined in `charts.conf.example` are displayed on the Belchertown web pages.
 
 ## File Structure
 
-The file structure of both `graphs.conf.example` and `graphs.conf` are the same and straightforward. At the beginning of the file are detailed comments outlining the chart types and options, a description of the rainTotal observation, some tips and tricks, and a description of the Settings options available.
+The file structure of both `charts.conf.example` and `charts.conf` are the same and straightforward. At the beginning of the file are detailed comments outlining the chart types and options, a description of the rainTotal observation, some tips and tricks, and a description of the Settings options available.
 
 Next come the observations and their settings for each of the charts to be plotted on the four "Charts" pages: "Today" (including charts plotted on the main web page); "Week"; "Month"; and "Year". The observations and settings for each page are located under their corresponding section stanza (`[day]`, `[week]`, `[month]` and `[year]`).
 
 That's it - pretty clear-cut! Just note that the syntax of the settings must be carefully followed. That syntax is described in the next section of this document.
 
-## Syntax within `graphs.conf`
+## Syntax within `charts.conf`
 
-- First are some global default settings including the `aggregate_type`. `aggregate_type` determines if the observation data is averaged (avg), listed as the maximum value (max), minimum value (min) or summed (sum) over the aggregate_interval. Next are the default plot line colors - 10 of them. _Note, the colors are chosen so that they show well whether the skin is in light mode or dark mode._ So if you choose to set a particular color for a plot line on a graph (instead of letting Highcharts choose it for you), you should consider using one of the 10 defaults listed.
+- First are some global default settings including the `aggregate_type`. `aggregate_type` determines if the observation data is averaged (avg), listed as the maximum value (max), minimum value (min) or summed (sum) over the aggregate_interval. Next are the default plot line colors - 10 of them. _Note, the colors are chosen so that they show well whether the skin is in light mode or dark mode._ So if you choose to set a particular color for a plot line on a chart (instead of letting Highcharts choose it for you), you should consider using one of the 10 defaults listed.
 
 - Next are each of the four **Chart group** stanzas listed below `[day]`, `[week]`, `[month]` and `[year]`. These **_must_** be present and cannot be renamed.
     Under each of the four **Chart group** stanzas is a series of lower level stanzas defining the charts to be plotted and their settings. The syntax of the file is described below:
 
 - **Chart group**: as noted above, these stanzas `[day]`, `[week]`, `[month]` and `[year]` must be present. They are actually the names of the json files generated to plot the charts.
-- **Chart group level options** : if a chart within the group does not specify an option, it’ll inherit this option. As described above, the default options generally will include the `time_length` covered by the graph and the `gapsize` which determines how long a period of missing observation data results in a gap in the plotted line.
-- **Chart ID Name** (contained within a double bracket stanza`[[xxx]]`): this is used by highcharts and can be anything we want. I recommend choosing a name that signifies the graph to be plotted. In the infographic below, the names "temmplt" and "humplt" are used to denote "temperature plot" and "humidity plot". But any names could have been used.
-- **Chart-level options**: Under the **Chart ID Name** are the chart-level options that define things such as the graph's title, yAxis parameters, etc.
-- **Observations to be plotted** (contained within a triple bracket stanza`[[[xxx]]]`): these are the observations to graph in the chart. The names are case-sensitive and must match the name of the observation in the archive schema. For example `outTemp` or `inTemp` or `barometer`.
-- **Observation specific options**: Under the **Observations to be plotted** are specific overrides, such as `color`, `zIndex` (which determines which plotted line appears plotted on top of other lines on a multi-line graph) and name of the observation in the legend. If name is omitted, the default WeeWx name will be applied. For example instead of default “Outside Temperature”, you can specify just “Temperature” with the name option.
+- **Chart group level options** : if a chart within the group does not specify an option, it’ll inherit this option. As described above, the default options generally will include the `time_length` covered by the chart and the `gapsize` which determines how long a period of missing observation data results in a gap in the plotted line.
+- **Chart ID Name** (contained within a double bracket stanza`[[xxx]]`): this is used by highcharts and can be anything we want. I recommend choosing a name that signifies the chart to be plotted. In the infographic below, the names "temmplt" and "humplt" are used to denote "temperature plot" and "humidity plot". But any names could have been used.
+- **Chart-level options**: Under the **Chart ID Name** are the chart-level options that define things such as the chart's title, yAxis parameters, etc.
+- **Observations to be plotted** (contained within a triple bracket stanza`[[[xxx]]]`): these are the observations to chart in the chart. The names are case-sensitive and must match the name of the observation in the archive schema. For example `outTemp` or `inTemp` or `barometer`.
+- **Observation specific options**: Under the **Observations to be plotted** are specific overrides, such as `color`, `zIndex` (which determines which plotted line appears plotted on top of other lines on a multi-line chart) and name of the observation in the legend. If name is omitted, the default WeeWx name will be applied. For example instead of default “Outside Temperature”, you can specify just “Temperature” with the name option.
 
-![Infographic](https://github.com/uajqq/weewx-belchertown-new/blob/master/assets/graphs.conf.structure.png)
+![charts.conf structure infographic](https://github.com/uajqq/weewx-belchertown-new/blob/master/assets/graphs.conf.structure.png)
 
-The syntax of the stanzas within `graphs.conf` file **_must_** be carefully followed. If the charts fail to load, check the syntax for errors and revert any errors.
+The syntax of the stanzas within `charts.conf` file **_must_** be carefully followed. If the charts fail to load, check the syntax for errors and revert any errors.
 
 ## Default Color Palette
 
@@ -138,16 +138,16 @@ The Belchertown default color palette for the charts has been based on the need 
 
 | Series Number | Belchertown Default | Preview                                           | [Highcharts Default](https://api.highcharts.com/highcharts/colors) | Preview                                           |
 | ------------- | ------------------- | ------------------------------------------------- | ------------------------------------------------------------------ | ------------------------------------------------- |
-| #1            | Blue                | ![](https://via.placeholder.com/28/7cb5ec/7cb5ec) | Blue                                                               | ![](https://via.placeholder.com/28/7cb5ec/7cb5ec) |
-| #2            | Green               | ![](https://via.placeholder.com/28/b2df8a/b2df8a) | Black                                                              | ![](https://via.placeholder.com/28/434348/434348) |
-| #3            | Orange              | ![](https://via.placeholder.com/28/f7a35c/f7a35c) | Green                                                              | ![](https://via.placeholder.com/28/90ed7d/90ed7d) |
-| #4            | Purple              | ![](https://via.placeholder.com/28/8c6bb1/8c6bb1) | Orange                                                             | ![](https://via.placeholder.com/28/f7a35c/f7a35c) |
-| #5            | Pink                | ![](https://via.placeholder.com/28/dd3497/dd3497) | Purple                                                             | ![](https://via.placeholder.com/28/8085e9/8085e9) |
-| #6            | Yellow              | ![](https://via.placeholder.com/28/e4d354/e4d354) | Pink                                                               | ![](https://via.placeholder.com/28/f15c80/f15c80) |
-| #7            | Dark Blue           | ![](https://via.placeholder.com/28/268bd2/268bd2) | Yellow                                                             | ![](https://via.placeholder.com/28/e4d354/e4d354) |
-| #8            | Red                 | ![](https://via.placeholder.com/28/f45b5b/f45b5b) | Teal Green                                                         | ![](https://via.placeholder.com/28/2b908f/2b908f) |
-| #9            | Dark Purple         | ![](https://via.placeholder.com/28/6a3d9a/6a3d9a) | Red                                                                | ![](https://via.placeholder.com/28/f45b5b/f45b5b) |
-| #10           | Dark Green          | ![](https://via.placeholder.com/28/33a02c/33a02c) | Sky Blue                                                           | ![](https://via.placeholder.com/28/91e8e1/91e8e1) |
+| #1            | Blue                | ![Belchertown blue swatch](https://via.placeholder.com/28/7cb5ec/7cb5ec) | Blue                                                               | ![Highcharts blue swatch](https://via.placeholder.com/28/7cb5ec/7cb5ec) |
+| #2            | Green               | ![Belchertown green swatch](https://via.placeholder.com/28/b2df8a/b2df8a) | Black                                                              | ![Highcharts black swatch](https://via.placeholder.com/28/434348/434348) |
+| #3            | Orange              | ![Belchertown orange swatch](https://via.placeholder.com/28/f7a35c/f7a35c) | Green                                                              | ![Highcharts green swatch](https://via.placeholder.com/28/90ed7d/90ed7d) |
+| #4            | Purple              | ![Belchertown purple swatch](https://via.placeholder.com/28/8c6bb1/8c6bb1) | Orange                                                             | ![Highcharts orange swatch](https://via.placeholder.com/28/f7a35c/f7a35c) |
+| #5            | Pink                | ![Belchertown pink swatch](https://via.placeholder.com/28/dd3497/dd3497) | Purple                                                             | ![Highcharts purple swatch](https://via.placeholder.com/28/8085e9/8085e9) |
+| #6            | Yellow              | ![Belchertown yellow swatch](https://via.placeholder.com/28/e4d354/e4d354) | Pink                                                               | ![Highcharts pink swatch](https://via.placeholder.com/28/f15c80/f15c80) |
+| #7            | Dark Blue           | ![Belchertown dark blue swatch](https://via.placeholder.com/28/268bd2/268bd2) | Yellow                                                             | ![Highcharts yellow swatch](https://via.placeholder.com/28/e4d354/e4d354) |
+| #8            | Red                 | ![Belchertown red swatch](https://via.placeholder.com/28/f45b5b/f45b5b) | Teal Green                                                         | ![Highcharts teal green swatch](https://via.placeholder.com/28/2b908f/2b908f) |
+| #9            | Dark Purple         | ![Belchertown dark purple swatch](https://via.placeholder.com/28/6a3d9a/6a3d9a) | Red                                                                | ![Highcharts red swatch](https://via.placeholder.com/28/f45b5b/f45b5b) |
+| #10           | Dark Green          | ![Belchertown dark green swatch](https://via.placeholder.com/28/33a02c/33a02c) | Sky Blue                                                           | ![Highcharts sky blue swatch](https://via.placeholder.com/28/91e8e1/91e8e1) |
 
 There have been multiple sources used to create this hybrid color palette and [this list](https://nagix.github.io/chartjs-plugin-colorschemes/colorchart.html) has been a great help.
 
@@ -166,7 +166,7 @@ As a result, this requires you to specify the observation to be charted by using
 For detailed configuration please refer to the documentation sections below, but here is a brief overview. To add a weather range which shows `outTemp` ranges for the current year, just use the configuration below.
 
 ```
-[weatherRadialGraphGroup]
+[weatherRadialChartGroup]
     title = Temperature Range Radial
     show_button = true
     button_text = Weather Radial
@@ -179,12 +179,12 @@ For detailed configuration please refer to the documentation sections below, but
             range_type = outTemp
 ```
 
-![image](https://user-images.githubusercontent.com/3484775/64967931-54f7b480-d86f-11e9-9fd1-5e51b772ff34.png)
+![weatherRange radial chart for current year](https://user-images.githubusercontent.com/3484775/64967931-54f7b480-d86f-11e9-9fd1-5e51b772ff34.png)
 
 If you want to have a weather range for another year or time, just change the `time_length` option. For example, here's the output for temperatures from 2018:
 
 ```
-[weatherRadialGraphGroup]
+[weatherRadialChartGroup]
     title = Temperature Range Radial
     show_button = true
     button_text = Weather Radial
@@ -198,12 +198,12 @@ If you want to have a weather range for another year or time, just change the `t
             range_type = outTemp
 ```
 
-![image](https://user-images.githubusercontent.com/3484775/64968100-98eab980-d86f-11e9-86e8-40937eda0f33.png)
+![weatherRange radial chart for 2018](https://user-images.githubusercontent.com/3484775/64968100-98eab980-d86f-11e9-86e8-40937eda0f33.png)
 
 By default, the chart returned is a Highcharts columnrange chart. You can change it to an arearange chart by setting `area_display` in the weather range settings (note this display mode does NOT work in radial/polar mode due to Highcharts limitations):
 
 ```
-[weatherRadialGraphGroup]
+[weatherRadialChartGroup]
     title = Temperature Range Radial
     show_button = true
     button_text = Weather Radial
@@ -246,7 +246,7 @@ This will change the position of the credits. In the example config, this moves 
 
 ### title
 
-The title value directly beneath the graph group name (like `[day]` or `[week]`) will be the title of the graph group on the charts page. This will also be useful for the All Charts page so you can give each section their own individual title.
+The title value directly beneath the chart group name (like `[day]` or `[week]`) will be the title of the chart group on the charts page. This will also be useful for the All Charts page so you can give each section their own individual title.
 
 ### page_content
 
@@ -293,11 +293,11 @@ This is the time length the chart will show. There are two ways to define this.
    - year_ago_to_now = Use with `time_ago` to specify the number of years ago to chart up until the current time. Example: `time_ago = 5` would chart 5 years ago to now. **Note**: use this with an `aggregate_type` and `aggregate_interval` to prevent excessively large charts.
    - timestamp_ago_to_now = Use with `time_ago` to specify the Unix epoch timestamp to start the chart with up until the current time. Example: `time_ago = 1581810900` would chart February 15, 2020 at 6:55pm to now. You can [use a website like this one](https://www.epochconverter.com) to find the Unix epoch you want for `time_ago`.
    - all = all time within the database
-2. Use seconds to graph a rolling time period. Some examples are:
-   - 90000 = Use this for day. This will graph the last 25 hours as a rolling time period.
-   - **(Default)** 604800 = Use this for week. This will graph the last 7 days as a rolling time period.
-   - **(Default)** 2592000 = Use this for month. This will graph the last 30 days as a rolling time period.
-   - 31536000 = Use this for year. This will graph the last 365 days as a rolling time period.
+2. Use seconds to chart a rolling time period. Some examples are:
+    - 90000 = Use this for day. This will chart the last 25 hours as a rolling time period.
+    - **(Default)** 604800 = Use this for week. This will chart the last 7 days as a rolling time period.
+    - **(Default)** 2592000 = Use this for month. This will chart the last 30 days as a rolling time period.
+    - 31536000 = Use this for year. This will chart the last 365 days as a rolling time period.
 
 - **NOTE**: If you do not specify a time_length, the global default will be used and that is set for 90000 seconds (25 hours)
 
@@ -321,13 +321,13 @@ Example config:
 
 Setting this to true will force the starting time of the chart to start at midnight.
 
-Available in these time_length options: `hour_ago_to_now`, `day_ago_to_now`, `week_ago_to_now`, `month_ago_to_now`, `year_ago_to_now`, `timestamp_ago_to_now` and the seconds for the rolling graph.
+Available in these time_length options: `hour_ago_to_now`, `day_ago_to_now`, `week_ago_to_now`, `month_ago_to_now`, `year_ago_to_now`, `timestamp_ago_to_now` and the seconds for the rolling chart.
 
 ### start_at_whole_hour
 
-Setting this to true will force the starting time of the chart to the beginning of a whole our. For example, if the the chart would start without this option at 6:25, it will start at with this option at 6:00. That can be used together with `aggregate_interval = hour` to get an hourly chart.
+Setting this to true will force the starting time of the chart to the beginning of a whole hour. For example, if the chart would start without this option at 6:25, it will start with this option at 6:00. That can be used together with `aggregate_interval = hour` to get an hourly chart.
 
-This is an example for a char of hourly rain:
+This is an example chart of hourly rain:
 
 ```
     [[chart3a]]
@@ -397,7 +397,7 @@ This is an example for a climatological chart of the last 12 months:
 
 ### time_ago
 
-If your time_length is one of the `_ago` options, you can specify how far back in history you want to go with time_ago. For example if you set "year_ago" for `time_length`, then you can use "time_ago = 2" to get a graph for 2 years ago. Same for day, week and month.
+If your time_length is one of the `_ago` options, you can specify how far back in history you want to go with time_ago. For example if you set "year_ago" for `time_length`, then you can use "time_ago = 2" to get a chart for 2 years ago. Same for day, week and month.
 
 ### day_specific
 
@@ -415,13 +415,13 @@ This is the year which you want to chart for. Must be used with "time_length = y
 
 - Example config: `show_button = true`
 
-Values are "true" or "false". This will show or hide the graph button on the Charts page.
+Values are "true" or "false". This will show or hide the chart button on the Charts page.
 
 ### button_text
 
 - Example config: `button_text = Today`
 
-This is the text of the button on the Charts page. If no text is specified, the graph group name will be used.
+This is the text of the button on the Charts page. If no text is specified, the chart group name will be used.
 
 ### color
 
@@ -537,7 +537,7 @@ Here you can see I'm defining 5 decimals, using `.` as the decimal point and `,`
 
 ```
 [day]
-...graph group options...
+...chart group options...
     [[chart4]]
         title = Barometer
         [[[barometer]]]
@@ -548,13 +548,13 @@ Here you can see I'm defining 5 decimals, using `.` as the decimal point and `,`
                 thousandsSep = ","
 ```
 
-![](https://user-images.githubusercontent.com/3484775/57779035-5794a280-76f3-11e9-9de9-e98ee3e62ba0.png)
+![barometer chart with numberFormat decimals and separators](https://user-images.githubusercontent.com/3484775/57779035-5794a280-76f3-11e9-9de9-e98ee3e62ba0.png)
 
 In this example, we are letting `weewx.conf` define how many decimals (since decimals is not explicitly defined here), and will have the `.` for the decimal point which is non-standard for the German locale (they use `,`) and nothing for the thousands separator (nothing means no space and no character).
 
 ```
 [day]
-...graph group options...
+...chart group options...
     [[chart4]]
         title = Barometer
         [[[barometer]]]
@@ -564,7 +564,7 @@ In this example, we are letting `weewx.conf` define how many decimals (since dec
                 thousandsSep = ""
 ```
 
-![image](https://user-images.githubusercontent.com/3484775/58714719-50c48b80-8393-11e9-9579-d9b5a382dbe5.png)
+![barometer chart with custom decimal point and no thousands separator](https://user-images.githubusercontent.com/3484775/58714719-50c48b80-8393-11e9-9579-d9b5a382dbe5.png)
 
 ### polar
 
@@ -573,7 +573,7 @@ In this example, we are letting `weewx.conf` define how many decimals (since dec
 Certain chart types support polar, or radials. For example if you're creating a [weatherRange](#the-weatherrange-observation) chart and you want to show those in a radial fashion, just add `polar = true`. Here's some example configs.
 
 ```
-[weatherRadialGraphGroup]
+[weatherRadialChartGroup]
     title = Temperature Range Radial
     show_button = true
     button_text = Weather Radial
@@ -588,7 +588,7 @@ Certain chart types support polar, or radials. For example if you're creating a 
 
 ```
 
-![image](https://user-images.githubusercontent.com/3484775/63654634-f5fcbf00-c74a-11e9-9ab4-2fb6678aa016.png)
+![polar weatherRange chart example](https://user-images.githubusercontent.com/3484775/63654634-f5fcbf00-c74a-11e9-9ab4-2fb6678aa016.png)
 
 ### width
 
@@ -618,7 +618,7 @@ This is the Highcharts chart type. Some valid ones are `line`, `spline`, `column
 - Example config: `xAxis_groupby = year`
 - Available options: `hour`, `day`, `month`, `year`. Defaults to `month`
 
-If you wish to group database values by a month or by a year you would want to use the `xAxis_groupby` option. This tells the Graph Generator to take the values received and group them by either month, or by year. Typically this is used in partnership with `xAxis_categories`
+If you wish to group database values by a month or by a year you would want to use the `xAxis_groupby` option. This tells the Chart Generator to take the values received and group them by either month, or by year. Typically this is used in partnership with `xAxis_categories`
 
 ### xAxis_categories
 
@@ -638,7 +638,7 @@ If you are using `xAxis_groupby = year` then you don't need to use categories si
 
 By placing yAxis under the observation type, this means you want to associate that data to a different yAxis. There are two you can use. For example, this is typically used to show rain totals on left side of the chart, and rain rate on the right side of the chart.
 
-PLEASE NOTE: For best results, define your yAxis = 1 in the first observation for the chart. See Rain Chart defaults within `graphs.conf.example`.
+PLEASE NOTE: For best results, define your yAxis = 1 in the first observation for the chart. See Rain Chart defaults within `charts.conf.example`.
 
 - yAxis = 0 (default): observation will show on the left side of the chart.
 - yAxis = 1: observation will show on the right side of the chart.
@@ -666,7 +666,7 @@ To use `yAxis_label_unit` you need to also specify `yAxis_label`. Here's a prope
         [[[dewpoint]]]
 ```
 
-![image](https://user-images.githubusercontent.com/3484775/85408753-ee58a300-b532-11ea-9b07-47867747d585.png)
+![custom yAxis label and unit example](https://user-images.githubusercontent.com/3484775/85408753-ee58a300-b532-11ea-9b07-47867747d585.png)
 
 ### yAxis_min and yAxis_max
 
@@ -722,7 +722,7 @@ And here is an example of `yAxis_tickInterval = 0.1`
 
 - Example config: `gapSize = 3600000`
 
-The gapSize setting is defined in milliseconds and will show a gap if the time between two points is equal to or greater than the value of the gapSize. For example, if your `archive_interval` from weewx.conf is 300 seconds (5 minutes), then it makes sense to show a gap for any point that is larger than 5 minutes **on the day chart** since that aggregate is 5 minutes. This indicates that this point in time is missing, and there's no data to graph.
+The gapSize setting is defined in milliseconds and will show a gap if the time between two points is equal to or greater than the value of the gapSize. For example, if your `archive_interval` from weewx.conf is 300 seconds (5 minutes), then it makes sense to show a gap for any point that is larger than 5 minutes **on the day chart** since that aggregate is 5 minutes. This indicates that this point in time is missing, and there's no data to chart.
 
 For something like the week charts, that `aggregate_interval` is 3600 seconds (or 1 day), so the `gapSize` should be `3600000` to represent 1 day in milliseconds. Which means if the time between two points is greater than 1 day it will show a gap to represent that no data is available.
 
@@ -732,7 +732,7 @@ For something like the week charts, that `aggregate_interval` is 3600 seconds (o
 
 In addition to `gapSize`, if your sensor **purposefully** does not send data at the same interval as the rest of the chart plots (for example a solar energy meter that reports in once an hour, but your `aggregate_interval` is every 5 minutes), you can enable the connectNulls option to connect the line between the two plots if there's a gap from gapSize.
 
-![connectNulls](https://user-images.githubusercontent.com/3484775/57467913-73123000-7251-11e9-9230-b261cdeee1ef.png)
+![connectNulls chart example](https://user-images.githubusercontent.com/3484775/57467913-73123000-7251-11e9-9230-b261cdeee1ef.png)
 
 ### zIndex
 
@@ -750,7 +750,7 @@ The zIndex allows you to bring chart points to the front or back of other points
     exporting = 1
 ```
 
-Exporting enables the menu on the chart to allow exporting the graph as an image, pdf or make it printable. This will allow any visitor to your site to save the chart as an image, pdf, etc.
+Exporting enables the menu on the chart to allow exporting the chart as an image, pdf or make it printable. This will allow any visitor to your site to save the chart as an image, pdf, etc.
 
 ### legend
 
@@ -796,13 +796,13 @@ Please share any unique charts with the community!
 
 Highcharts uses moment.js' string format to convert the time into a display format you like. The formats you can use are at https://momentjs.com/docs/#/parsing/string-format/.
 
-Add `tooltip_date_format` to the graph group, and define the time format you want. `LLL` in the example below is locale aware and will adjust the day and months around based on your locale. For example in my locale it will show `May 15 2019 9:00 AM` as an example. If you do not want locale, and rather specify your own format for day/month, you can use `DD/MM` which will give you `31/05`.
+Add `tooltip_date_format` to the chart group, and define the time format you want. `LLL` in the example below is locale aware and will adjust the day and months around based on your locale. For example in my locale it will show `May 15 2019 9:00 AM` as an example. If you do not want locale, and rather specify your own format for day/month, you can use `DD/MM` which will give you `31/05`.
 
 If the locale aware string formats aren't working for you then go long hand with the formatting. For example if you want `Wednesday 15 May 20:25` you would use this formatting: `dddd DD MMM HH:mm`.
 
 For a full explanation of the format tokens, see the [Translation and Localization](Translation-and-Localization#a-note-about-date-and-time-formatting-in-your-locale) page.
 
-![image](https://user-images.githubusercontent.com/3484775/57779527-3c766280-76f4-11e9-81a4-bdb07e2b70ae.png)
+![tooltip date format example](https://user-images.githubusercontent.com/3484775/57779527-3c766280-76f4-11e9-81a4-bdb07e2b70ae.png)
 
 ```
 [day]
@@ -821,15 +821,15 @@ For a full explanation of the format tokens, see the [Translation and Localizati
 
 ### Decimal point, thousands grouping and the number of digits after the decimal point - string formatting
 
-The number format (**decimals, decimal point and thousands separator**) are **automatically detected** by the skin and **defined by the locale on your system**. If you want to do an override for a specific graph observation you can use the `numberFormat` option for that observation.
+The number format (**decimals, decimal point and thousands separator**) are **automatically detected** by the skin and **defined by the locale on your system**. If you want to do an override for a specific chart observation you can use the `numberFormat` option for that observation.
 
 Here you can see barometer is defined to use 5 decimals using the `decimals = 5`, the decimal point is `.` using the `decimalPoint = "."` and the thousands separator is `,` with `thousandsSep = ","`. The tooltip hover and the y axis numbers are also updated with this formatting.
 
-![image](https://user-images.githubusercontent.com/3484775/57779035-5794a280-76f3-11e9-9de9-e98ee3e62ba0.png)
+![barometer number formatting example with five decimals](https://user-images.githubusercontent.com/3484775/57779035-5794a280-76f3-11e9-9de9-e98ee3e62ba0.png)
 
 ```
 [day]
-... graph group options ...
+... chart group options ...
     [[chart4]]
         title = Barometer
         [[[barometer]]]
@@ -842,11 +842,11 @@ Here you can see barometer is defined to use 5 decimals using the `decimals = 5`
 
 In this example below, we are letting WeeWx define how many decimals from weewx.conf's StringFormats section (since decimals is not explicitly defined here), and will have the `,` for the decimal point and nothing for the thousands separator (nothing means no space and no character).
 
-![image](https://user-images.githubusercontent.com/3484775/57779133-8579e700-76f3-11e9-8fef-2c36d6f8c303.png)
+![barometer number formatting example using comma decimal point](https://user-images.githubusercontent.com/3484775/57779133-8579e700-76f3-11e9-8fef-2c36d6f8c303.png)
 
 ```
 [day]
-... graph group options ...
+... chart group options ...
     [[chart4]]
         title = Barometer
         [[[barometer]]]
@@ -858,7 +858,7 @@ In this example below, we are letting WeeWx define how many decimals from weewx.
 
 ### Example Chart Types
 
-#### Wind Graph with scatter, area, and line plots
+#### Wind Chart with scatter, area, and line plots
 
 ```
     [[windplt]]
@@ -883,7 +883,7 @@ In this example below, we are letting WeeWx define how many decimals from weewx.
            type = area
 ```
 
-This plot definition has three observations on one graph. the Wind Speed (`windSpeed`) is plotted below the others (no zIndex specified). Wind Gust (`windGust`) is plotted on top of Wind Speed (`zIndex=1`) and Wind Direction is plotted on top of both (`zIndex=2`).
+This plot definition has three observations on one chart. the Wind Speed (`windSpeed`) is plotted below the others (no zIndex specified). Wind Gust (`windGust`) is plotted on top of Wind Speed (`zIndex=1`) and Wind Direction is plotted on top of both (`zIndex=2`).
 
 Additionally Wind direction is associated with the right vertical axis (`yAxis=1`). That axis has a set maximum of 360 degrees (`yAxis_max = 360`) which translate to N. So wind direction goes from North through all directions and returning to North. The other Wind direction settings are needed because it is a scatter plot without connecting lines.
 
@@ -893,13 +893,63 @@ Here's an example of how the plot specified by the settings above looks:
 
 ---
 
+#### Wind barb chart
+
+A wind barb chart uses an arrow to represent the direction of the wind, and barbs to represent the speed in knots. Each half-notch represents 5 knots, like so (from the NWS): 
+<img width="975" height="158" alt="NWS wind barb notation key showing barb symbols by knot speed" src="https://github.com/user-attachments/assets/7cc7236d-9865-4bda-a410-91e05c9a2de3" />
+
+
+The simplest configuration gives a chart that plots wind speed and corresponding barbs:
+```
+[[exampleChart]]
+        title = Wind
+        [[[windBarb]]]
+```
+<img width="825" height="441" alt="basic windBarb chart example" src="https://github.com/user-attachments/assets/517c8011-298d-4c4b-a00f-bb7e6ba53053" />
+
+Note that because of crowding, Highcharts can't always display every single flag, so it will edit some out to save space. This will sometimes result in the barbs not showing the maximum wind speed (this chart shows a maximum wind speed of 26 mph = 22.6 kts, but the maximum barb shown is 15 kts, because Highcharts had to eliminate some barbs to save space). You can fix that by adjusting the `aggregate_interval` and type:
+```
+[[exampleChart]]
+        title = Wind
+        aggregate_interval = 2000
+        aggregate_type = max
+        [[[windBarb]]]
+```
+<img width="807" height="435" alt="windBarb chart with aggregate settings to preserve peak barbs" src="https://github.com/user-attachments/assets/dbfaf539-6781-4e8b-9ef2-4de32a0d8460" />
+
+Now the barbs correctly show the maximum speed as two full notches (20-24 kts). 
+
+You can also choose if the wind barbs are calculated from wind speed or wind gusts by setting `wind_obs`. The default is wind speed.
+```
+[[exampleChart]]
+        title = Wind
+        aggregate_interval = 2000
+        aggregate_type = max
+        [[[windBarb]]]
+            wind_obs = windGust
+```
+
+You can combine wind speed and wind gusts into a single chart, like this:
+```
+[[exampleChart]]
+        title = Wind
+        aggregate_interval = 2000
+        aggregate_type = max
+        [[[windBarb]]]
+            wind_obs = windGust
+        [[[windSpeed]]]
+```
+<img width="706" height="442" alt="combined windBarb and windSpeed chart" src="https://github.com/user-attachments/assets/318a7821-94bb-44c2-9cd3-a3b13336a58e" />
+
+---
+
 #### Wind Rose
 
-A Wind Rose is a special graph that displays wind speed and direction over the period of time chosen. As you see above it only needs a title and the observation type `[[[windRose]]]` to get started.
+A Wind Rose is a special chart that displays wind speed and direction over the period of time chosen. As you see above it only needs a title and the observation type `[[[windRose]]]` to get started.
 
 A Wind Rose is displayed as a polar chart with wedges designating the wind direction around the compass. The length and color of the wedges represent the percentage of time each range of the wind speeds was blowing from a specific direction. Hovering the mouse over the Wind Rose will display the data. This is an example Wind Rose with the mouse being hovered over the NNE direction to show the details of wind from that direction.
 
-To create the wind rose, use this in your graphs.conf:
+To create the wind rose, use this in your charts.conf:
 
 ```
 [[roseplt]]
@@ -955,26 +1005,10 @@ The `yAxis_softMax` allows you to specify a soft max for the yAxis if you want a
 
 ---
 
-#### AQI chart
-
-```
-[[exampleChart]]
-    title = Air Quality Index
-    [[[aqiChart]]]
-```
-
-If `forecast_enabled = 1` and `forecast_provider = “aeris”` are set in weewx.conf, you can configure a special gauge chart that displays current AQI (see below for custom gauge charts). AQI is taken from the closest reporting station within 25 miles. The color of the chart changes to match the US-EPA AQI category standards: green for healthy, up through dark maroon for hazardous. The colors have been adjusted a little bit to match the skin colors better.
-
-The categories used are the default US-EPA labels in American English: “good,” “moderate,” “unhealthy for some” (modified from “unhealthy for sensitive groups”), “unhealthy,” “very unhealthy,” and “hazardous.” You can update those labels in either weewx.conf or skin.conf as necessary—see the “Translating the skin” section of the readme.
-
-![E91F439A-B18F-498A-86DC-2F26B1660E2B](https://user-images.githubusercontent.com/46248396/103173801-70e85500-482b-11eb-8382-27ec7a16d989.jpeg)
-
----
-
 #### UV and Solar Radiation
 
 ```
-[[solarRadGraph]]
+[[solarRadChart]]
     title = Solar Radiation and UV Index
     [[[radiation]]]
        name = Solar Radiation
@@ -995,7 +1029,7 @@ The categories used are the default US-EPA labels in American English: “good,�
         zIndex = 2
 ```
 
-This plot combines the UV, Solar Radiation and maxSolarRad observations into 1 chart. **Note**: The `maxSolarRad` observation is not a default for weewx. It requires `pyephem` to be installed and your WeeWx schema to be extended. The maxSolarRad is displayed here in an area chart, with a background yellow color fill. The UV chart is on the right yAxis with a minimum of 0 and maximum of 14 for that axis. The solar radiation only has a color override, which returns this graph. Thanks to Belchertown user @41south for this great graph combination!
+This plot combines the UV, Solar Radiation and maxSolarRad observations into 1 chart. **Note**: The `maxSolarRad` observation is not a default for weewx. It requires `pyephem` to be installed and your WeeWx schema to be extended. The maxSolarRad is displayed here in an area chart, with a background yellow color fill. The UV chart is on the right yAxis with a minimum of 0 and maximum of 14 for that axis. The solar radiation only has a color override, which returns this chart. Thanks to Belchertown user @41south for this great chart combination!
 
 ![UV and Solar Radiation](https://github.com/uajqq/weewx-belchertown-new/blob/master/assets/solar_uv_mixed_area_plot.jpg)
 
@@ -1012,7 +1046,7 @@ Basic config:
         [[[outTemp]]]
 ```
 
-![D8B875B4-14AF-4DC1-B7CC-FCC3388A80AF](https://user-images.githubusercontent.com/46248396/103161671-638f8400-47b3-11eb-8444-4b5bf8c056f4.jpeg)
+![basic gauge chart example](https://user-images.githubusercontent.com/46248396/103161671-638f8400-47b3-11eb-8444-4b5bf8c056f4.jpeg)
 
 Rounded ends with custom color:
 
@@ -1025,7 +1059,7 @@ Rounded ends with custom color:
             color = "#f7a35c"
 ```
 
-![F6457958-CF52-49CE-B949-C66648349552](https://user-images.githubusercontent.com/46248396/103161702-c97c0b80-47b3-11eb-89be-9c923e8f6f4b.jpeg)
+![gauge chart with rounded ends and custom color](https://user-images.githubusercontent.com/46248396/103161702-c97c0b80-47b3-11eb-89be-9c923e8f6f4b.jpeg)
 
 Color can be set to change based on the value being displayed. If this option is turned on, colors are automatically set on a rainbow gradient from the minimum to maximum value. 
 
@@ -1040,7 +1074,7 @@ Color can be set to change based on the value being displayed. If this option is
                 yAxis_max = 70
 ```
 
-![6F1B90B3-A452-4CDB-BE8D-4538B0241DA8](https://user-images.githubusercontent.com/46248396/103161638-c16f9c00-47b2-11eb-8029-e0c571c1ac66.jpeg)
+![gauge chart with automatic color gradient by value](https://user-images.githubusercontent.com/46248396/103161638-c16f9c00-47b2-11eb-8029-e0c571c1ac66.jpeg)
 
 If desired, the colors can be manually controlled. You can set as many custom positions as you want, like so:
 
@@ -1067,7 +1101,43 @@ If desired, the colors can be manually controlled. You can set as many custom po
 
 Use the `time_length`, `aggregate_type`, and `aggregate_interval` options together to display max/min/average values over a desired timespan. For example, maximum wind gust for the past week, or average humidity for today.
 
-#### Stacked Column Graph
+#### AQI chart
+
+If you have AQI data in your database, or if `forecast_enabled = 1` and `forecast_provider` is set to `"xweather"` (or legacy `"aeris"`) in weewx.conf, you can configure a gauge chart that displays current AQI. AQI is taken from the closest reporting station within 25 miles.
+
+The categories used are the default US-EPA labels in American English: “good,” “moderate,” “unhealthy for some” (modified from “unhealthy for sensitive groups”), “unhealthy,” “very unhealthy,” and “hazardous.” You can update those labels in either weewx.conf or skin.conf as necessary—see the “Translating the skin” section of the readme.
+
+The special `aqiChart` observation has been removed as of v1.8. Use the standard gauge chart with the `aqi` observation instead, as shown below:
+
+```
+[[exampleChart]]
+    title = Air Quality Index
+    type = gauge
+    [[[aqi]]]
+        name = AQI
+        rounded = 1
+        colors_enabled = 1
+        color1_position = 0
+        color1 = "#71bc3c"
+        color2_position = 51
+        color2 = "rgba(255,174,0,0.9)"
+        color3_position = 101
+        color3 = "rgba(255,127,0,1)"
+        color4_position = 151
+        color4 = "rgba(255,69,69,1)"
+        color5_position = 201
+        color5 = "#b16286"
+        color6_position = 301
+        color6 = "#cc241d"
+        yAxis_min = 0
+        yAxis_max = 500
+```
+
+![AQI gauge chart example](https://user-images.githubusercontent.com/46248396/103173801-70e85500-482b-11eb-8382-27ec7a16d989.jpeg)
+
+With this config, the color of the chart changes to match the US-EPA AQI category standards: green for healthy, up through dark maroon for hazardous. The colors have been adjusted a little bit to match the skin colors better.
+
+#### Stacked Column Chart
 
 ```
 [stackedTest]
@@ -1088,7 +1158,7 @@ Use the `time_length`, `aggregate_type`, and `aggregate_interval` options togeth
             stacking = normal
 ```
 
-![image](https://user-images.githubusercontent.com/3484775/57575952-136b7e80-7423-11e9-9957-57bd737d4126.png)
+![stacked column chart example](https://user-images.githubusercontent.com/3484775/57575952-136b7e80-7423-11e9-9957-57bd737d4126.png)
 
 #### Mirrored Stacked Column Chart
 
@@ -1119,13 +1189,13 @@ If you want to show a bar chart that has values on both sides of the 0 xAxis, yo
         color = '#90ed7d'
 ```
 
-![image](https://user-images.githubusercontent.com/8311761/57806758-0699a400-771d-11e9-88c8-640788e4966e.png)
+![mirrored stacked column chart example](https://user-images.githubusercontent.com/8311761/57806758-0699a400-771d-11e9-88c8-640788e4966e.png)
 
 #### Average Climate Values Chart
 
 This chart utilizes the x axis grouping to aggregate the data and show it as a total for the group. Here's the config for a 2018 chart grouped by month, and the output.
 
-In this example you can also see how to enable markers using the series option `[[[[marker]]]]` so that they show up on the line graph.
+In this example you can also see how to enable markers using the series option `[[[[marker]]]]` so that they show up on the line chart.
 
 ```
 [2018climate]
@@ -1167,7 +1237,7 @@ In this example you can also see how to enable markers using the series option `
             color = "#438bd6"
 ```
 
-![image](https://user-images.githubusercontent.com/3484775/58741085-914bf580-83e3-11e9-90d0-69dbda9e4fce.png)
+![average climate values chart for 2018](https://user-images.githubusercontent.com/3484775/58741085-914bf580-83e3-11e9-90d0-69dbda9e4fce.png)
 
 If you want Average Climatological Values for the current year use this config. **Note** See how we are able to combine the day timescale inside the `[day]` group, but override that with the chart options itself under the `[[avgclimatethisyear]]`? This is how you can mix and match charts and their timespans!
 
@@ -1206,7 +1276,7 @@ If you want Average Climatological Values for the current year use this config. 
             color = "#268bd2"
 ```
 
-![image](https://user-images.githubusercontent.com/3484775/58741127-d53efa80-83e3-11e9-8891-2337b17fc23f.png)
+![average climate values chart for current year](https://user-images.githubusercontent.com/3484775/58741127-d53efa80-83e3-11e9-8891-2337b17fc23f.png)
 
 #### Grouping rain totals
 
@@ -1253,7 +1323,7 @@ The third chart shows you all the rain for 2018 grouped by month. This way you c
 
 ```
 
-![image](https://user-images.githubusercontent.com/3484775/58741235-b2f9ac80-83e4-11e9-8855-164df32531c5.png)
+![grouped rain totals chart examples](https://user-images.githubusercontent.com/3484775/58741235-b2f9ac80-83e4-11e9-8855-164df32531c5.png)
 
 #### Using data_binding
 
@@ -1278,7 +1348,7 @@ Things to notice: `data_binding` is below the 2 bracket section, and the words i
 
 This would produce a chart similar to this one:
 
-![lightning_binding_chart](https://user-images.githubusercontent.com/3484775/76168524-03a5ef00-6147-11ea-8bcf-5a05cb173f58.jpg)
+![data_binding lightning chart example](https://user-images.githubusercontent.com/3484775/76168524-03a5ef00-6147-11ea-8bcf-5a05cb173f58.jpg)
 
 #### Your chart!
 
@@ -1286,11 +1356,11 @@ Have you made a pretty sweet chart that should be featured here? Let me know!
 
 ### Time Scales for Charts
 
-#### To graph days ago
+#### To chart days ago
 
 - Example config: `time_length = days_ago`
 
-You can also use `time_length = days_ago` with supporting option of `time_ago = 1` which will graph a single graph of plots for 1 day ago. Use `time_ago = 7` to graph a single day plots from the 7th day ago.
+You can also use `time_length = days_ago` with supporting option of `time_ago = 1` which will chart a single chart of plots for 1 day ago. Use `time_ago = 7` to chart a single day plots from the 7th day ago.
 
 ```
 [yesterday]
@@ -1313,23 +1383,23 @@ You can also use `time_length = days_ago` with supporting option of `time_ago = 
             color = "#91e8e1"
 ```
 
-#### To graph weeks ago
+#### To chart weeks ago
 
 - Example config: `time_length = weeks_ago`
 
-You can also use `time_length = weeks_ago` with supporting option of `time_ago = 1` which will graph a single graph of plots for 1 week ago for the full week. Use `time_ago = 7` to graph a single week plots from the 7th week ago for that full week.
+You can also use `time_length = weeks_ago` with supporting option of `time_ago = 1` which will chart a single chart of plots for 1 week ago for the full week. Use `time_ago = 7` to chart a single week plots from the 7th week ago for that full week.
 
-#### To graph months ago
+#### To chart months ago
 
 - Example config: `time_length = months_ago`
 
-You can also use `time_length = months_ago` with supporting option of `time_ago = 1` which will graph a single graph of plots for 1 month ago for the full month. Use `time_ago = 7` to graph a single month plots from the 7th month ago for that full month.
+You can also use `time_length = months_ago` with supporting option of `time_ago = 1` which will chart a single chart of plots for 1 month ago for the full month. Use `time_ago = 7` to chart a single month plots from the 7th month ago for that full month.
 
-#### To graph years ago
+#### To chart years ago
 
 - Example config: `time_length = years_ago`
 
-You can also use `time_length = years_ago` with supporting option of `time_ago = 1` which will graph the plots for 1 year ago for the full year. Use `time_ago = 3` to graph a single year plots from the 3rd year ago for that full year.
+You can also use `time_length = years_ago` with supporting option of `time_ago = 1` which will chart the plots for 1 year ago for the full year. Use `time_ago = 3` to chart a single year plots from the 3rd year ago for that full year.
 
 ```
 [lastyear]
@@ -1357,7 +1427,7 @@ You can also use `time_length = years_ago` with supporting option of `time_ago =
             color = "#7cb5ec"
 ```
 
-#### To graph a specific day
+#### To chart a specific day
 
 - Example config: `time_length = day_specific`
 
@@ -1383,7 +1453,7 @@ You can also use `time_length = years_ago` with supporting option of `time_ago =
 
 This configuration uses `time_length = day_specific` which has supporting options of `month_specific` which specifies the month, `day_specific` which specifies the day of the month and `year_specific` which specifies the year. All 3 combined will chart the temperature plots from October 31, 2017 from your database.
 
-#### To graph a specific month
+#### To chart a specific month
 
 - Example config: `time_length = month_specific`
 
@@ -1415,7 +1485,7 @@ This configuration uses `time_length = day_specific` which has supporting option
 
 This configuration uses `time_length = month_specific` which has supporting options of `month_specific` which specifies the month and `year_specific` which specifies the year. All 2 combined will chart the temperature plots from August 1 through August 31, 2016 from your database.
 
-#### To graph a specific year
+#### To chart a specific year
 
 - Example config: `year_specific = 2018`
 
@@ -1446,7 +1516,7 @@ This configuration uses `time_length = month_specific` which has supporting opti
 
 This configuration uses `time_length = year_specific` which has supporting options of `year_specific` which specifies the year. This will chart the temperature plots from 2018 from your database.
 
-#### To graph a specific time span
+#### To chart a specific time span
 
 - Example config:
 
@@ -1456,11 +1526,11 @@ This configuration uses `time_length = year_specific` which has supporting optio
     timespan_stop = STOP_TIMESTAMP
 ```
 
-You can specify a specific timespan to graph. You need to provide the start timestamp and the end timestamp in the Unix Epoch format. The easiest way to get these epoch timestamps is to use a converter like [epochconverter.com](https://www.epochconverter.com/). Simply fill their form out for the time you need and it will return a timestamp.
+You can specify a specific timespan to chart. You need to provide the start timestamp and the end timestamp in the Unix Epoch format. The easiest way to get these epoch timestamps is to use a converter like [epochconverter.com](https://www.epochconverter.com/). Simply fill their form out for the time you need and it will return a timestamp.
 
-For example, perhaps we want to graph the ["bomb cyclone"](https://en.wikipedia.org/wiki/Explosive_cyclogenesis) we had in New England on October 16 and October 17, 2019. So we calculate that October 16, 2019 at 12:00:00 AM in the Eastern timezone corresponds to Unix epoch `1571198400`. That's our start time. Our end time is October 17, 2019 at 11:59:59 AM, so the timestamp is `1571371199`
+For example, perhaps we want to chart the ["bomb cyclone"](https://en.wikipedia.org/wiki/Explosive_cyclogenesis) we had in New England on October 16 and October 17, 2019. So we calculate that October 16, 2019 at 12:00:00 AM in the Eastern timezone corresponds to Unix epoch `1571198400`. That's our start time. Our end time is October 17, 2019 at 11:59:59 AM, so the timestamp is `1571371199`
 
-With that we can make our `graphs.conf` configuration look like this:
+With that we can make our `charts.conf` configuration look like this:
 
 ```
 [2019bombcyclone]
@@ -1481,9 +1551,9 @@ With that we can make our `graphs.conf` configuration look like this:
 
 This returns a chart which spans across the 2 days, it looks like this:
 
-![image](https://user-images.githubusercontent.com/3484775/67166483-d60a0600-f35d-11e9-95ea-945c706bb083.png)
+![timespan specific bomb cyclone chart example](https://user-images.githubusercontent.com/3484775/67166483-d60a0600-f35d-11e9-95ea-945c706bb083.png)
 
-#### To graph all times in your database
+#### To chart all times in your database
 
 Using `time_length = all` will create a chart from the first record in your database to the last.
 
@@ -1515,7 +1585,7 @@ In this example there are no `yAxisLabel` overrides defined, so the yAxis label 
             color = gray
 ```
 
-![image](https://user-images.githubusercontent.com/3484775/58375972-8c8fc900-7f2d-11e9-9388-2227d1a9a3a3.png)
+![default yAxis label example](https://user-images.githubusercontent.com/3484775/58375972-8c8fc900-7f2d-11e9-9388-2227d1a9a3a3.png)
 
 #### yAxis Label Override at the top of the observation group
 
@@ -1542,7 +1612,7 @@ Since we have defined a `yAxisLabel` at the top of the observation chart group, 
             color = gray
 ```
 
-![image](https://user-images.githubusercontent.com/3484775/58375980-b34dff80-7f2d-11e9-8bfa-b3626b74311b.png)
+![top-level yAxis label override example](https://user-images.githubusercontent.com/3484775/58375980-b34dff80-7f2d-11e9-8bfa-b3626b74311b.png)
 
 #### Multiple yAxis Labels defined but not for the last observation
 
@@ -1573,7 +1643,7 @@ To fix this, specify a yAxisLabel for dewpoint that would be what you want for t
             color = gray
 ```
 
-![image](https://user-images.githubusercontent.com/3484775/58376033-d7f6a700-7f2e-11e9-9277-1e4c480febe5.png)
+![multiple yAxis labels with last observation defaulting example](https://user-images.githubusercontent.com/3484775/58376033-d7f6a700-7f2e-11e9-9277-1e4c480febe5.png)
 
 #### Multiple yAxis Labels defined for all observations
 
@@ -1603,7 +1673,7 @@ As with the example above, we add the yAxisLabel to the last observation and now
             color = gray
 ```
 
-![image](https://user-images.githubusercontent.com/3484775/58376046-2dcb4f00-7f2f-11e9-951f-4d83a4a94dc1.png)
+![multiple yAxis labels with explicit last label example](https://user-images.githubusercontent.com/3484775/58376046-2dcb4f00-7f2f-11e9-951f-4d83a4a94dc1.png)
 
 #### Removing a yAxis label
 
@@ -1630,7 +1700,7 @@ If you want to remove the yAxis label all together, you can set the yAxisLabel t
             color = gray
 ```
 
-![image](https://user-images.githubusercontent.com/3484775/58376158-a9c69680-7f31-11e9-8027-82c74129b6b8.png)
+![blank yAxis label example](https://user-images.githubusercontent.com/3484775/58376158-a9c69680-7f31-11e9-8027-82c74129b6b8.png)
 
 #### An unknown observation and its label
 
@@ -1655,14 +1725,14 @@ Setting the yAxis label is easy! Just see one of the examples above.
             stacking = normal
 ```
 
-![image](https://user-images.githubusercontent.com/3484775/58376141-2dcc4e80-7f31-11e9-8779-ea7726ebcbed.png)
+![unknown observation yAxis label example](https://user-images.githubusercontent.com/3484775/58376141-2dcc4e80-7f31-11e9-8779-ea7726ebcbed.png)
 
 ## Tips
 
 - **_Caution!_** The more charts you have, the slower things can become. This is especially true for charts defined beneath the `[year]` Chart Group (charts which are displayed on the Charts YEAR page). Charts are interactive and have to be generated from the database on every archive interval. This could result in large file sizes that are generated, and that your website visitors have to download. You're welcome to customize as many charts as you want, but be warned things could slow down if you do too much!
   The defaults in this skin have proven to be a good baseline for the number of charts and options without overwhelming your system.
 
-- A line plot (like `windSpeed`) and a scatter plot (like `windDir`) cannot exist on the same chart and have working tooltips (the bubble that pops up). But according to this post, you can "trick" highcharts into doing almost the same thing. [https://stackoverflow.com/a/43992380/1177153](https://stackoverflow.com/a/43992380/1177153 "Line and Scatter plots on same Graph"). However the graph which has `windSpeed` and `windDir` inside **graphs.conf.example** utilize line charts. The line chart for `windDir` has the line width removed, so it appears as a scatter chart. I have been referring to this trick as a `line-as-scatter`.
+- A line plot (like `windSpeed`) and a scatter plot (like `windDir`) cannot exist on the same chart and have working tooltips (the bubble that pops up). But according to this post, you can "trick" highcharts into doing almost the same thing. [https://stackoverflow.com/a/43992380/1177153](https://stackoverflow.com/a/43992380/1177153 "Line and Scatter plots on same Chart"). However the chart which has `windSpeed` and `windDir` inside **charts.conf.example** utilize line charts. The line chart for `windDir` has the line width removed, so it appears as a scatter chart. I have been referring to this trick as a `line-as-scatter`.
 
 - When you specify a color for an observation, try choosing a color from this list first. They tend to look good both in light mode and in dark mode. They are the default colors if you allow the skin to choose the colors. _Note_: Color names are not official.
 
@@ -1678,12 +1748,12 @@ Setting the yAxis label is easy! Just see one of the examples above.
   - #91e8e1 - aqua
 
 - Special rainTotal Observation Type:
-  The WeeWx archive type `"rain"` actually counts "bucket tips". That is, when the rain fills your rain collector and the bucket tips to count that rain measurement. The chart generated for `rain` will only show when the bucket tipped. It is not an aggregated total. Using the special built in `rainTotal` observation - unique to Belchertown - will increment those bucket tips across the graph's time period, showing you the **total rain calculation** for that time period. This means that any calculated rain total which precedes the beginning of the graph time period will **not** be added to the rain total plotted on the graph.
+    The WeeWx archive type `"rain"` actually counts "bucket tips". That is, when the rain fills your rain collector and the bucket tips to count that rain measurement. The chart generated for `rain` will only show when the bucket tipped. It is not an aggregated total. Using the special built in `rainTotal` observation - unique to Belchertown - will increment those bucket tips across the chart's time period, showing you the **total rain calculation** for that time period. This means that any calculated rain total which precedes the beginning of the chart time period will **not** be added to the rain total plotted on the chart.
 
 - A missing Y Axis label. If your yAxis label is missing, it may mean that the observation doesn't have a label that WeeWx has built-in. You can do 1 of two things. First, re-order the items in the chart so the last observation is different since this is the label typically used. If that doesn't solve it, then you can add a custom yAxis label using `yAxis_label`. Within your chart group, add `yAxis_label = Your Label Here` and the chart will display this text. For example in this chart configuration `maxSolarRad` is the last observation, so that will be what's used for the yAxis label. Since WeeWx doesn't have a label for `maxSolarRad` built-in, it'll be an empty `()` on the chart. In this example we are adding our own custom label for that observation.
 
 ```
-    [[solarRadGraph]]
+    [[solarRadChart]]
         title = Solar Radiation
         [[[radiation]]]
             name = Solar Radiation
@@ -1692,12 +1762,12 @@ Setting the yAxis label is easy! Just see one of the examples above.
             name = Theoretical Max Solar Radiation
 ```
 
-- It is possible to specify different plots (and/or plot definitions) on the Belchertown home page than those on the Today Charts page. For instance the front page can show plots since midnight of the current day, while the Today Charts page can show those same (or different) plots with data from the past 24 hours. To do this, just change the entries under the Chart Group section in **graphs.conf** called `[homepage]`. Under this section add the charts you want plotted on the home page with their associated options. If you want to mirror an existing Chart Group (_e.g._ `[week]`) and don't want to copy all of the entries from that Chart Group to the `[homepage]` Chart Group, you can just add highcharts_homepage_graphgroup = week to the \[\[Belchertown\]\] \[\[\[Extras\]\]\] stanza in the weewx.conf file. (The variable highcharts_homepage_graphgroup is set to homepage by default in skin.conf). Be sure to reload WeeWX or restart it if you make a change in weewx.conf and then run `weectl report run` (or wait for an archive interval).
+- It is possible to specify different plots (and/or plot definitions) on the Belchertown home page than those on the Today Charts page. For instance the front page can show plots since midnight of the current day, while the Today Charts page can show those same (or different) plots with data from the past 24 hours. To do this, just change the entries under the Chart Group section in **charts.conf** called `[homepage]`. Under this section add the charts you want plotted on the home page with their associated options. If you want to mirror an existing Chart Group (_e.g._ `[week]`) and don't want to copy all of the entries from that Chart Group to the `[homepage]` Chart Group, you can just add highcharts_homepage_chartgroup = week to the \[\[Belchertown\]\] \[\[\[Extras\]\]\] stanza in the weewx.conf file. (The variable highcharts_homepage_chartgroup is set to homepage by default in skin.conf). Be sure to reload WeeWX or restart it if you make a change in weewx.conf and then run `weectl report run` (or wait for an archive interval).
 
-- Additionally, a plot can be added to any Belchertown page that supports `.inc` files (e.g. Records page, About page and the home page `index_hooks`)! For example let's work on the About page. To do this, add a new Chart Group section in **graphs.conf** called `[about]` and add one or more plot definitions there. Then open your `about.inc` file and at the top enter this: `<script type='text/javascript'>showChart("about");</script>`. Then within the content of your About page, you would place a line like this where you want the chart to appear: `<div id="**YOUR-CHART-ID**"></div>`. Replace `YOUR-CHART-ID` with the Chart ID name (or names) that you gave the chart under the `[about]` section in graphs.conf. Repeat this `<div>` for each custom chart you wish to display, changing the `id=` with your chart ID. An example can be seen at [https://belchertownweather.com/about/](https://belchertownweather.com/about/ "Belchertown Weather About page")
+- Additionally, a plot can be added to any Belchertown page that supports `.inc` files (e.g. Records page, About page and the home page `index_hooks`)! For example let's work on the About page. To do this, add a new Chart Group section in **charts.conf** called `[about]` and add one or more plot definitions there. Then open your `about.inc` file and at the top enter this: `<script type='text/javascript'>showChart("about");</script>`. Then within the content of your About page, you would place a line like this where you want the chart to appear: `<div id="**YOUR-CHART-ID**"></div>`. Replace `YOUR-CHART-ID` with the Chart ID name (or names) that you gave the chart under the `[about]` section in charts.conf. Repeat this `<div>` for each custom chart you wish to display, changing the `id=` with your chart ID. An example can be seen at [https://belchertownweather.com/about/](https://belchertownweather.com/about/ "Belchertown Weather About page")
 
 ## What to do if you need help
 
-If your charts aren't rendering properly, enable the `belchertown_debug` setting in your skin.conf and restart weewx. Then run the reports (or wait for an archive interval). Using your browsers Developer Tools ([Chrome](https://developer.chrome.com/docs/devtools/), [Firefox](https://developer.mozilla.org/en-US/docs/Tools/Browser_Console), [Edge](https://learn.microsoft.com/en-us/microsoft-edge/devtools-guide-chromium/console/)) open the JavaScript console and refresh your page. This console will have a lot of information which can help you determine what may have gone wrong. Such as a malformed graphs.conf, a graph group missing, etc. Check these debug messages first to see if it can clue you in to what may have gone wrong.
+If your charts aren't rendering properly, enable the `belchertown_debug` setting in your skin.conf and restart weewx. Then run the reports (or wait for an archive interval). Using your browsers Developer Tools ([Chrome](https://developer.chrome.com/docs/devtools/), [Firefox](https://developer.mozilla.org/en-US/docs/Tools/Browser_Console), [Edge](https://learn.microsoft.com/en-us/microsoft-edge/devtools-guide-chromium/console/)) open the JavaScript console and refresh your page. This console will have a lot of information which can help you determine what may have gone wrong. Such as a malformed charts.conf, a chart group missing, etc. Check these debug messages first to see if it can clue you in to what may have gone wrong.
 
 For general help with WeeWX or to report a bug, see the [Getting Help](Translation-and-Localization#getting-help) section.
