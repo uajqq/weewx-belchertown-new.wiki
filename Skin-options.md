@@ -48,7 +48,7 @@ Restart WeeWx once you add your custom options and wait for an archive period to
 | radar_rain | default | Sets the rain unit for the Windy.com radar widget. The available choices are mm, in, or default.
 | radar_temp | default | Sets the temperature unit for the Windy.com radar widget. The available choices are C, F, or default.
 | radar_wind | default | Sets the wind speed unit for the Windy.com radar widget. The available choices are kt, m/s, km/h, mph, bft, or default.
-| almanac_extras | 1 | Show the extra almanac details if available. **Requires pyephem to be installed on your machine.** Refer to the WeeWx user guide on more information.
+| almanac_extras | 1 | Show the extra almanac details if available. **Requires pyephem or, for more accurate data, Skyfield, to be installed on your machine.** Refer to the WeeWx user guide on more information.
 | wind_compass_marker | "triangle" | The style of marker used on the wind direction compass. Options are `triangle` or `windbarb`. `windbarb` renders a dircetional marker with barbs that update with wind speed. See [Wind barb chart](Charts#wind-barb-chart).
 | wind_compass_source | "windSpeed" | The wind speed source used on the wind direction compass to calculate the number of barbs, if `windbarb` is set. Options are `windSpeed` or `windGust`.
 | highcharts_enabled | 1 | Show the charts on the website. 1 = enable, 0 = disable.
