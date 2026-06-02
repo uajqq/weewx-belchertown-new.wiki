@@ -1,7 +1,7 @@
 ## Getting Started
 - [[Home]]
 - [[Installation and configuration guide]]
-- [[Setting Belchertown as default skin]]
+- [[Setting New Belchertown as default skin]]
 
 ## Configuration
 - [[Skin options]]
@@ -17,6 +17,7 @@
 - [[Sitemap.xml file]]
 
 ## Weather Forecasts
+- [[Default Forecasts (NWS and Open-Meteo)]]
 - [[Xweather Forecast API (formerly AerisWeather)]]
 - [[Pirate Weather]]
 

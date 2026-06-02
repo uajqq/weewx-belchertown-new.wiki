@@ -1,16 +1,16 @@
-# Localization - Modifying the Belchertown Skin for other Languages, Date/Time representations and Measurement systems
+# Localization
 
 ## Philosophy
 
-To make the Belchertown skin "localization friendly" virtually all of the text values displayed on the skin's web pages have been defined as variables in the skin.conf file. As a result, the variable values can be changed to the appropriate language in skin.conf or, to prevent them from being reset when the skin is updated, they can be added to the weewx.conf file.
+Most text shown by the New Belchertown skin is defined as labels. You can change those labels in `skin.conf`, but it is safer to copy the values you want to override into `weewx.conf` so your changes survive skin upgrades.
 
-Proper formatting of dates and times displayed by the Belchertown skin relies upon the appropriate setting of the system **locale** on the computer running WeeWX.
+Date and time formatting depends on the system **locale** on the computer running WeeWX.
 
-Measurement system units used to display observation data (*e.g.* °C *vs.* °F) are changed by adding entries to weewx.conf in the same way it is done for most WeeWX skins.
+Display units, such as °C or °F, are controlled from `weewx.conf` like other WeeWX skins.
 
 ## Translating the Skin
 
-The skin uses the "default labels" for every text and title on the page. This allows you to translate, or simply just change the words to something else easily. You can either edit the `[Labels]` `[[Generic]]` section within skin.conf, or (**preferred**) **copy** these labels to your `[Belchertown]` skin settings within weewx.conf's. If you edit them within skin.conf, your **changes will be lost on upgrades**. Here is a sample weewx.conf config:
+Copy the labels you want to change into the `[Belchertown]` report section in `weewx.conf`. Put them under `[[[Labels]]]` and `[[[[Generic]]]]` as shown below:
 
 ```
     [[Belchertown]]
@@ -21,18 +21,24 @@ The skin uses the "default labels" for every text and title on the page. This al
             ... other Extras options here ...
         [[[Labels]]]
             [[[[Generic]]]]
-                home_page_header = "Belchertown Weather Conditions"
+                home_page_header = "New Belchertown Weather Conditions"
                 twitter_owner = PatOBrienPhoto
                 twitter_hashtags = "PWS #weewx #weather #wx"
                 rain = My Custom Rain Label
                 charts_page_all_button = All
 ```
 
+## Included language files
+
+v2.0 includes language files for Catalan (`ca`), Danish (`da`), German (`de`), Spanish (`es`), French (`fr`), Italian (`it`), Norwegian Bokmal (`nb`), Dutch (`nl`), Polish (`pl`), Portuguese (`pt`), and Swedish (`sv`).
+
+Set `belchertown_locale` only when you need to override the server locale. The matching locale must be installed on the WeeWX server.
+
 ## A Note About Date and Time Formatting in Your Locale
 
-You can modify the moment.js string formats using the skin.conf Labels section and look for the moment.js section beneath. For a list of all string formats that moment.js can use, check https://momentjs.com/docs/#/parsing/string-format/
+You can modify the Moment.js date and time formats in the `skin.conf` labels. For supported format strings, see the [Moment.js string format documentation](https://momentjs.com/docs/#/parsing/string-format/).
 
-If you notice that there are date, time and timezone formatting that looks wrong for your locale, you can set the proper locale and timezone on your WeeWx server, and restart your server, or don't use moment.js locale aware string formats and use a manual definition instead. For example if you want `Wednesday 15 May 20:25` you would use this formatting: `dddd DD MMM HH:mm`. 
+If dates, times, or time zones look wrong, first check the locale and time zone on your WeeWX server, then restart WeeWX. You can also avoid locale-aware formats and use a manual format. For example, `dddd DD MMM HH:mm` produces values like `Wednesday 15 May 20:25`.
 
 Explanation (this comes right from the moment.js documentation):
 
@@ -44,12 +50,12 @@ Explanation (this comes right from the moment.js documentation):
 
 ## Measurement System Units
 
-Measurement system units for observation values displayed by the Belchertown skin (*e.g.* °C *vs.* °F) are controlled by entries in the `[StdReport]` stanza of weewx.conf. A description of how to change those units to reflect the WeeWx user's desired display is [well documented](https://weewx.com/docs/customizing.htm#how_to_change_units "Changing Units") in the WeeWX Customization Guide.
+Measurement units for New Belchertown observation values are controlled under `[StdReport]` in `weewx.conf`. See the WeeWX [Customizing reports](https://weewx.com/docs/latest/custom/custom-reports/#changing-unit-systems) guide for unit-system settings.
 
-Please note: setting the units used in the WeeWX database does **NOT** impact units used to show observation values. As described [here](https://weewx.com/docs/usersguide.htm#StdConvert "WeeWX User's Guide - StdConvert") in the WeeWX Users Guide, changes to the `[StdConvert]` WeeWX service has nothing to do with what units are displayed in plots or files.
+The units stored in the WeeWX database do **not** control the units shown in generated pages and plots. `[StdConvert]` controls the archive unit system; report output units are separate. See the WeeWX [`StdConvert`](https://weewx.com/docs/latest/reference/weewx-options/stdconvert/) reference for details.
 
 ## Getting Help
 
-The best place to find help if you encounter problems is the Google weewx-users group ([https://groups.google.com/forum/#!forum/weewx-user](https://groups.google.com/forum/#!forum/weewx-user "Google weewx-users group")). This is the official WeeWX place to post questions and request help. The current maintainer of the Belchertown skin is active there as are other WeeWX developers and many knowledgeable users. All are helpful to those who encounter issues with WeeWX implementations. 
+For WeeWX questions, use the [weewx-user Google Group](https://groups.google.com/g/weewx-user). It is the main place to ask for installation and configuration help.
 
-If your issue is caused by a bug you find in the Belchertown skin, or you have a feature request, you can open an Issue on the uajqq/weewx-belchertown-new GitHub repository ([https://github.com/uajqq/weewx-belchertown-new/issues](https://github.com/uajqq/weewx-belchertown-new/issues "uajqq weewx-belchertown-new issues")). If you are testing release candidates of the Belchertown skin, this is probably the best place to note any problems or bugs you encounter.
+For New Belchertown bugs or feature requests, open an issue in the [uajqq/weewx-belchertown-new repository](https://github.com/uajqq/weewx-belchertown-new/issues).

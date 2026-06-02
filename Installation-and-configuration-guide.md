@@ -1,27 +1,58 @@
-Note: You must be running WeeWx 4.0 or newer!
+Note: New Belchertown v2.0 requires WeeWX 5.0 or newer.
 
-## Installing Belchertown skin
+## Installing New Belchertown skin
 
-1) Download [the latest release](https://github.com/uajqq/weewx-belchertown-new/releases).
+1. Download the New Belchertown v2.0 release archive you want to install from [GitHub releases](https://github.com/uajqq/weewx-belchertown-new/releases), or use a local clone while testing unreleased changes.
 
-2) Run the installer as below. Replace `x.x` with the version number that you've downloaded. You can also point the installer at the Belchertown folder, if you've already unpacked it or if you have cloned the repo locally.
+2. Install the downloaded archive, an unpacked folder, or a local clone:
 
 ```
-weectl extension install [downloaded tar.gz or folder]
+sudo weectl extension install [downloaded tar.gz or folder]
 ```
 
-3) Edit your `weewx.conf` to [add the required configuration](#required-configuration) (see below). 
+   See the WeeWX [`weectl extension`](https://weewx.com/docs/latest/utilities/weectl-extension/) docs for the full command syntax.
 
-4) Tailor the skin to meet your needs using the [custom option variables. There's a lot of them](https://github.com/uajqq/weewx-belchertown-new/wiki/Skin-options).
+3. Review the generated `[StdReport][[Belchertown]]` section in `weewx.conf`. The v2.0 report uses `skin = Belchertown` and normally publishes to `HTML_ROOT = belchertown`.
 
-5) [Restart weewx](https://weewx.com/docs/5.1/quickstarts/pip/#run-weewxd).
+4. Customize the skin with the [Skin options](Skin-options).
 
-6) Wait for an archive period, or run `sudo weectl report run` to force an update.
+5. [Restart WeeWX](https://weewx.com/docs/latest/usersguide/running/).
 
-7) Browse to your website to see the skin. It may be in a belchertown subdirectory.
+6. Wait for an archive interval, or run `sudo weectl report run` to force an update.
+
+7. Browse to your website. Depending on your `HTML_ROOT`, the skin may be in a `belchertown` subdirectory.
 
 ## Required configuration
 
-These settings need to be enabled in order for the skin to work. Within `weewx.conf`, under `[Station]` make sure you have: 
+These station settings are required. In `weewx.conf`, under `[Station]`, make sure you have:
 * `latitude` - used for forecasting and earthquake data
 * `longitude` - used for forecasting and earthquake data
+
+## Minimal report stanza
+
+The installer normally creates or updates this for you. If you are configuring by hand, use this structure:
+
+```
+[StdReport]
+    [[Belchertown]]
+        skin = Belchertown
+        HTML_ROOT = belchertown
+        enable = true
+        [[[Extras]]]
+            # Add only the options you want to override.
+```
+
+Values in `weewx.conf` survive skin upgrades. Avoid editing `skins/Belchertown/skin.conf` directly unless you are developing the skin itself.
+
+## Upgrading from 1.x
+
+New Belchertown v2.0 keeps compatibility shims for several old option names, but update your config when practical:
+
+| Old name | v2.0 name |
+| -------- | --------- |
+| `graph_page_show_all_button` | `chart_page_show_all_button` |
+| `graph_page_default_graphgroup` | `chart_page_default_chartgroup` |
+| `highcharts_homepage_graphgroup` | `highcharts_homepage_chartgroup` |
+| `graphs.conf` | `charts.conf` |
+
+Forecasts are enabled by default in v2.0. The default provider is `nws`, with Open-Meteo fallback, so a forecast API key is no longer required for a basic install. See [Default Forecasts (NWS and Open-Meteo)](Default-Forecasts-%28NWS-and-Open-Meteo%29).

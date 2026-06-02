@@ -1,10 +1,12 @@
-There is a debug mode available in the Belchertown skin which is aimed at helping you understand what the skin is doing, and potentially how to fix it. From chart generation settings, to MQTT payload data, almost everything should be visible in debug mode.
+New Belchertown debug mode shows what the skin is doing, including chart settings and MQTT payload data.
 
-To enable debug mode:
+To use it:
 
-Visit your website with /?debug=true added to the end of the URL. For example, https://belchertownweather.com/?debug=true
-Then open the Chrome or Firefox developer console.
-In Chrome, go to Menu > More Tools > Developer Tools > Console tab.
-In Firefox, go to Menu > Web Developer > Web Console.
-In Safari, go to Develop > Show JavaScript Console. 
-Inspect all of the data that's in the console to determine what needs to be debugged.
+1. Set `belchertown_debug = 1` under `[StdReport][[Belchertown]][[[Extras]]]`, restart WeeWX, and regenerate the report.
+2. Visit your site with `/?debug=true` added to the URL. Example: `https://belchertownweather.com/?debug=true`
+3. Keep `minify = 0` while debugging custom JavaScript or CSS so browser errors point to readable files.
+4. Open your browser's JavaScript console:
+   * Chrome or Edge: Menu > More Tools > Developer Tools > Console
+   * Firefox: Menu > More Tools > Web Developer Tools > Console
+   * Safari: Develop > Show JavaScript Console
+5. Use the console output to inspect the data and settings being used by the page.

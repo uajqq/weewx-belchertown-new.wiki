@@ -1,32 +1,82 @@
-Xweather's Forecast API (formerly AerisWeather) is where the current observations and forecast data comes from. The skin will work without this integration, however it is used to show current weather observations and icons as well as the forecast. 
+# Xweather Forecast API (formerly AerisWeather)
 
-**You must sign up to use their service.** This skin does not provide any forecast data. You need to join their website and get a free developer key. In order to get a free developer key, you have to send your weather data to pwsweather.com - which is an integration built into weewx. You just need to activate it! Once enabled, by default the skin will download and cache every hour.
+Xweather is an optional forecast provider for New Belchertown v2.0. A basic v2.0 install works without Xweather because forecasts default to NWS with Open-Meteo fallback. Use Xweather when you want Xweather current conditions, forecast data, icons, alerts, AQI, or Xweather static maps.
 
-* If you haven't already; sign up for pwsweather at [https://www.pwsweather.com/register](https://www.pwsweather.com/register)
-* Add a new station, and configure your weewx.conf to start sending your weather data to pwsweather.
-* Then sign up for a free Xweather developer account by linking your pwsweather account here [https://signup.xweather.com/pws-contributor](https://signup.xweather.com/pws-contributor)
-* Once you are logged in, you should make a Demo Project as part of the sign up process, then go to [https://account.xweather.com/data/apps](https://account.xweather.com/data/apps) and save these keys as `forecast_api_id` and `forecast_api_secret`.
-* The rest of the options can be found below in the [Forecast Options](#forecast-options) table.
+**You must sign up to use Xweather.** New Belchertown does not provide Xweather credentials. Xweather's PWS Contributor plan provides API access when you share your personal weather station data with PWSWeather.com. Check Xweather's current terms and limits before relying on a specific quota.
 
-### Forecast Units
-Xweather provides all units in 1 API call which is great but the skin still needs a way to determine what units you want it to show. This is why I've decided to keep the legacy Dark Sky unit method so you can determine which units you'd like Xweather to show. **All of the unit determination is now being done within the skin, not the API.** 
+## Setup
 
-Here's the differences and what's available.
+1. Sign up for PWSWeather at [https://www.pwsweather.com/register](https://www.pwsweather.com/register).
+2. Add a station and configure `weewx.conf` to upload data to PWSWeather.
+3. Sign up for Xweather's PWS Contributor plan at [https://signup.xweather.com/pws-contributor](https://signup.xweather.com/pws-contributor).
+4. Create or open your Xweather app at [https://account.xweather.com/data/apps](https://account.xweather.com/data/apps).
+5. Add the client ID and client secret to New Belchertown:
 
-*   `us`: Imperial units (the default)
-*   `ca`: same as  `si`, except that  `wind speed`  and  `wind gust`  are in kilometers per hour
-*   `uk2`: same as  `si`, except that `visibility`  is in miles, and  `wind speed`  and  `wind gust`  in miles per hour
-*   `si`: SI units
+```
+[StdReport]
+    [[Belchertown]]
+        [[[Extras]]]
+            forecast_enabled = 1
+            forecast_provider = xweather
+            forecast_api_id = "your_xweather_client_id"
+            forecast_api_secret = "your_xweather_client_secret"
+```
 
-SI units are as follows:
+The legacy provider value `aeris` still works and uses Xweather, but `xweather` is the clearer v2.0 value.
 
--   `chance of precipitation`: Centimeters.
--   `temperature`: Degrees Celsius.
--   `temperature min`: Degrees Celsius.
--   `temperature max`: Degrees Celsius.
--   `wind speed`: Meters per second.
--   `wind gust`: Meters per second.
--   `visibility`: Kilometers.
+## Current conditions source
 
-### Forecast Translation
-Xweather provides the observations in "weather codes" which allows you to translate these codes to your language. In `skin.conf`, look for label keys that start with the `forecast_` prefix. As with anything in `skin.conf`, it's advised to copy these to `weewx.conf` so your changes aren't lost on upgrades. See how to do this in the [Translating the Skin](Translation-and-Localization#translating-the-skin) section.
+Xweather supports multiple current-condition endpoints:
+
+| Value | Description |
+| ----- | ----------- |
+| `obs` | Uses the observations endpoint. This is often the best match when a nearby station reports useful data. |
+| `conds` | Uses the conditions endpoint, which estimates current conditions from multiple sources. |
+| `obs-on-fail-conds` | Tries `obs` first, then falls back to `conds` if observations fail. This can use an extra API call. |
+
+```
+current_conditions = obs-on-fail-conds
+```
+
+## Forecast Units
+
+Xweather can return all units in one API call, but New Belchertown still needs to know which units to display. New Belchertown keeps the legacy Dark Sky unit names for compatibility. Unit selection is handled by the skin, not the API.
+
+Available values:
+
+* `us`: Imperial units
+* `ca`: same as `si`, except wind speed and wind gust are kilometers per hour
+* `uk2`: same as `si`, except visibility is miles, and wind speed and wind gust are miles per hour
+* `si`: SI units
+
+SI units are:
+
+* Chance of precipitation: centimeters
+* Temperature: degrees Celsius
+* Wind speed and wind gust: meters per second
+* Visibility: kilometers
+
+## AQI
+
+With `forecast_provider = xweather` and `aqi_enabled = 1`, New Belchertown uses the Xweather air-quality endpoint. AQI is read from the nearest reporting station Xweather returns. If Xweather has no nearby station, no AQI value may be available.
+
+```
+aqi_enabled = 1
+aqi_location_enabled = 1
+```
+
+The chart system can use `aqi`, `pm2_5`, `pm10`, `o3`, `co`, `no2`, and `so2` when forecast-backed air-quality data is available.
+
+## Static Xweather map
+
+Set `aeris_map = 1` to use a static Xweather map instead of the default Windy radar. This also requires `forecast_api_id` and `forecast_api_secret`.
+
+```
+aeris_map = 1
+```
+
+The option name remains `aeris_map` for compatibility.
+
+## Forecast Translation
+
+Xweather returns weather codes. To translate or rename those values, copy the `forecast_` labels from `skin.conf` into `weewx.conf`, then edit the copies. See [Translation and Localization](Translation-and-Localization).

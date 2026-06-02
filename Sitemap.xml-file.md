@@ -1,24 +1,24 @@
-Sitemap files are part of the SEO strategy which helps the Search Engine crawlers index your site more efficiently. The result (in addition with other SEO practices) helps visitors find your website through web searches.
+Sitemap files help search engines find and index your site's pages.
 
-Currently with the way that WeeWx creates websites there is no built-in method which can create a sitemap file automatically.
+WeeWX does not create a sitemap automatically.
 
-There is a [forked and updated sitemap generator script which will crawl your website and generate the sitemap.xml for you](https://github.com/poblabs/sitemap-generator). Run it on the same server as your webserver, and add it to your crontab for automatic sitemap.xml updates.
+You can use the [sitemap generator script](https://github.com/poblabs/sitemap-generator) to crawl your site and generate `sitemap.xml`. Run it on the same server as your web server, then schedule it with cron if you want automatic updates.
 
-There's also the option to use one of the many [online sitemap.xml generator tools](https://www.xml-sitemaps.com) to create one for you. They will do the same thing by crawling your website and creating a sitemap.xml file that you download and place into your `HTML_ROOT`  directory.
+You can also use an [online sitemap generator](https://www.xml-sitemaps.com). Download the generated `sitemap.xml` file and place it in your `HTML_ROOT` directory.
 
-**Note:** Since the NOAA reports update frequently, you may need to determine a process that works for you to update the sitemap.xml if SEO is important to you. 
+**Note:** NOAA reports update frequently. If SEO matters for your site, decide how often you want to regenerate the sitemap.
 
 You can then submit the full URL to your sitemap to search engine tools. Example:
 
-* [Google](https://www.google.com/webmasters/tools/sitemap-list)
-* [Bing](https://www.bing.com/webmasters/about)
+* [Google Search Console](https://search.google.com/search-console)
+* [Bing Webmaster Tools](https://www.bing.com/webmasters/about)
 * [Yandex](https://webmaster.yandex.com/)
 * [Baidu](https://ziyuan.baidu.com/)
 
-Then insert the following line at the bottom of the `skins/Belchertown/robots.txt` file, specifying the URL path to your sitemap. 
+Then add this line to the bottom of `skins/Belchertown/robots.txt`, using your sitemap URL:
 
 ```
 Sitemap: http://YOURWEBSITE/sitemap.xml
 ```
 
-Restart WeeWx for the changes to robots.txt to update.
+Restart WeeWX so the updated `robots.txt` is generated.

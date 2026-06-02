@@ -1,1 +1,5 @@
-If you have custom CSS you want to persist across upgrades, simply create a `custom.css` file in your `HTML_DIR`. Any overrides here will be present on the site right away and will persist across upgrades of the skin.
+Use `custom.css` for CSS changes that should survive skin upgrades.
+
+Create `custom.css` in the generated site directory for this report, usually the New Belchertown `HTML_ROOT`. After the next report run, New Belchertown will load that file after the built-in styles.
+
+Keep custom CSS small and specific. If you are changing layout, test both light and dark mode and check the mobile view.

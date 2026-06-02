@@ -1,28 +1,48 @@
-MQTT is a publish / subscribe system. Mostly used for IoT devices, but it works great for a live weather website. 
+MQTT is a publish/subscribe system commonly used by IoT devices. It also works well for live weather websites.
 
-MQTT Websockets allows websites such as this to connect to the MQTT broker to subscribe to a topic and get updates. 
+MQTT WebSockets let the browser connect to an MQTT broker, subscribe to a topic, and receive updates without reloading the page.
 
-You will need to use an MQTT broker (aka server) to publish your data to. You can install your own broker pretty easily, or use a public one (some free, some paid). 
+### Security warning: MQTT WebSocket settings are public
 
-Your WeeWx server will **publish** it's weather data to a broker (using the [weewx-mqtt](https://github.com/weewx/weewx/wiki/mqtt) extension) and visitors to your website will **subscribe** to those updates using MQTT Websockets built in to this skin. When data is published the subscribers get that data immediately by way of the website updating without reloading. 
+When MQTT WebSockets are enabled, the browser needs the broker host, port, topic, username, and password to connect. New Belchertown writes those values into the generated page JavaScript (JS), so any visitor can see them with browser developer tools.
 
-With the [`weewx-mqtt` extension](https://github.com/weewx/weewx/wiki/mqtt) installed, every time WeeWx generates a LOOP it'll automatically publish that data to MQTT which will update your website in real time. Once ARCHIVE is published, your website will reload the forecast data, earthquake data, and charts automatically.
+Treat any `mqtt_websockets_*` username and password as public credentials. Do not reuse your WeeWX publishing account, broker admin account, or any account that can publish messages or read private topics.
 
-A sample `weewx-MQTT` extension config is below. These settings (`server_url`, `topic`, `unit_system`, `binding`, and `tls` fields) belong to the `weewx-mqtt` extension, not Belchertown `[Extras]` options. Update them to suit your broker and unit preferences.
+In v2.0, New Belchertown only sends MQTT authentication settings when `mqtt_websockets_username` is nonempty. If you set `mqtt_websockets_password` without a username, the browser connection ignores the password and connects without auth.
+
+To mitigate this risk:
+
+* Create a dedicated MQTT user only for website visitors.
+* Restrict that user with broker ACLs to subscribe-only access for the exact public weather topic, such as `weather/loop`.
+* Do not allow that user to publish, subscribe to wildcard topics such as `#` or `weather/#`, or read topics containing private sensor data.
+* Use TLS/WSS by enabling `mqtt_websockets_ssl = 1` and serving the website over HTTPS. This protects traffic in transit, but it does not hide credentials from visitors.
+* Keep sensitive values out of MQTT payloads and topic names. Anything sent to the browser should be considered public.
+* Rotate the MQTT WebSocket password if it was previously shared with a publisher, admin, or broader broker account.
+
+You need an MQTT broker, also called a server. You can run your own broker or use a hosted broker.
+
+Your WeeWX server **publishes** weather data to the broker with the [weewx-mqtt](https://github.com/weewx/weewx/wiki/mqtt) extension. Visitors to your site **subscribe** to that data through New Belchertown's MQTT WebSocket support.
+
+With `weewx-mqtt` installed, each WeeWX LOOP packet can update the website in real time. When an ARCHIVE record is published, New Belchertown can refresh forecast data, earthquake data, and charts automatically.
+
+A sample `weewx-mqtt` configuration is below. These settings belong to the `weewx-mqtt` extension, not New Belchertown `[Extras]`. Update them for your broker and unit preferences.
 
 ```
+[StdRESTful]
     [[MQTT]]
         server_url = mqtt://username:password@mqtt.hostname:port/
         topic = weather
         unit_system = US
         binding = archive, loop
         aggregation = aggregate
-        [[[tls]]]
-            tls_version = tlsv1
-            ca_certs = /etc/ssl/certs/ca-certificates.crt
+
+        # Optional, only if your broker requires TLS:
+        # [[[tls]]]
+        #     ca_certs = /etc/ssl/certs/ca-certificates.crt
+        #     tls_version = tlsv12
 ```
 
-**Note: I did not write the MQTT extension, so please direct any questions or problems about it to the [user forums](https://groups.google.com/forum/#!forum/weewx-user).**
+For `weewx-mqtt` questions, use the [weewx-user Google Group](https://groups.google.com/g/weewx-user).
 
 ### MQTT Brokers
 
@@ -30,7 +50,8 @@ A sample `weewx-MQTT` extension config is below. These settings (`server_url`, `
 If you want to run your own MQTT broker, you can set one up on your own server. A good online tutorial can be found [here](https://medium.com/gravio-edge-iot-platform/how-to-set-up-a-mosquitto-mqtt-broker-securely-using-client-certificates-82b2aaaef9c8). The original (possibly outdated now, but still very helpful) tutorial from Pat can be found archived [here](https://web.archive.org/web/20240412180952/https://obrienlabs.net/how-to-setup-your-own-mqtt-broker/).
 
 #### Use a Public Broker
-These public brokers have been tested as working with MQTT and Websockets. If you have others to add the to the list, let me know.
+Public brokers are useful for testing, but they can change limits, ports, or access rules. Check each broker's current terms before relying on it for a public site.
+Assume public broker topics and payloads can be read by other broker users.
 
 * [HiveMQ Public Broker](https://www.mqtt-dashboard.com)
 * [test.mosquitto.org](https://test.mosquitto.org)

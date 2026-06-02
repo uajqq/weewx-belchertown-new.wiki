@@ -1,28 +1,28 @@
-The Kiosk page is similar to the Raspberry Pi Console page, but with a bit more information, as it is designed to be displayed on a 1280x800 resolution screen. It can be run from the display of Raspberry Pi (connected via HDMI), a laptop, or as part of a "Home Information Center".  Just like the Pi Console page, when used with MQTT Websockets, the timeout is disabled by default.
+The Kiosk page is similar to the Raspberry Pi console page, but with more information for a 1280x800 display. It can run on a Raspberry Pi, laptop, wall display, or home dashboard. Like the Pi page, it does not time out when MQTT WebSockets are enabled.
 
-It looks similar to the layout of the homepage, but it only has the current observations and forecast, as it is designed for a 1280x800 resolution screen. As such, it does not include the navigation bar, logo, the `header.inc` file, or any charts. The `index_hook_after_*.inc` checks are also commented out; remove the comment markers from `kiosk.html.tmpl` if you wish to re-enable them. 
+It uses a homepage-like layout with current observations and forecast only. It does not include the navigation bar, logo, `header.inc`, or charts. The `index_hook_after_*.inc` checks are commented out; remove the comment markers from `kiosk.html.tmpl` if you want to re-enable them.
 
-To have a Raspberry Pi display this page on reboot, you can put the following into `/home/pi/.config/lxsession/LXDE-pi/autostart` if running the desktop version (or have lxde installed on the lite version) of Raspberry Pi OS.
+To show this page after reboot on Raspberry Pi OS with LXDE, add the following to the desktop user's autostart file, such as `/home/<user>/.config/lxsession/LXDE-pi/autostart`. Replace the URL with your site.
 ```
-@sed -i 's/"exited_cleanly":false/"exited_cleanly":true/' /home/pi/.config/chromium/Default/Preferences
-@sed -i 's/"exit_type":"Crashed"/"exit_type":"Normal"/' /home/pi/.config/chromium/Default/Preferences
+@sed -i 's/"exited_cleanly":false/"exited_cleanly":true/' /home/<user>/.config/chromium/Default/Preferences
+@sed -i 's/"exit_type":"Crashed"/"exit_type":"Normal"/' /home/<user>/.config/chromium/Default/Preferences
 @chromium-browser --start-fullscreen --kiosk --disable-site-isolation-trials --enable-low-end-device-mode --renderer-process-limit=2 --app=http[s]://<localhost|hostname|IP>/[optional-skin-path/]kiosk.html
 @unclutter -idle 0.1
 ```
-For the most part, the Kiosk page will follow the same settings as the main homepage.  Below are the settings specific to the Kiosk page, they go under the `[Extras]` section of the skin config in `weewx.conf`.
+The Kiosk page uses the same settings as the homepage unless an override below is set. Add kiosk-specific options under `[Extras]` in `weewx.conf`.
 
 | Name | Default | Description
 | ---- | ------- | -----------
-|mqtt_websockets_host_kiosk | "" | If the kiosk will be running on the local machine, you can put `localhost` here, or any other host needed. If left empty, the `mqtt_websockets_host` value will be used, and all other MQTT settings for the kiosk page will be ignored.
-|mqtt_websockets_port_kiosk | "" | If the MQTT port needs different, set it here, if left empty, the `mqtt_websockets_port` value will be used.
-|mqtt_websockets_ssl_kiosk | "" | Set to `1` if ssl should be used, if left empty, the `mqtt_websockets_ssl` value will be used.
-| forecast_interval_hours_kiosk  | 24 |  **Xweather Only** Determines which forecast is displayed when a new browser session is opened.
-| aqi_enabled_kiosk | 0 | Enable AQI for the kiosk page. If disabled, then in place of the AQI will be the current inside temperature and humidity reading. <br><br> **Please note:**<br>Displaying the inside temperature and humidity requires that those readings are in the `weewx_data.json`.  If your site is publicly accessable, anyone on the internet could see your inside data, from the json file, even if you don't allow access to the kiosk page from the public internet.
-| radar_html_kiosk | "" | If you want to use the [NWS radar](https://radar.weather.gov), or the Xweather map, put the URL of it here (it will be a very long string), or leave blank if you want to use the same radar as the homepage. <br><br>  After going to the site, select what setting you would like. If you select "weather for location" you will get a color overlay of watches and warnings for your area, you can also change the base layer to match your default theme ("Satellite" or "Dark Canvas" for the dark, any of the others for light), then click on "hide menu", next copy the url in the address bar to your `weewx.conf` file.
+| mqtt_websockets_host_kiosk | "" | MQTT broker host for the kiosk page. Use `localhost` if the broker runs on the same machine. If empty, `mqtt_websockets_host` is used and the other kiosk MQTT overrides are ignored.
+| mqtt_websockets_port_kiosk | "" | MQTT WebSocket port for the kiosk page. If empty, `mqtt_websockets_port` is used.
+| mqtt_websockets_ssl_kiosk | "" | Set to `1` to use SSL/TLS. If empty, `mqtt_websockets_ssl` is used.
+| forecast_interval_hours_kiosk | 24 | Initial forecast interval shown when a new browser session opens. Uses the same interval values as the homepage forecast controls.
+| aqi_enabled_kiosk | 0 | Enable AQI for the kiosk page. AQI can come from Xweather or Open-Meteo fallback data when available. If disabled, the kiosk shows current inside temperature and humidity instead. <br><br> **Please note:**<br>Inside temperature and humidity must be present in `weewx_data.json`. If your site is public, anyone can read those values from the JSON file even if the kiosk page itself is private.
+| radar_html_kiosk | "" | Kiosk-specific radar URL or embed HTML. Leave blank to use the homepage radar. For [NWS radar](https://radar.weather.gov), configure the map, hide the menu, then copy the URL into `weewx.conf`.
 | radar_width_kiosk | 490 | Width of the radar.
 | radar_height_kiosk | 362 | Height of the radar.
 
-It is also suggested, if you are going to display the inside temperature and humidity, to shorten the labels for `inTemp` and `inHumidity`.
+If you show inside temperature and humidity, consider shortening the labels for `inTemp` and `inHumidity`.
 ```
     [[[Labels]]]
         [[[[Generic]]]]

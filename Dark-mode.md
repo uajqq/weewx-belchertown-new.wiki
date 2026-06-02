@@ -1,11 +1,13 @@
-There are 3 options for a theme with the skin. **Dark, Light and Auto** modes. Dark mode will set your site in dark mode always. Light mode will set your site in light mode always. Auto mode will use the sunset, and sunrise times in your location (based on `latitude`, `longitude` in your weewx.conf) to automatically change the website from light to dark. Automatic dark mode happens at the sunset hour and automatic light mode happens at the sunrise hour. 
+New Belchertown has three theme modes: **dark**, **light**, and **auto**. Auto mode uses the station `latitude` and `longitude` in `weewx.conf` to switch to dark mode at sunset and light mode at sunrise.
 
-At the top of the website next to the menu bar is a toggle button. This will toggle the site from light to dark modes. 
+The menu includes a toggle button that lets each visitor switch between light and dark mode.
 
-**A note about auto mode, and the toggle slider**: If you have auto mode enabled for your site, and a visitor clicks the toggle slider, auto mode is disabled for that visitor for their session. To have the visitor restore auto mode, they will need to close the tab and re-open the tab. 
+**Auto mode and the toggle:** If a visitor uses the toggle while auto mode is enabled, auto mode is disabled for that visitor's current session. Closing and reopening the tab restores auto mode.
 
-This way when a visitor is on your site and they don't want auto mode but want dark mode always, by using the toggle button to go dark mode 100% it will keep the site on dark mode even after sunrise. Same idea for light mode if a visitor wants only light mode. **Visitors can override your auto setting using the toggle switch.** Closing the tab or the browser, or adding `?theme=auto` to the end of your URL will remove this override if the visitor wants to go back to auto mode. 
+Visitors can also restore auto mode by adding `?theme=auto` to the URL.
 
 ## Theme Override with URL Option
 
-You can also override the theme using a URL setting. Simply add `?theme=dark` or `?theme=light` at the end of the website URL to force a theme. For example: https://belchertownweather.com/?theme=dark will force the website to dark mode. **Using a URL override will also disable auto theme mode.** To reset back to normal auto theme mode, you can add `?theme=auto` to the URL, or the tab or browser must be closed and re-opened. 
+Add `?theme=dark` or `?theme=light` to the site URL to force a theme. Example: `https://belchertownweather.com/?theme=dark`
+
+Using a URL override disables auto mode for that session. To return to auto mode, use `?theme=auto` or close and reopen the tab.

@@ -1,6 +1,7 @@
-The About Page and Records Page offer some areas for custom HTML to be run. To create or edit these pages, go to the `skins/Belchertown` folder. These files should not be overwritten during skin upgrades, but it's always best to have a backup just in case!
+The About and Records pages can include custom HTML. Create the files in `skins/Belchertown`. They should not be overwritten during skin upgrades, but keep a backup.
 
 - Create (or edit) the `skins/Belchertown/about.inc` and `skins/Belchertown/records.inc` files with your text editor.
-  - These files take full HTML, so you can get fancy if you want.
-  - You can view, and use the sample file [`about.inc.example`](https://github.com/uajqq/weewx-belchertown-new/blob/master/skins/Belchertown/about.inc.example) and [`records.inc.example`](https://github.com/uajqq/weewx-belchertown-new/blob/master/skins/Belchertown/records.inc.example). Just rename to remove the `.example`, edit and you should be good to go.
+  - These files support full HTML.
+  - You can start from [`about.inc.example`](https://github.com/uajqq/weewx-belchertown-new/blob/master/skins/Belchertown/about.inc.example) and [`records.inc.example`](https://github.com/uajqq/weewx-belchertown-new/blob/master/skins/Belchertown/records.inc.example). Rename the file to remove `.example`, then edit it.
+- To customize the generated records table/cards, create `skins/Belchertown/records-table.inc`. Start from [`records-table.inc.example`](https://github.com/uajqq/weewx-belchertown-new/blob/master/skins/Belchertown/records-table.inc.example), rename it, then edit it.
 - Wait for an archive interval for the pages to be generated.

@@ -1,8 +1,8 @@
-# Belchertown Charts
+# New Belchertown Charts
 
 ## Introduction
 
-The main configuration file, `charts.conf`, is located in the `skins/Belchertown` directory and can be modified to define the charts displayed on the home page as well as the _Today_, _Week_, _Month_ and _Year_ charts pages.
+The main configuration file, `charts.conf`, is located in the `skins/Belchertown` directory and can be modified to define the charts displayed on the home page as well as the chart groups shown on the Charts page.
 
 Although specifying and defining the charts displayed can seem complex at first, the good news is that even if `charts.conf` does not exist, a default set of charts will be displayed. Editing `charts.conf`, though, will allow you to define the charts shown, their order, and their appearance. The following sections of this document will describe:
 
@@ -94,7 +94,7 @@ Although specifying and defining the charts displayed can seem complex at first,
 
 ## Quick Start
 
-The Belchertown skin charting system is extremely powerful and flexible. However it is set up so that upon installation of the skin, a set of standard charts will automatically be generated. If you don't want any charts generated, just add `highcharts_enabled = 0` in the `[[Belchertown]] [[[Extras]]]` stanza of `weewx.conf`.
+The New Belchertown skin charting system is extremely powerful and flexible. However it is set up so that upon installation of the skin, a set of standard charts will automatically be generated. If you don't want any charts generated, just add `highcharts_enabled = 0` in the `[[Belchertown]] [[[Extras]]]` stanza of `weewx.conf`.
 
 To enable changing the specific observations charted, their order or details such as type of plot or color of the lines on the charts shown, first make a copy of `charts.conf.example` and name it `charts.conf`.
 
@@ -102,15 +102,15 @@ The `charts.conf.example` (and `charts.conf` copy of it) have a number of commen
 
 ## Key Files
 
-There are 2 new files related to the new charting capabilities of the Belchertown skin that users need to be aware of. They are `charts.conf.example` and `charts.conf`. Both are located in the Belchertown skins directory. This is typically `/etc/weewx/skins/Belchertown` in Linux systems where WeeWX was installed using a package via DEB or RPM. For implementations of WeeWX that used `setup.py`, the files are located in `/home/weewx/skins/Belchertown`.
+There are two chart configuration files: `charts.conf.example` and `charts.conf`. Both are in the New Belchertown skin directory. On package installs, this is typically `/etc/weewx/skins/Belchertown`. On pip installs, paths vary; see WeeWX's [Where to find things](https://weewx.com/docs/latest/usersguide/where/) guide.
 
-Upon installation, `charts.conf.example` is placed in the `skins/Belchertown` directory. `charts.conf` does not exist until the user creates it in order to specify changes to the default charts which are displayed. Otherwise, the default charts defined in `charts.conf.example` are displayed on the Belchertown web pages.
+Upon installation, `charts.conf.example` is placed in the `skins/Belchertown` directory. `charts.conf` does not exist until the user creates it in order to specify changes to the default charts which are displayed. Otherwise, the default charts defined in `charts.conf.example` are displayed on the New Belchertown web pages.
 
 ## File Structure
 
 The file structure of both `charts.conf.example` and `charts.conf` are the same and straightforward. At the beginning of the file are detailed comments outlining the chart types and options, a description of the rainTotal observation, some tips and tricks, and a description of the Settings options available.
 
-Next come the observations and their settings for each of the charts to be plotted on the four "Charts" pages: "Today" (including charts plotted on the main web page); "Week"; "Month"; and "Year". The observations and settings for each page are located under their corresponding section stanza (`[day]`, `[week]`, `[month]` and `[year]`).
+Next come the chart groups. The default file includes `[homepage]`, `[day]`, `[week]`, `[month]`, and `[year]`. `[homepage]` is used by the homepage by default, while any group with `show_button = true` can appear on the Charts page. You can add your own groups for other time spans or specialized pages.
 
 That's it - pretty clear-cut! Just note that the syntax of the settings must be carefully followed. That syntax is described in the next section of this document.
 
@@ -118,48 +118,50 @@ That's it - pretty clear-cut! Just note that the syntax of the settings must be 
 
 - First are some global default settings including the `aggregate_type`. `aggregate_type` determines if the observation data is averaged (avg), listed as the maximum value (max), minimum value (min) or summed (sum) over the aggregate_interval. Next are the default plot line colors - 10 of them. _Note, the colors are chosen so that they show well whether the skin is in light mode or dark mode._ So if you choose to set a particular color for a plot line on a chart (instead of letting Highcharts choose it for you), you should consider using one of the 10 defaults listed.
 
-- Next are each of the four **Chart group** stanzas listed below `[day]`, `[week]`, `[month]` and `[year]`. These **_must_** be present and cannot be renamed.
+- Next are **Chart group** stanzas such as `[homepage]`, `[day]`, `[week]`, `[month]`, and `[year]`. The group name becomes the generated chart JSON name. Existing default groups can be edited, and additional custom groups can be added.
     Under each of the four **Chart group** stanzas is a series of lower level stanzas defining the charts to be plotted and their settings. The syntax of the file is described below:
 
-- **Chart group**: as noted above, these stanzas `[day]`, `[week]`, `[month]` and `[year]` must be present. They are actually the names of the json files generated to plot the charts.
+- **Chart group**: the stanza name, such as `[day]` or `[homepage]`, is the generated JSON file name used to plot the charts.
 - **Chart group level options** : if a chart within the group does not specify an option, it’ll inherit this option. As described above, the default options generally will include the `time_length` covered by the chart and the `gapsize` which determines how long a period of missing observation data results in a gap in the plotted line.
 - **Chart ID Name** (contained within a double bracket stanza`[[xxx]]`): this is used by highcharts and can be anything we want. I recommend choosing a name that signifies the chart to be plotted. In the infographic below, the names "temmplt" and "humplt" are used to denote "temperature plot" and "humidity plot". But any names could have been used.
 - **Chart-level options**: Under the **Chart ID Name** are the chart-level options that define things such as the chart's title, yAxis parameters, etc.
 - **Observations to be plotted** (contained within a triple bracket stanza`[[[xxx]]]`): these are the observations to chart in the chart. The names are case-sensitive and must match the name of the observation in the archive schema. For example `outTemp` or `inTemp` or `barometer`.
-- **Observation specific options**: Under the **Observations to be plotted** are specific overrides, such as `color`, `zIndex` (which determines which plotted line appears plotted on top of other lines on a multi-line chart) and name of the observation in the legend. If name is omitted, the default WeeWx name will be applied. For example instead of default “Outside Temperature”, you can specify just “Temperature” with the name option.
+- **Observation specific options**: Under the **Observations to be plotted** are specific overrides, such as `color`, `zIndex` (which determines which plotted line appears plotted on top of other lines on a multi-line chart) and name of the observation in the legend. If name is omitted, the default WeeWX name will be applied. For example instead of default “Outside Temperature”, you can specify just “Temperature” with the name option.
 
 ![charts.conf structure infographic](https://github.com/uajqq/weewx-belchertown-new/blob/master/assets/graphs.conf.structure.png)
+
+The image file still has a legacy `graphs.conf` name, but the v2.0 configuration file is `charts.conf`. Legacy `graphs.conf` is read with a warning and should be renamed.
 
 The syntax of the stanzas within `charts.conf` file **_must_** be carefully followed. If the charts fail to load, check the syntax for errors and revert any errors.
 
 ## Default Color Palette
 
-The Belchertown default color palette for the charts has been based on the need for light and dark themes. These colors show good contrast and visibility when the light or dark theme is enabled. Below you can see the reference table used when comparing the Belchertown Default to the Highcharts Default. For example, black cannot be used because it will not show up in dark mode. Colors have been moved up and substituted for a slight alternative that works better between the light and dark modes.
+The New Belchertown default color palette for the charts has been based on the need for light and dark themes. These colors show good contrast and visibility when the light or dark theme is enabled. Below you can see the reference table used when comparing the New Belchertown Default to the Highcharts Default. For example, black cannot be used because it will not show up in dark mode. Colors have been moved up and substituted for a slight alternative that works better between the light and dark modes.
 
-| Series Number | Belchertown Default | Preview                                           | [Highcharts Default](https://api.highcharts.com/highcharts/colors) | Preview                                           |
+| Series Number | New Belchertown Default | Preview                                           | [Highcharts Default](https://api.highcharts.com/highcharts/colors) | Preview                                           |
 | ------------- | ------------------- | ------------------------------------------------- | ------------------------------------------------------------------ | ------------------------------------------------- |
-| #1            | Blue                | ![Belchertown blue swatch](https://via.placeholder.com/28/7cb5ec/7cb5ec) | Blue                                                               | ![Highcharts blue swatch](https://via.placeholder.com/28/7cb5ec/7cb5ec) |
-| #2            | Green               | ![Belchertown green swatch](https://via.placeholder.com/28/b2df8a/b2df8a) | Black                                                              | ![Highcharts black swatch](https://via.placeholder.com/28/434348/434348) |
-| #3            | Orange              | ![Belchertown orange swatch](https://via.placeholder.com/28/f7a35c/f7a35c) | Green                                                              | ![Highcharts green swatch](https://via.placeholder.com/28/90ed7d/90ed7d) |
-| #4            | Purple              | ![Belchertown purple swatch](https://via.placeholder.com/28/8c6bb1/8c6bb1) | Orange                                                             | ![Highcharts orange swatch](https://via.placeholder.com/28/f7a35c/f7a35c) |
-| #5            | Pink                | ![Belchertown pink swatch](https://via.placeholder.com/28/dd3497/dd3497) | Purple                                                             | ![Highcharts purple swatch](https://via.placeholder.com/28/8085e9/8085e9) |
-| #6            | Yellow              | ![Belchertown yellow swatch](https://via.placeholder.com/28/e4d354/e4d354) | Pink                                                               | ![Highcharts pink swatch](https://via.placeholder.com/28/f15c80/f15c80) |
-| #7            | Dark Blue           | ![Belchertown dark blue swatch](https://via.placeholder.com/28/268bd2/268bd2) | Yellow                                                             | ![Highcharts yellow swatch](https://via.placeholder.com/28/e4d354/e4d354) |
-| #8            | Red                 | ![Belchertown red swatch](https://via.placeholder.com/28/f45b5b/f45b5b) | Teal Green                                                         | ![Highcharts teal green swatch](https://via.placeholder.com/28/2b908f/2b908f) |
-| #9            | Dark Purple         | ![Belchertown dark purple swatch](https://via.placeholder.com/28/6a3d9a/6a3d9a) | Red                                                                | ![Highcharts red swatch](https://via.placeholder.com/28/f45b5b/f45b5b) |
-| #10           | Dark Green          | ![Belchertown dark green swatch](https://via.placeholder.com/28/33a02c/33a02c) | Sky Blue                                                           | ![Highcharts sky blue swatch](https://via.placeholder.com/28/91e8e1/91e8e1) |
+| #1            | Blue                | ![New Belchertown blue swatch](https://via.placeholder.com/28/7cb5ec/7cb5ec) | Blue                                                               | ![Highcharts blue swatch](https://via.placeholder.com/28/7cb5ec/7cb5ec) |
+| #2            | Green               | ![New Belchertown green swatch](https://via.placeholder.com/28/b2df8a/b2df8a) | Black                                                              | ![Highcharts black swatch](https://via.placeholder.com/28/434348/434348) |
+| #3            | Orange              | ![New Belchertown orange swatch](https://via.placeholder.com/28/f7a35c/f7a35c) | Green                                                              | ![Highcharts green swatch](https://via.placeholder.com/28/90ed7d/90ed7d) |
+| #4            | Purple              | ![New Belchertown purple swatch](https://via.placeholder.com/28/8c6bb1/8c6bb1) | Orange                                                             | ![Highcharts orange swatch](https://via.placeholder.com/28/f7a35c/f7a35c) |
+| #5            | Pink                | ![New Belchertown pink swatch](https://via.placeholder.com/28/dd3497/dd3497) | Purple                                                             | ![Highcharts purple swatch](https://via.placeholder.com/28/8085e9/8085e9) |
+| #6            | Yellow              | ![New Belchertown yellow swatch](https://via.placeholder.com/28/e4d354/e4d354) | Pink                                                               | ![Highcharts pink swatch](https://via.placeholder.com/28/f15c80/f15c80) |
+| #7            | Dark Blue           | ![New Belchertown dark blue swatch](https://via.placeholder.com/28/268bd2/268bd2) | Yellow                                                             | ![Highcharts yellow swatch](https://via.placeholder.com/28/e4d354/e4d354) |
+| #8            | Red                 | ![New Belchertown red swatch](https://via.placeholder.com/28/f45b5b/f45b5b) | Teal Green                                                         | ![Highcharts teal green swatch](https://via.placeholder.com/28/2b908f/2b908f) |
+| #9            | Dark Purple         | ![New Belchertown dark purple swatch](https://via.placeholder.com/28/6a3d9a/6a3d9a) | Red                                                                | ![Highcharts red swatch](https://via.placeholder.com/28/f45b5b/f45b5b) |
+| #10           | Dark Green          | ![New Belchertown dark green swatch](https://via.placeholder.com/28/33a02c/33a02c) | Sky Blue                                                           | ![Highcharts sky blue swatch](https://via.placeholder.com/28/91e8e1/91e8e1) |
 
 There have been multiple sources used to create this hybrid color palette and [this list](https://nagix.github.io/chartjs-plugin-colorschemes/colorchart.html) has been a great help.
 
 ## The rainTotal observation
 
-The built in "rain" observation is really "bucket tips". The chart will show when the bucket tipped and that's it. Using the special built in `rainTotal` observation - unique to Belchertown - will increment those bucket tips across the timespan, showing you the total rain for that timespan.
+The built in "rain" observation is really "bucket tips". The chart will show when the bucket tipped and that's it. Using the special built in `rainTotal` observation - unique to New Belchertown - will increment those bucket tips across the timespan, showing you the total rain for that timespan.
 
 ## The weatherRange observation
 
-Another observation which is unique to the Belchertown skin is the weatherRange. [Inspired by this post](https://www.highcharts.com/blog/tutorials/209-the-art-of-the-chart-weather-radials/), the weather range will show you a `columnrange` of the observation's min and max for the timespan selected. If you're using `outTemp` as your range observation, the columns will be colored based on the average outTemp.
+Another observation which is unique to the New Belchertown skin is the weatherRange. [Inspired by this post](https://www.highcharts.com/blog/tutorials/209-the-art-of-the-chart-weather-radials/), the weather range will show you a `columnrange` of the observation's min and max for the timespan selected. If you're using `outTemp` as your range observation, the columns will be colored based on the average outTemp.
 
-**Why can't you just use `columnrange` as a [chart type](#type)?** Highcharts requires the column range output to be in a specific way. The y axis has to have a min and max within the series data. Standard Belchertown aggregation methods do not do this by default. So I created `weatherRange` as a way to aggregate the min/max of the observation you want to chart. This allows you more control over which observations you want to see min and max for (or the range).
+**Why can't you just use `columnrange` as a [chart type](#type)?** Highcharts requires the column range output to be in a specific way. The y axis has to have a min and max within the series data. Standard New Belchertown aggregation methods do not do this by default. So I created `weatherRange` as a way to aggregate the min/max of the observation you want to chart. This allows you more control over which observations you want to see min and max for (or the range).
 
 As a result, this requires you to specify the observation to be charted by using the `range_type` option. This must match one of the archive schema observation names.
 
@@ -279,13 +281,13 @@ This is the time length the chart will show. There are two ways to define this.
    - **(Default)** year = calendar year start on 1st day of the year.
    - year_to_now = Jan 1 of the current year to the timestamp of when the report is run.
    - days_ago = calendar day starting at midnight the day before, or midnight on the day from time_ago.
-   - weeks_ago = calendar week starting last week at midnight, or the week ago from time_ago. Week start day is defined in weewx.conf Station details.
+   - weeks_ago = calendar week starting last week at midnight, or the week ago from time_ago. Week start day is defined in `weewx.conf` Station details.
    - months_ago = calendar month starting on the 1st day of last month, or the month ago from time_ago.
    - years_ago = calendar year starting on 1st day of last year, or the year ago from time_ago.
    - day_specific = a specific day which you want to chart. Must be used in combination with options: day_specific, month_specific and year_specific
    - month_specific = a specific month which you want to chart. Must be used in combination with options: month_specific and year_specific
    - year_specific = a specific year which you want to chart. Must be used in combination with option: year_specific
-   - `year_to_now`: In WeeWx 4+, the method which gets results from the database for `archiveYearSpan` (aka `time_length = year`) will return a full year's worth of data - even if the year hasn't ended. So if your chart is being created on February 1, you'll have data from Jan 1 to Feb 1, but the chart will continue to Dec 31 with empty plots. If you do not want a semi-empty chart, and instead want Jan 1 to "today", then use the `year_to_now` for `time_length`.
+   - `year_to_now`: The method which gets results from the database for `archiveYearSpan` (aka `time_length = year`) can return a full year's worth of data - even if the year hasn't ended. So if your chart is being created on February 1, you'll have data from Jan 1 to Feb 1, but the chart will continue to Dec 31 with empty plots. If you do not want a semi-empty chart, and instead want Jan 1 to "today", then use the `year_to_now` for `time_length`.
    - hour_ago_to_now = Use with `time_ago` to specify the number of hours ago to chart up until the current time. Example: `time_ago = 5` would chart 5 hours ago to now.
    - day_ago_to_now = Use with `time_ago` to specify the number of days ago to chart up until the current time. Example: `time_ago = 5` would chart 5 days ago to now.
    - week_ago_to_now = Use with `time_ago` to specify the number of weeks ago to chart up until the current time. Example: `time_ago = 5` would chart 5 weeks ago to now.
@@ -457,7 +459,7 @@ If the charts JSON file doesn't exist, it will be created on first run.
 
 The timestamp of the file is used as the trigger on when to generate a new chart.
 
-**Why does Belchertown use the file timestamp?** Because WeeWx can be restarted, we can't use an in-memory variable or timer to do the time comparison. So we have to use something constant, like the file's timestamp.
+**Why does New Belchertown use the file timestamp?** Because WeeWX can be restarted, we can't use an in-memory variable or timer to do the time comparison. So we have to use something constant, like the file's timestamp.
 
 Options are:
 
@@ -595,7 +597,7 @@ Certain chart types support polar, or radials. For example if you're creating a 
 - Example config: `width = 100%`
 - Example config: `width = 100px`
 
-This will override any Belchertown assumptions for chart width to your specified width. A note that 100% will fit the container that is holding the chart container, and not be 100% the width of the screen.
+This will override any New Belchertown assumptions for chart width to your specified width. A note that 100% will fit the container that is holding the chart container, and not be 100% the width of the screen.
 
 You can use percentage or pixels.
 
@@ -603,7 +605,7 @@ You can use percentage or pixels.
 
 - Example config: `height = 60px`
 
-This will override any Belchertown assumptions for chart height to your specific height. A note that 100% will fit the container that is holding the chart, and not be 100% the height of the screen.
+This will override any New Belchertown assumptions for chart height to your specific height. A note that 100% will fit the container that is holding the chart, and not be 100% the height of the screen.
 
 You can use percentage or pixels.
 
@@ -722,7 +724,7 @@ And here is an example of `yAxis_tickInterval = 0.1`
 
 - Example config: `gapSize = 3600000`
 
-The gapSize setting is defined in milliseconds and will show a gap if the time between two points is equal to or greater than the value of the gapSize. For example, if your `archive_interval` from weewx.conf is 300 seconds (5 minutes), then it makes sense to show a gap for any point that is larger than 5 minutes **on the day chart** since that aggregate is 5 minutes. This indicates that this point in time is missing, and there's no data to chart.
+The gapSize setting is defined in milliseconds and will show a gap if the time between two points is equal to or greater than the value of the gapSize. For example, if your `archive_interval` from `weewx.conf` is 300 seconds (5 minutes), then it makes sense to show a gap for any point that is larger than 5 minutes **on the day chart** since that aggregate is 5 minutes. This indicates that this point in time is missing, and there's no data to chart.
 
 For something like the week charts, that `aggregate_interval` is 3600 seconds (or 1 day), so the `gapSize` should be `3600000` to represent 1 day in milliseconds. Which means if the time between two points is greater than 1 day it will show a gap to represent that no data is available.
 
@@ -769,15 +771,15 @@ This setting allows you to enable or disable the legend on the chart. This optio
 
 - Example config: `tooltip_date_format = "dddd LL"`
 
-The charts all have a tooltip - which is the hovering box of chart value information. There's defaults for the date and time formatting - mostly it's automatic based on your locale. If you find that you want to change the tooltip date time format, then the `tooltip_date_format` allows you to do that. The tooltips use moment.js for its formatting. You will need to [refer to their documentation on the strings to use to format](https://momentjs.com/docs/#/parsing/string-format/) the text.
+Charts use tooltips to show values on hover. Date and time formatting is automatic by default and follows your locale. Use `tooltip_date_format` to override that format. Tooltip dates use [Moment.js format strings](https://momentjs.com/docs/#/parsing/string-format/).
 
-In the example above, `dddd LL` would return Friday May 31 2019 if your locale was United States English. That's because `LL` is a special locale aware format.
+In the example above, `dddd LL` returns a value such as `Friday May 31 2019` for a United States English locale. `LL` is locale-aware.
 
-If you used `tooltip_date_format = "MM-DD-YY"` you would get a date format similar to `05-31-19`. Plenty of more information is in the moment.js String + Format documentation.
+If you use `tooltip_date_format = "MM-DD-YY"`, the result is similar to `05-31-19`.
 
-### Almost every Highcharts Series options are accepted!
+### Almost every Highcharts Series option is accepted
 
-If you find an option that isn't documented here, but is on the [Highcharts documentation for Series data configurations](https://api.highcharts.com/highcharts/series), it'll most likely be accepted to work. For example, if you want to change the line width on hover, you can do this below.
+If an option is not documented here but is in the [Highcharts Series documentation](https://api.highcharts.com/highcharts/series), it will usually work. For example, to change the line width on hover:
 
 `windDir` will become the Highcharts series, and anything underneath is series data options. Like this one for the [states hover lineWidthPlus option](https://api.highcharts.com/highcharts/plotOptions.series.marker.states.hover).
 
@@ -794,11 +796,11 @@ Please share any unique charts with the community!
 
 ### Tooltip date time formatting
 
-Highcharts uses moment.js' string format to convert the time into a display format you like. The formats you can use are at https://momentjs.com/docs/#/parsing/string-format/.
+Highcharts uses Moment.js format strings to display tooltip dates and times.
 
-Add `tooltip_date_format` to the chart group, and define the time format you want. `LLL` in the example below is locale aware and will adjust the day and months around based on your locale. For example in my locale it will show `May 15 2019 9:00 AM` as an example. If you do not want locale, and rather specify your own format for day/month, you can use `DD/MM` which will give you `31/05`.
+Add `tooltip_date_format` to the chart group and define the format you want. `LLL` is locale-aware, so it adjusts month and day order for the selected locale. To avoid locale-aware formatting, use explicit tokens such as `DD/MM`.
 
-If the locale aware string formats aren't working for you then go long hand with the formatting. For example if you want `Wednesday 15 May 20:25` you would use this formatting: `dddd DD MMM HH:mm`.
+For example, to show `Wednesday 15 May 20:25`, use `dddd DD MMM HH:mm`.
 
 For a full explanation of the format tokens, see the [Translation and Localization](Translation-and-Localization#a-note-about-date-and-time-formatting-in-your-locale) page.
 
@@ -840,7 +842,7 @@ Here you can see barometer is defined to use 5 decimals using the `decimals = 5`
                 thousandsSep = ","
 ```
 
-In this example below, we are letting WeeWx define how many decimals from weewx.conf's StringFormats section (since decimals is not explicitly defined here), and will have the `,` for the decimal point and nothing for the thousands separator (nothing means no space and no character).
+In this example below, we are letting WeeWX define how many decimals from `weewx.conf`'s StringFormats section (since decimals is not explicitly defined here), and will have the `,` for the decimal point and nothing for the thousands separator (nothing means no space and no character).
 
 ![barometer number formatting example using comma decimal point](https://user-images.githubusercontent.com/3484775/57779133-8579e700-76f3-11e9-8fef-2c36d6f8c303.png)
 
@@ -895,7 +897,7 @@ Here's an example of how the plot specified by the settings above looks:
 
 #### Wind barb chart
 
-A wind barb chart uses an arrow to represent the direction of the wind, and barbs to represent the speed in knots. Each half-notch represents 5 knots, like so (from the NWS): 
+A wind barb chart uses an arrow to represent the direction of the wind, and barbs to represent the speed in knots. Each half-notch represents 5 knots, like so (from the NWS):
 <img width="975" height="158" alt="NWS wind barb notation key showing barb symbols by knot speed" src="https://github.com/user-attachments/assets/7cc7236d-9865-4bda-a410-91e05c9a2de3" />
 
 
@@ -917,7 +919,7 @@ Note that because of crowding, Highcharts can't always display every single flag
 ```
 <img width="807" height="435" alt="windBarb chart with aggregate settings to preserve peak barbs" src="https://github.com/user-attachments/assets/dbfaf539-6781-4e8b-9ef2-4de32a0d8460" />
 
-Now the barbs correctly show the maximum speed as two full notches (20-24 kts). 
+Now the barbs correctly show the maximum speed as two full notches (20-24 kts).
 
 You can also choose if the wind barbs are calculated from wind speed or wind gusts by setting `wind_obs`. The default is wind speed.
 ```
@@ -1001,7 +1003,7 @@ The `yAxis_softMax` allows you to specify a soft max for the yAxis if you want a
 
 - And here's the skin's emulation of the same chart:
 
-![Belchertown Skin Hays Chart](https://user-images.githubusercontent.com/46248396/85959304-96be9b00-b969-11ea-91bc-fbfa03c7b14a.jpeg)
+![New Belchertown Skin Hays Chart](https://user-images.githubusercontent.com/46248396/85959304-96be9b00-b969-11ea-91bc-fbfa03c7b14a.jpeg)
 
 ---
 
@@ -1029,7 +1031,7 @@ The `yAxis_softMax` allows you to specify a soft max for the yAxis if you want a
         zIndex = 2
 ```
 
-This plot combines the UV, Solar Radiation and maxSolarRad observations into 1 chart. **Note**: The `maxSolarRad` observation is not a default for weewx. It requires `pyephem` to be installed and your WeeWx schema to be extended. The maxSolarRad is displayed here in an area chart, with a background yellow color fill. The UV chart is on the right yAxis with a minimum of 0 and maximum of 14 for that axis. The solar radiation only has a color override, which returns this chart. Thanks to Belchertown user @41south for this great chart combination!
+This plot combines the UV, Solar Radiation and maxSolarRad observations into 1 chart. **Note**: The `maxSolarRad` observation is not a default for weewx. It requires `pyephem` to be installed and your WeeWX schema to be extended. The maxSolarRad is displayed here in an area chart, with a background yellow color fill. The UV chart is on the right yAxis with a minimum of 0 and maximum of 14 for that axis. The solar radiation only has a color override, which returns this chart. Thanks to New Belchertown user @41south for this great chart combination!
 
 ![UV and Solar Radiation](https://github.com/uajqq/weewx-belchertown-new/blob/master/assets/solar_uv_mixed_area_plot.jpg)
 
@@ -1061,7 +1063,7 @@ Rounded ends with custom color:
 
 ![gauge chart with rounded ends and custom color](https://user-images.githubusercontent.com/46248396/103161702-c97c0b80-47b3-11eb-89be-9c923e8f6f4b.jpeg)
 
-Color can be set to change based on the value being displayed. If this option is turned on, colors are automatically set on a rainbow gradient from the minimum to maximum value. 
+Color can be set to change based on the value being displayed. If this option is turned on, colors are automatically set on a rainbow gradient from the minimum to maximum value.
 
 ```
     [[exampleGauge]]
@@ -1103,9 +1105,9 @@ Use the `time_length`, `aggregate_type`, and `aggregate_interval` options togeth
 
 #### AQI chart
 
-If you have AQI data in your database, or if `forecast_enabled = 1` and `forecast_provider` is set to `"xweather"` (or legacy `"aeris"`) in weewx.conf, you can configure a gauge chart that displays current AQI. AQI is taken from the closest reporting station within 25 miles.
+If you have AQI data in your database, or if `aqi_enabled = 1` and forecast-backed AQI data is available, you can configure a gauge chart that displays current AQI. Xweather can provide AQI directly. v2.0 can also use Open-Meteo air-quality fallback data for NWS, Open-Meteo, and Pirate Weather configurations when coordinates are available.
 
-The categories used are the default US-EPA labels in American English: “good,” “moderate,” “unhealthy for some” (modified from “unhealthy for sensitive groups”), “unhealthy,” “very unhealthy,” and “hazardous.” You can update those labels in either weewx.conf or skin.conf as necessary—see the “Translating the skin” section of the readme.
+The categories use default US-EPA labels in American English: "good", "moderate", "unhealthy for some", "unhealthy", "very unhealthy", and "hazardous". You can update those labels in `weewx.conf` or `skin.conf`; see [Translating the Skin](Translation-and-Localization#translating-the-skin).
 
 The special `aqiChart` observation has been removed as of v1.8. Use the standard gauge chart with the `aqi` observation instead, as shown below:
 
@@ -1164,7 +1166,7 @@ With this config, the color of the chart changes to match the US-EPA AQI categor
 
 If you want to show a bar chart that has values on both sides of the 0 xAxis, you can use the example below. This will show positive numbers below the 0, allowing you to show multiple observations in a "mirror". The key is to use the `stacking` option, and the `mirrored_value` option.
 
-**Note**: These observations in this example are not part of weewx. You would have to expand your WeeWx database to include energy values like this. That process is not covered under the Belchertown skin scope.
+**Note**: These observations in this example are not part of weewx. You would have to expand your WeeWX database to include energy values like this. That process is not covered under the New Belchertown skin scope.
 
 ```
 [[chart6]]
@@ -1327,7 +1329,7 @@ The third chart shows you all the rain for 2018 grouped by month. This way you c
 
 #### Using data_binding
 
-If you have data in another database than the primary WeeWx database, then you can use the data_binding option to retrieve that data to visualize it in a chart. For example if you have a lightning sensor, or an SDR Receiver and it's logging to a separate database you can use a config similar to this one.
+If you have data in another database than the primary WeeWX database, then you can use the data_binding option to retrieve that data to visualize it in a chart. For example if you have a lightning sensor, or an SDR Receiver and it's logging to a separate database you can use a config similar to this one.
 
 Things to notice: `data_binding` is below the 2 bracket section, and the words in the 3 brackets must match the column name in your custom database.
 
@@ -1704,7 +1706,7 @@ If you want to remove the yAxis label all together, you can set the yAxisLabel t
 
 #### An unknown observation and its label
 
-This will have NO yAxis label since `lightning_strikes` and `avg_distance` are not a known built-in WeeWx observation - so there's no label or unit label.
+This will have NO yAxis label since `lightning_strikes` and `avg_distance` are not a known built-in WeeWX observation - so there's no label or unit label.
 
 Setting the yAxis label is easy! Just see one of the examples above.
 
@@ -1748,9 +1750,9 @@ Setting the yAxis label is easy! Just see one of the examples above.
   - #91e8e1 - aqua
 
 - Special rainTotal Observation Type:
-    The WeeWx archive type `"rain"` actually counts "bucket tips". That is, when the rain fills your rain collector and the bucket tips to count that rain measurement. The chart generated for `rain` will only show when the bucket tipped. It is not an aggregated total. Using the special built in `rainTotal` observation - unique to Belchertown - will increment those bucket tips across the chart's time period, showing you the **total rain calculation** for that time period. This means that any calculated rain total which precedes the beginning of the chart time period will **not** be added to the rain total plotted on the chart.
+    The WeeWX archive type `"rain"` actually counts "bucket tips". That is, when the rain fills your rain collector and the bucket tips to count that rain measurement. The chart generated for `rain` will only show when the bucket tipped. It is not an aggregated total. Using the special built in `rainTotal` observation - unique to New Belchertown - will increment those bucket tips across the chart's time period, showing you the **total rain calculation** for that time period. This means that any calculated rain total which precedes the beginning of the chart time period will **not** be added to the rain total plotted on the chart.
 
-- A missing Y Axis label. If your yAxis label is missing, it may mean that the observation doesn't have a label that WeeWx has built-in. You can do 1 of two things. First, re-order the items in the chart so the last observation is different since this is the label typically used. If that doesn't solve it, then you can add a custom yAxis label using `yAxis_label`. Within your chart group, add `yAxis_label = Your Label Here` and the chart will display this text. For example in this chart configuration `maxSolarRad` is the last observation, so that will be what's used for the yAxis label. Since WeeWx doesn't have a label for `maxSolarRad` built-in, it'll be an empty `()` on the chart. In this example we are adding our own custom label for that observation.
+- A missing Y Axis label. If your yAxis label is missing, it may mean that the observation doesn't have a label that WeeWX has built-in. You can do 1 of two things. First, re-order the items in the chart so the last observation is different since this is the label typically used. If that doesn't solve it, then you can add a custom yAxis label using `yAxis_label`. Within your chart group, add `yAxis_label = Your Label Here` and the chart will display this text. For example in this chart configuration `maxSolarRad` is the last observation, so that will be what's used for the yAxis label. Since WeeWX doesn't have a label for `maxSolarRad` built-in, it'll be an empty `()` on the chart. In this example we are adding our own custom label for that observation.
 
 ```
     [[solarRadChart]]
@@ -1762,12 +1764,12 @@ Setting the yAxis label is easy! Just see one of the examples above.
             name = Theoretical Max Solar Radiation
 ```
 
-- It is possible to specify different plots (and/or plot definitions) on the Belchertown home page than those on the Today Charts page. For instance the front page can show plots since midnight of the current day, while the Today Charts page can show those same (or different) plots with data from the past 24 hours. To do this, just change the entries under the Chart Group section in **charts.conf** called `[homepage]`. Under this section add the charts you want plotted on the home page with their associated options. If you want to mirror an existing Chart Group (_e.g._ `[week]`) and don't want to copy all of the entries from that Chart Group to the `[homepage]` Chart Group, you can just add highcharts_homepage_chartgroup = week to the \[\[Belchertown\]\] \[\[\[Extras\]\]\] stanza in the weewx.conf file. (The variable highcharts_homepage_chartgroup is set to homepage by default in skin.conf). Be sure to reload WeeWX or restart it if you make a change in weewx.conf and then run `weectl report run` (or wait for an archive interval).
+- You can use different plots on the New Belchertown home page and the Today Charts page. Add homepage charts under the `[homepage]` chart group in `charts.conf`. To mirror another chart group, set `highcharts_homepage_chartgroup = week` in the `[[Belchertown]] [[[Extras]]]` stanza in `weewx.conf`. Reload or restart WeeWX after changing `weewx.conf`, then run `weectl report run` or wait for an archive interval.
 
-- Additionally, a plot can be added to any Belchertown page that supports `.inc` files (e.g. Records page, About page and the home page `index_hooks`)! For example let's work on the About page. To do this, add a new Chart Group section in **charts.conf** called `[about]` and add one or more plot definitions there. Then open your `about.inc` file and at the top enter this: `<script type='text/javascript'>showChart("about");</script>`. Then within the content of your About page, you would place a line like this where you want the chart to appear: `<div id="**YOUR-CHART-ID**"></div>`. Replace `YOUR-CHART-ID` with the Chart ID name (or names) that you gave the chart under the `[about]` section in charts.conf. Repeat this `<div>` for each custom chart you wish to display, changing the `id=` with your chart ID. An example can be seen at [https://belchertownweather.com/about/](https://belchertownweather.com/about/ "Belchertown Weather About page")
+- You can add charts to any New Belchertown page that supports `.inc` files, such as the Records page, About page, and home page hooks. For the About page, add an `[about]` chart group in `charts.conf`, then add this to the top of `about.inc`: `<script type='text/javascript'>showChart("about");</script>`. Place `<div id="YOUR-CHART-ID"></div>` where the chart should appear, replacing `YOUR-CHART-ID` with the chart ID from `charts.conf`.
 
 ## What to do if you need help
 
-If your charts aren't rendering properly, enable the `belchertown_debug` setting in your skin.conf and restart weewx. Then run the reports (or wait for an archive interval). Using your browsers Developer Tools ([Chrome](https://developer.chrome.com/docs/devtools/), [Firefox](https://developer.mozilla.org/en-US/docs/Tools/Browser_Console), [Edge](https://learn.microsoft.com/en-us/microsoft-edge/devtools-guide-chromium/console/)) open the JavaScript console and refresh your page. This console will have a lot of information which can help you determine what may have gone wrong. Such as a malformed charts.conf, a chart group missing, etc. Check these debug messages first to see if it can clue you in to what may have gone wrong.
+If charts are not rendering, set `belchertown_debug = 1`, restart WeeWX, then run the reports or wait for an archive interval. Open your browser's JavaScript console ([Chrome](https://developer.chrome.com/docs/devtools/console), [Firefox](https://firefox-source-docs.mozilla.org/devtools-user/web_console/index.html), [Edge](https://learn.microsoft.com/en-us/microsoft-edge/devtools-guide-chromium/console/)) and refresh the page. The debug output can show malformed `charts.conf` syntax, missing chart groups, and similar issues.
 
 For general help with WeeWX or to report a bug, see the [Getting Help](Translation-and-Localization#getting-help) section.
