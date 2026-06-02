@@ -26,10 +26,10 @@ Restart WeeWX after changing options, then wait for an archive interval or run `
 | `aqi_enabled` | `0` | Enable AQI display. Xweather can provide AQI directly; v2.0 can also use Open-Meteo air-quality fallback data when coordinates are available. |
 | `aqi_location_enabled` | `0` | Show the AQI reporting location under the AQI value when the provider includes one. |
 | `almanac_extras` | `1` | Show extra sun, moon, and almanac details when available. Detailed celestial timings require PyEphem/Skyfield support from the WeeWX environment. |
-| `align_solar_path` | `"transit"` | Controls how the sun/moon path diagram is aligned. Exact values are `off`, `now`, and `transit`. |
+| `align_solar_path` | `"transit"` | Controls how the sun/moon path diagram is aligned. `transit` aligns the sun and moon curve so the apex is always in the center. `now` aligns the sun and moon to the center at all times. `off` turns off all alignment. |
 | `beaufort_category` | `0` | Show the current Beaufort category under wind speed. For live updates, make sure WeeWX includes Beaufort values in MQTT packets. |
 | `beaufort_category_gusts` | `0` | Use wind gust speed for the Beaufort category. `beaufort_category` must also be enabled. |
-| `wind_compass_marker` | `""` | Wind compass marker style. Set to `triangle` or `windbarb`; empty uses the default marker. |
+| `wind_compass_marker` | `""` | Wind compass marker style. Set to `triangle` or `windbarb`, which adds notches to the indicator based on wind speed. Empty uses the default marker. |
 | `wind_compass_source` | `""` | Wind speed source for wind-barb markers. Use `windSpeed` or `windGust`; empty uses the default. |
 | `back_to_top_button_enabled` | `0` | Show a floating back-to-top button on all pages. |
 | `back_to_top_button_position` | `0` | Button position. `0` = right side, `1` = left side. |
