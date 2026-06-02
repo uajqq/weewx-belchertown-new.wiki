@@ -9,7 +9,7 @@ Restart WeeWX after changing options, then wait for an archive interval or run `
 | Name | Default | Description |
 | ---- | ------- | ----------- |
 | `belchertown_locale` | `"auto"` | Locale used by the skin. Locale affects labels, decimal separators, and time formatting. `"auto"` uses the server locale. To override it, use `locale.encoding` format, such as `"en_US.UTF-8"` or `"de_DE.UTF-8"`. The locale must already be installed on your server. |
-| `theme` | `"auto"` | Site theme. Options are `light`, `dark`, and `auto`. Auto uses the system theme if available, otherwise switches at sunrise and sunset using the station latitude and longitude. |
+| `theme` | `"auto"` | Site theme. Options are `light`, `dark`, and `auto`. Auto uses the system theme if available, otherwise switches at sunrise and sunset using the station latitude and longitude. Add `?theme=dark` or `?theme=light` to the site URL to force a theme. Example: `https://belchertownweather.com/?theme=dark`|
 | `theme_toggle_enabled` | `1` | Show the light/dark toggle in the navigation menu. |
 | `site_title` | `"My Weather Website"` | Text used when `logo_image` is not set. |
 | `logo_image` | `""` | Full URL to the light-theme logo image. 330 by 80 pixels works best without custom CSS. |
