@@ -1,25 +1,8 @@
-New Belchertown v2.0 works with the defaults below. Add only the options you want to override.
+To change an, edit `weewx.conf`, find `[StdReport]`, then uncomment and change values under `[[new-belchertown]]` and `[[[Extras]]]`.
 
-To override an option, edit `weewx.conf`, find `[StdReport]`, then add values under `[[new-belchertown]]` and `[[[Extras]]]`:
+Values in `weewx.conf` survive skin upgrades. Values changed directly in `skin.conf` can be overwritten, so don't change that file unless you have some other reason.
 
-```
-[StdReport]
-    [[new-belchertown]]
-        skin = new-belchertown
-        HTML_ROOT = new-belchertown
-        enable = true
-        [[[Extras]]]
-            logo_image = "https://belchertownweather.com/images/content/btownwx-logo-slim.png"
-            footer_copyright_text = "BelchertownWeather.com"
-            forecast_provider = nws
-            forecast_alert_enabled = 1
-            earthquake_enabled = 1
-            twitter_enabled = 1
-```
-
-Values in `weewx.conf` survive skin upgrades. Values changed directly in `skin.conf` can be overwritten.
-
-Restart WeeWX after changing options, then wait for an archive interval or run `sudo weectl report run`.
+Restart WeeWX after changing options, then wait for an archive interval or run `weectl report run`.
 
 ## General Options
 
