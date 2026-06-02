@@ -15,7 +15,7 @@ You can then submit the full URL to your sitemap to search engine tools. Example
 * [Yandex](https://webmaster.yandex.com/)
 * [Baidu](https://ziyuan.baidu.com/)
 
-Then add this line to the bottom of `skins/Belchertown/robots.txt`, using your sitemap URL:
+Then add this line to the bottom of `skins/new-belchertown/robots.txt`, using your sitemap URL:
 
 ```
 Sitemap: http://YOURWEBSITE/sitemap.xml

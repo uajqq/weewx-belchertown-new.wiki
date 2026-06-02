@@ -2,13 +2,13 @@
 * A: New Belchertown v2.0 requires WeeWX 5.0 or newer.
 ---
 * Q: What should the report section be called?
-* A: Use `[[Belchertown]]` with `skin = Belchertown`. The project is New Belchertown, but the installed skin directory/report skin name is `Belchertown`.
+* A: Use `[[new-belchertown]]` with `skin = new-belchertown`. The project display name is New Belchertown, and the installed skin directory/report skin name is `new-belchertown`.
 ---
 * Q: Do I need a forecast API key?
 * A: Not for the default v2.0 forecast setup. Forecasts are enabled by default with `forecast_provider = nws`, and the skin falls back to Open-Meteo when NWS data is unavailable for a cycle. Xweather and Pirate Weather remain optional providers. See [Default Forecasts (NWS and Open-Meteo)](Default-Forecasts-%28NWS-and-Open-Meteo%29).
 ---
 * Q: How do I turn forecasts off?
-* A: Set `forecast_enabled = 0` under `[StdReport][[Belchertown]][[[Extras]]]`.
+* A: Set `forecast_enabled = 0` under `[StdReport][[new-belchertown]][[[Extras]]]`.
 ---
 * Q: Why does the forecast use Open-Meteo when I configured NWS?
 * A: NWS is the default provider, but the v2.0 generator switches to Open-Meteo for that report cycle if NWS forecast or current-condition data is unavailable.
@@ -30,6 +30,12 @@
 ---
 * Q: I set an MQTT password, but the browser connects without auth.
 * A: v2.0 only sends MQTT authentication when `mqtt_websockets_username` is nonempty. Set both username and password, or configure the broker for anonymous read-only access to the public topic.
+---
+* Q: Why did live updates stop after a while?
+* A: Standard pages disconnect after `disconnect_live_website_visitor` milliseconds, which defaults to 30 minutes. Set it to `0`, use `?stayconnected=true`, or use the `/pi` or `kiosk.html` display pages if you need a long-running screen. If the broker gets quiet for `last_updated_alert_threshold` seconds, the page marks the connection as lost and shows a continue button.
+---
+* Q: How can I inspect the latest live MQTT data in the browser?
+* A: On standard pages with MQTT WebSockets enabled, click the info button beside the last-updated status. It shows the live update status, displayed time, exact time, and latest MQTT packet fields.
 ---
 * Q: My units are wrong in an MQTT-enabled field.
 * A: Configure the MQTT extension to publish the units you want. For example, if MQTT publishes rain in centimeters but you want millimeters, use a `weewx-mqtt` input override:
@@ -69,8 +75,8 @@
 * A: Check your system log. New Belchertown logs successful downloads and errors from forecast, current-condition, AQI, and earthquake refreshes.
 ---
 * Q: I see errors like these:
-    * `No such file or directory '/home/weewx/skins/Belchertown/about.inc'`
-    * `No such file or directory '/home/weewx/skins/Belchertown/records.inc'`
+    * `No such file or directory '/home/weewx/skins/new-belchertown/about.inc'`
+    * `No such file or directory '/home/weewx/skins/new-belchertown/records.inc'`
 * A: Create the custom include files or start from the `.inc.example` files. See [About page and Records page](About-page-and-Records-page).
 ---
 * Q: My NOAA reports are blank.
@@ -80,10 +86,10 @@
 * A: WeeWX may not have enough station data yet, or the observation is not present in your database/packet data. Wait a few archive intervals and confirm the observation exists.
 ---
 * Q: How do I change my site title and page headers?
-* A: The skin uses labels for page text. Copy the labels you want to change into your `[Belchertown]` section in `weewx.conf` so they survive upgrades. See [Translation and Localization](Translation-and-Localization).
+* A: The skin uses labels for page text. Copy the labels you want to change into your `[new-belchertown]` section in `weewx.conf` so they survive upgrades. See [Translation and Localization](Translation-and-Localization).
 ---
 * Q: Why is New Belchertown slow after upgrading to WeeWX v5?
 * A: Older databases may not use the `wview-extended` schema expected by current WeeWX reports. See [Database schema](Database-schema).
 ---
 * Q: How do I uninstall this skin?
-* A: Run `sudo weectl extension uninstall Belchertown`.
+* A: Run `sudo weectl extension uninstall "New Belchertown"`.

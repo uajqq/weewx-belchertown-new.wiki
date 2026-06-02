@@ -2,7 +2,7 @@ New Belchertown debug mode shows what the skin is doing, including chart setting
 
 To use it:
 
-1. Set `belchertown_debug = 1` under `[StdReport][[Belchertown]][[[Extras]]]`, restart WeeWX, and regenerate the report.
+1. Set `belchertown_debug = 1` under `[StdReport][[new-belchertown]][[[Extras]]]`, restart WeeWX, and regenerate the report.
 2. Visit your site with `/?debug=true` added to the URL. Example: `https://belchertownweather.com/?debug=true`
 3. Keep `minify = 0` while debugging custom JavaScript or CSS so browser errors point to readable files.
 4. Open your browser's JavaScript console:

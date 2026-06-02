@@ -4,7 +4,7 @@ New Belchertown v2.0 enables forecasts by default. The default provider is `nws`
 
 For locations covered by the U.S. National Weather Service, the skin uses `api.weather.gov` for forecast, current observation, and alert data. If NWS data is unavailable for a report cycle, the skin falls back to Open-Meteo.
 
-Open-Meteo can also be selected directly and does not require an API key. When Open-Meteo alerts are enabled, the skin tries NWS alerts for the configured point first, then can fall back to MeteoAlarm if you configure a MeteoAlarm country, geocode, area, or feed URL.
+Open-Meteo can also be selected directly and does not require an API key. When Open-Meteo alerts are enabled, the skin tries NWS alerts for the configured point first, then automatically falls back to MeteoAlarm when the Open-Meteo response identifies a supported MeteoAlarm country.
 
 ## Minimal config
 
@@ -12,8 +12,8 @@ These are the v2.0 defaults, so you only need to add them if you want the config
 
 ```
 [StdReport]
-    [[Belchertown]]
-        skin = Belchertown
+    [[new-belchertown]]
+        skin = new-belchertown
         [[[Extras]]]
             forecast_enabled = 1
             forecast_provider = nws
@@ -23,12 +23,10 @@ Use Open-Meteo directly:
 
 ```
 [StdReport]
-    [[Belchertown]]
+    [[new-belchertown]]
         [[[Extras]]]
             forecast_provider = open-meteo
 ```
-
-The aliases `openmeteo` and `open_meteo` are also accepted, but `open-meteo` is the documented value.
 
 ## Location
 
@@ -47,7 +45,7 @@ Named place strings are mainly for Xweather. Use coordinates for NWS and Open-Me
 | Name | Default | Description |
 | ---- | ------- | ----------- |
 | `forecast_enabled` | `1` | Enable or disable forecast generation. |
-| `forecast_provider` | `"nws"` | Supported values: `nws`, `open-meteo`, `xweather`, `aeris`, and `pirateweather`. |
+| `forecast_provider` | `"nws"` | Exact supported values: `nws`, `open-meteo`, `xweather`, `aeris`, and `pirateweather`. Invalid values log a warning and fall back to `nws`. `aeris` is accepted as the Xweather compatibility value. |
 | `forecast_units` | `"us"` | Supported values: `us`, `si`, `ca`, and `uk2`. |
 | `forecast_interval_hours` | `24` | Initial forecast interval shown in the browser. Supported values are `0`, `1`, `3`, and `24`; `0` hides forecast periods. |
 | `forecast_lang` | `"en"` | Forecast language when the provider supports it. |
@@ -63,14 +61,16 @@ Named place strings are mainly for Xweather. Use coordinates for NWS and Open-Me
 
 ## MeteoAlarm fallback
 
-Use these only when you want Open-Meteo alert fallback through MeteoAlarm:
+MeteoAlarm fallback does not require extra config. Open-Meteo requests use `timezone=auto`, and New Belchertown uses the returned timezone metadata to choose the matching MeteoAlarm country feed for supported countries.
+
+The fallback reads the whole country feed unless you add optional filters. Use these advanced options only when you need to override automatic country selection or narrow the returned alerts:
 
 | Name | Default | Description |
 | ---- | ------- | ----------- |
-| `meteoalarm_geocode` | `""` | One or more MeteoAlarm geocode values to match. |
-| `meteoalarm_country` | `""` | Country feed slug or country code used to choose the MeteoAlarm feed. |
+| `meteoalarm_geocode` | `""` | One or more MeteoAlarm geocode values to match. Also selects the country feed when `meteoalarm_country` is not set. |
+| `meteoalarm_country` | `""` | Country feed slug or country code. Overrides automatic country selection. |
 | `meteoalarm_area` | `""` | One or more area names to match. |
-| `meteoalarm_feed_url` | `""` | Full MeteoAlarm Atom feed URL. Overrides country-derived feed selection. |
+| `meteoalarm_feed_url` | `""` | Full MeteoAlarm Atom feed URL. Overrides all country-derived feed selection. |
 
 ## AQI and pollutants
 

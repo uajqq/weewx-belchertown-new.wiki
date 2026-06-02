@@ -1,4 +1,4 @@
-New Belchertown has three theme modes: **dark**, **light**, and **auto**. Auto mode uses the station `latitude` and `longitude` in `weewx.conf` to switch to dark mode at sunset and light mode at sunrise.
+New Belchertown has three theme modes: **dark**, **light**, and **auto**. The default is `auto`, which uses the station `latitude` and `longitude` in `weewx.conf` to switch to dark mode at sunset and light mode at sunrise.
 
 The menu includes a toggle button that lets each visitor switch between light and dark mode.
 

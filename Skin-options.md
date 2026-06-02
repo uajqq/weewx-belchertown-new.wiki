@@ -1,12 +1,12 @@
 New Belchertown v2.0 works with the defaults below. Add only the options you want to override.
 
-To override an option, edit `weewx.conf`, find `[StdReport]`, then add values under `[[Belchertown]]` and `[[[Extras]]]`:
+To override an option, edit `weewx.conf`, find `[StdReport]`, then add values under `[[new-belchertown]]` and `[[[Extras]]]`:
 
 ```
 [StdReport]
-    [[Belchertown]]
-        skin = Belchertown
-        HTML_ROOT = belchertown
+    [[new-belchertown]]
+        skin = new-belchertown
+        HTML_ROOT = new-belchertown
         enable = true
         [[[Extras]]]
             logo_image = "https://belchertownweather.com/images/content/btownwx-logo-slim.png"
@@ -26,7 +26,7 @@ Restart WeeWX after changing options, then wait for an archive interval or run `
 | Name | Default | Description |
 | ---- | ------- | ----------- |
 | `belchertown_locale` | `"auto"` | Locale used by the skin. Locale affects labels, decimal separators, and time formatting. `"auto"` uses the server locale. To override it, use `locale.encoding` format, such as `"en_US.UTF-8"` or `"de_DE.UTF-8"`. The locale must already be installed on your server. |
-| `theme` | `"light"` | Site theme. Options are `light`, `dark`, and `auto`. Auto changes the theme at sunrise and sunset using the station latitude and longitude. |
+| `theme` | `"auto"` | Site theme. Options are `light`, `dark`, and `auto`. Auto changes the theme at sunrise and sunset using the station latitude and longitude. |
 | `theme_toggle_enabled` | `1` | Show the light/dark toggle in the navigation menu. |
 | `site_title` | `"My Weather Website"` | Text used when `logo_image` is not set. |
 | `logo_image` | `""` | Full URL to the light-theme logo image. 330 by 80 pixels works best without custom CSS. |
@@ -43,7 +43,7 @@ Restart WeeWX after changing options, then wait for an archive interval or run `
 | `aqi_enabled` | `0` | Enable AQI display. Xweather can provide AQI directly; v2.0 can also use Open-Meteo air-quality fallback data when coordinates are available. |
 | `aqi_location_enabled` | `0` | Show the AQI reporting location under the AQI value when the provider includes one. |
 | `almanac_extras` | `1` | Show extra sun, moon, and almanac details when available. Detailed celestial timings require PyEphem/Skyfield support from the WeeWX environment. |
-| `align_solar_path` | `"transit"` | Controls how the sun/moon path diagram is aligned. Options are `off`, `now`, and `transit`. Legacy aliases from prerelease builds are mapped automatically, but `align_solar_path` is the v2.0 name. |
+| `align_solar_path` | `"transit"` | Controls how the sun/moon path diagram is aligned. Exact values are `off`, `now`, and `transit`. |
 | `beaufort_category` | `0` | Show the current Beaufort category under wind speed. For live updates, make sure WeeWX includes Beaufort values in MQTT packets. |
 | `beaufort_category_gusts` | `0` | Use wind gust speed for the Beaufort category. `beaufort_category` must also be enabled. |
 | `wind_compass_marker` | `""` | Wind compass marker style. Set to `triangle` or `windbarb`; empty uses the default marker. |
@@ -94,14 +94,14 @@ The v2.0 chart config file is `charts.conf`. Legacy `graphs.conf` is still read 
 | `mqtt_websockets_topic` | `""` | Topic to subscribe to for weather data, usually ending in `/loop`. |
 | `mqtt_websockets_username` | `""` | Broker username for the public website subscriber. Authentication is only sent when this is nonempty. |
 | `mqtt_websockets_password` | `""` | Broker password for the public website subscriber. A password without a username is ignored by the browser connection. |
-| `disconnect_live_website_visitor` | `1800000` | Milliseconds after page load before live updates disconnect. `1800000` = 30 minutes. `0` disables the timeout. |
+| `disconnect_live_website_visitor` | `1800000` | Milliseconds after page load before standard-page live updates disconnect. `1800000` = 30 minutes. `0` disables the timeout. The `/pi` and `kiosk.html` pages ignore this timeout, and visitors can also bypass it with `?stayconnected=true`. |
 
 ## Page Status and Auto-Refresh Options
 
 | Name | Default | Description |
 | ---- | ------- | ----------- |
 | `show_last_updated_alert` | `0` | Show an alert banner when MQTT WebSockets are disabled and the generated page is stale. |
-| `last_updated_alert_threshold` | `1800` | Seconds before page data is considered stale. |
+| `last_updated_alert_threshold` | `1800` | Seconds before page data is considered stale. When MQTT WebSockets are enabled, the same threshold is used to mark a quiet connection as lost and show the continue button. |
 | `webpage_autorefresh` | `0` | Automatic full-page reload interval in milliseconds when MQTT is not used. `0` disables reloads. |
 | `reload_hook_images` | `0` | Enable image reloads in radar and hook areas when MQTT WebSockets are enabled. |
 | `reload_images_radar` | `300` | Seconds between radar image reloads. `-1` disables this reload. |
@@ -117,7 +117,7 @@ Forecasts are enabled by default in v2.0. The default provider is NWS, with Open
 | Name | Default | Description |
 | ---- | ------- | ----------- |
 | `forecast_enabled` | `1` | Enable forecast, current-condition, and optional alert data. |
-| `forecast_provider` | `"nws"` | Provider. Supported values are `nws`, `open-meteo`, `xweather`, `aeris`, and `pirateweather`. Unknown values fall back to `nws`. |
+| `forecast_provider` | `"nws"` | Provider. Exact values are `nws`, `open-meteo`, `xweather`, `aeris`, and `pirateweather`. Invalid values log a warning and fall back to `nws`. `aeris` is accepted as the Xweather compatibility value. |
 | `forecast_api_id` | `""` | Xweather client ID or Pirate Weather API key. Not needed for NWS or Open-Meteo. |
 | `forecast_api_secret` | `""` | Xweather client secret. Not needed for NWS, Open-Meteo, or Pirate Weather. |
 | `forecast_units` | `"us"` | Forecast units. Supported values are `us`, `si`, `ca`, and `uk2`. |
@@ -127,18 +127,16 @@ Forecasts are enabled by default in v2.0. The default provider is NWS, with Open
 | `forecast_stale` | `3540` | Seconds before forecast data is refreshed. |
 | `current_conditions_stale` | `3540` | Seconds before current-condition data is refreshed. |
 | `forecast_aeris_use_metar` | `1` | Xweather only. Use METAR observations from airports/permanent stations. Set to `0` to use local personal weather stations. |
-| `forecast_alert_enabled` | `0` | Enable weather alerts when the selected provider can supply them. |
+| `forecast_alert_enabled` | `0` | Enable weather alerts when the selected provider can supply them. Open-Meteo alert fallback tries NWS first, then MeteoAlarm automatically for supported countries. |
 | `forecast_alert_limit` | `1` | Number of alerts to show. Maximum provider limits may still apply. |
-| `meteoalarm_geocode` | `""` | MeteoAlarm fallback filter for Open-Meteo alerts. |
-| `meteoalarm_country` | `""` | MeteoAlarm country feed selector. |
-| `meteoalarm_area` | `""` | MeteoAlarm area-name filter. |
-| `meteoalarm_feed_url` | `""` | Full MeteoAlarm feed URL. Overrides country-derived feed selection. |
 | `forecast_show_daily_forecast_link` | `0` | Show a link beneath each forecast day to an external detailed forecast. |
 | `forecast_daily_forecast_link` | `""` | External detailed forecast URL. `YYYY`, `MM`, and `DD` are replaced for each forecast day. |
 | `forecast_show_humidity_dewpoint` | `0` | `0` disables the extra line, `1` shows humidity, and `2` shows dew point when data is available. |
 | `forecast_place` | `""` | Forecast location override. For NWS and Open-Meteo use `latitude,longitude`. Xweather also supports its provider-specific place strings. |
 | `current_conditions` | `"obs"` | Xweather current-condition source. Use `obs`, `conds`, or `obs-on-fail-conds`. |
 | `current_conditions_timestamp_enabled` | `0` | Show the current observation timestamp. |
+
+Advanced MeteoAlarm override/filter options are supported but are not needed for normal Open-Meteo alert fallback. See [Default Forecasts (NWS and Open-Meteo)](Default-Forecasts-%28NWS-and-Open-Meteo%29#meteoalarm-fallback).
 
 ## Earthquake Options
 

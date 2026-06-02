@@ -12,7 +12,7 @@ sudo weectl extension install [downloaded tar.gz or folder]
 
    See the WeeWX [`weectl extension`](https://weewx.com/docs/latest/utilities/weectl-extension/) docs for the full command syntax.
 
-3. Review the generated `[StdReport][[Belchertown]]` section in `weewx.conf`. The v2.0 report uses `skin = Belchertown` and normally publishes to `HTML_ROOT = belchertown`.
+3. Review the generated `[StdReport][[new-belchertown]]` section in `weewx.conf`. The v2.0 report uses `skin = new-belchertown` and normally publishes to `HTML_ROOT = new-belchertown`.
 
 4. Customize the skin with the [Skin options](Skin-options).
 
@@ -20,7 +20,7 @@ sudo weectl extension install [downloaded tar.gz or folder]
 
 6. Wait for an archive interval, or run `sudo weectl report run` to force an update.
 
-7. Browse to your website. Depending on your `HTML_ROOT`, the skin may be in a `belchertown` subdirectory.
+7. Browse to your website. Depending on your `HTML_ROOT`, the skin may be in a `new-belchertown` subdirectory.
 
 ## Required configuration
 
@@ -34,19 +34,19 @@ The installer normally creates or updates this for you. If you are configuring b
 
 ```
 [StdReport]
-    [[Belchertown]]
-        skin = Belchertown
-        HTML_ROOT = belchertown
+    [[new-belchertown]]
+        skin = new-belchertown
+        HTML_ROOT = new-belchertown
         enable = true
         [[[Extras]]]
             # Add only the options you want to override.
 ```
 
-Values in `weewx.conf` survive skin upgrades. Avoid editing `skins/Belchertown/skin.conf` directly unless you are developing the skin itself.
+Values in `weewx.conf` survive skin upgrades. Avoid editing `skins/new-belchertown/skin.conf` directly unless you are developing the skin itself.
 
 ## Upgrading from 1.x
 
-New Belchertown v2.0 keeps compatibility shims for several old option names, but update your config when practical:
+New Belchertown v2.0 expects the current option names at runtime. The installer can migrate several old option names during upgrade:
 
 | Old name | v2.0 name |
 | -------- | --------- |

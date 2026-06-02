@@ -7,9 +7,9 @@ This config places the default WeeWX skin under `/weewx` and New Belchertown at 
 2. Then set New Belchertown's report output to the web root. Adjust the path for your install.
 
 ```
-    [[Belchertown]]
+    [[new-belchertown]]
         HTML_ROOT = /var/www/html
-        skin = Belchertown
+        skin = new-belchertown
 ```
 
 3. Optional: Back up the current `HTML_ROOT`, then remove old generated WeeWX files so New Belchertown can create a clean site. This prevents stale duplicate data.

@@ -10,12 +10,12 @@ Display units, such as °C or °F, are controlled from `weewx.conf` like other W
 
 ## Translating the Skin
 
-Copy the labels you want to change into the `[Belchertown]` report section in `weewx.conf`. Put them under `[[[Labels]]]` and `[[[[Generic]]]]` as shown below:
+Copy the labels you want to change into the `[new-belchertown]` report section in `weewx.conf`. Put them under `[[[Labels]]]` and `[[[[Generic]]]]` as shown below:
 
 ```
-    [[Belchertown]]
-        skin = Belchertown
-        HTML_ROOT = belchertown
+    [[new-belchertown]]
+        skin = new-belchertown
+        HTML_ROOT = new-belchertown
         [[[Extras]]]
             forecast_enabled = 1
             ... other Extras options here ...
@@ -37,6 +37,8 @@ Set `belchertown_locale` only when you need to override the server locale. The m
 ## A Note About Date and Time Formatting in Your Locale
 
 You can modify the Moment.js date and time formats in the `skin.conf` labels. For supported format strings, see the [Moment.js string format documentation](https://momentjs.com/docs/#/parsing/string-format/).
+
+Default compact forecast and chart dates follow the active locale's day/month order. For example, U.S. English uses month/day while many other locales use day/month. If you set an explicit format such as `MM/DD` or `DD/MM`, New Belchertown uses your explicit format instead of auto-detecting the order.
 
 If dates, times, or time zones look wrong, first check the locale and time zone on your WeeWX server, then restart WeeWX. You can also avoid locale-aware formats and use a manual format. For example, `dddd DD MMM HH:mm` produces values like `Wednesday 15 May 20:25`.
 

@@ -44,6 +44,14 @@ A sample `weewx-mqtt` configuration is below. These settings belong to the `weew
 
 For `weewx-mqtt` questions, use the [weewx-user Google Group](https://groups.google.com/g/weewx-user).
 
+### Live update status and timeout behavior
+
+On standard pages, New Belchertown disconnects live updates after `disconnect_live_website_visitor` milliseconds. The default is 30 minutes. Set `disconnect_live_website_visitor = 0` to disable that timeout, or add `?stayconnected=true` to a page URL for a single browser session.
+
+The `/pi` and `kiosk.html` pages are display pages and do not use the visitor timeout.
+
+If no MQTT message is received for `last_updated_alert_threshold` seconds, the browser marks the connection as lost and shows a continue button. Clicking the button reconnects. The status line also includes an info button on standard pages; it opens live update details, including the displayed time, exact time, status, and latest MQTT packet fields.
+
 ### MQTT Brokers
 
 #### Install your own MQTT Broker

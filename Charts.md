@@ -2,7 +2,7 @@
 
 ## Introduction
 
-The main configuration file, `charts.conf`, is located in the `skins/Belchertown` directory and can be modified to define the charts displayed on the home page as well as the chart groups shown on the Charts page.
+The main configuration file, `charts.conf`, is located in the `skins/new-belchertown` directory and can be modified to define the charts displayed on the home page as well as the chart groups shown on the Charts page.
 
 Although specifying and defining the charts displayed can seem complex at first, the good news is that even if `charts.conf` does not exist, a default set of charts will be displayed. Editing `charts.conf`, though, will allow you to define the charts shown, their order, and their appearance. The following sections of this document will describe:
 
@@ -94,7 +94,7 @@ Although specifying and defining the charts displayed can seem complex at first,
 
 ## Quick Start
 
-The New Belchertown skin charting system is extremely powerful and flexible. However it is set up so that upon installation of the skin, a set of standard charts will automatically be generated. If you don't want any charts generated, just add `highcharts_enabled = 0` in the `[[Belchertown]] [[[Extras]]]` stanza of `weewx.conf`.
+The New Belchertown skin charting system is extremely powerful and flexible. However it is set up so that upon installation of the skin, a set of standard charts will automatically be generated. If you don't want any charts generated, just add `highcharts_enabled = 0` in the `[[new-belchertown]] [[[Extras]]]` stanza of `weewx.conf`.
 
 To enable changing the specific observations charted, their order or details such as type of plot or color of the lines on the charts shown, first make a copy of `charts.conf.example` and name it `charts.conf`.
 
@@ -102,9 +102,9 @@ The `charts.conf.example` (and `charts.conf` copy of it) have a number of commen
 
 ## Key Files
 
-There are two chart configuration files: `charts.conf.example` and `charts.conf`. Both are in the New Belchertown skin directory. On package installs, this is typically `/etc/weewx/skins/Belchertown`. On pip installs, paths vary; see WeeWX's [Where to find things](https://weewx.com/docs/latest/usersguide/where/) guide.
+There are two chart configuration files: `charts.conf.example` and `charts.conf`. Both are in the New Belchertown skin directory. On package installs, this is typically `/etc/weewx/skins/new-belchertown`. On pip installs, paths vary; see WeeWX's [Where to find things](https://weewx.com/docs/latest/usersguide/where/) guide.
 
-Upon installation, `charts.conf.example` is placed in the `skins/Belchertown` directory. `charts.conf` does not exist until the user creates it in order to specify changes to the default charts which are displayed. Otherwise, the default charts defined in `charts.conf.example` are displayed on the New Belchertown web pages.
+Upon installation, `charts.conf.example` is placed in the `skins/new-belchertown` directory. `charts.conf` does not exist until the user creates it in order to specify changes to the default charts which are displayed. Otherwise, the default charts defined in `charts.conf.example` are displayed on the New Belchertown web pages.
 
 ## File Structure
 
@@ -123,14 +123,26 @@ That's it - pretty clear-cut! Just note that the syntax of the settings must be 
 
 - **Chart group**: the stanza name, such as `[day]` or `[homepage]`, is the generated JSON file name used to plot the charts.
 - **Chart group level options** : if a chart within the group does not specify an option, it’ll inherit this option. As described above, the default options generally will include the `time_length` covered by the chart and the `gapsize` which determines how long a period of missing observation data results in a gap in the plotted line.
-- **Chart ID Name** (contained within a double bracket stanza`[[xxx]]`): this is used by highcharts and can be anything we want. I recommend choosing a name that signifies the chart to be plotted. In the infographic below, the names "temmplt" and "humplt" are used to denote "temperature plot" and "humidity plot". But any names could have been used.
+- **Chart ID Name** (contained within a double bracket stanza`[[xxx]]`): this is used by Highcharts and can be anything you want. Choose a name that signifies the chart to be plotted, such as `tempChart` or `humidityChart`.
 - **Chart-level options**: Under the **Chart ID Name** are the chart-level options that define things such as the chart's title, yAxis parameters, etc.
 - **Observations to be plotted** (contained within a triple bracket stanza`[[[xxx]]]`): these are the observations to chart in the chart. The names are case-sensitive and must match the name of the observation in the archive schema. For example `outTemp` or `inTemp` or `barometer`.
-- **Observation specific options**: Under the **Observations to be plotted** are specific overrides, such as `color`, `zIndex` (which determines which plotted line appears plotted on top of other lines on a multi-line chart) and name of the observation in the legend. If name is omitted, the default WeeWX name will be applied. For example instead of default “Outside Temperature”, you can specify just “Temperature” with the name option.
+- **Observation specific options**: Under the **Observations to be plotted** are specific overrides, such as `color`, `zIndex` (which determines which plotted line appears plotted on top of other lines on a multi-line chart) and name of the observation in the legend. If name is omitted, the default WeeWX name will be applied. For example instead of default "Outside Temperature", you can specify just "Temperature" with the name option.
 
-![charts.conf structure infographic](https://github.com/uajqq/weewx-belchertown-new/blob/master/assets/graphs.conf.structure.png)
+The basic structure looks like this:
 
-The image file still has a legacy `graphs.conf` name, but the v2.0 configuration file is `charts.conf`. Legacy `graphs.conf` is read with a warning and should be renamed.
+```
+[day]
+    title = Today
+    time_length = today
+
+    [[tempChart]]
+        title = Temperature
+        [[[outTemp]]]
+            name = Temperature
+            color = "#7cb5ec"
+```
+
+The v2.0 configuration file is `charts.conf`. Legacy `graphs.conf` is read with a warning and should be renamed.
 
 The syntax of the stanzas within `charts.conf` file **_must_** be carefully followed. If the charts fail to load, check the syntax for errors and revert any errors.
 
@@ -891,7 +903,7 @@ Additionally Wind direction is associated with the right vertical axis (`yAxis=1
 
 Wind Gust and Wind Speed are associated with the left vertical axis (no yAxis is specified). Wind speed is rendered as an area plot.
 Here's an example of how the plot specified by the settings above looks:
-![Wind Plot](https://github.com/uajqq/weewx-belchertown-new/blob/master/assets/windplot.png)
+![Wind Plot](https://raw.githubusercontent.com/uajqq/weewx-belchertown-new/v1.8-new-belchertown/assets/windplot.png)
 
 ---
 
@@ -974,7 +986,7 @@ To create the wind rose, use this in your charts.conf:
         beauford6 = "#9f00c5"
 ```
 
-![Wind Rose](https://github.com/uajqq/weewx-belchertown-new/blob/master/assets/windrose.png)
+![Wind Rose](https://raw.githubusercontent.com/uajqq/weewx-belchertown-new/v1.8-new-belchertown/assets/windrose.png)
 
 ---
 
@@ -1033,7 +1045,7 @@ The `yAxis_softMax` allows you to specify a soft max for the yAxis if you want a
 
 This plot combines the UV, Solar Radiation and maxSolarRad observations into 1 chart. **Note**: The `maxSolarRad` observation is not a default for weewx. It requires `pyephem` to be installed and your WeeWX schema to be extended. The maxSolarRad is displayed here in an area chart, with a background yellow color fill. The UV chart is on the right yAxis with a minimum of 0 and maximum of 14 for that axis. The solar radiation only has a color override, which returns this chart. Thanks to New Belchertown user @41south for this great chart combination!
 
-![UV and Solar Radiation](https://github.com/uajqq/weewx-belchertown-new/blob/master/assets/solar_uv_mixed_area_plot.jpg)
+![UV and Solar Radiation](https://raw.githubusercontent.com/uajqq/weewx-belchertown-new/v1.8-new-belchertown/assets/solar_uv_mixed_area_plot.jpg)
 
 #### Gauge Chart
 
@@ -1764,7 +1776,7 @@ Setting the yAxis label is easy! Just see one of the examples above.
             name = Theoretical Max Solar Radiation
 ```
 
-- You can use different plots on the New Belchertown home page and the Today Charts page. Add homepage charts under the `[homepage]` chart group in `charts.conf`. To mirror another chart group, set `highcharts_homepage_chartgroup = week` in the `[[Belchertown]] [[[Extras]]]` stanza in `weewx.conf`. Reload or restart WeeWX after changing `weewx.conf`, then run `weectl report run` or wait for an archive interval.
+- You can use different plots on the New Belchertown home page and the Today Charts page. Add homepage charts under the `[homepage]` chart group in `charts.conf`. To mirror another chart group, set `highcharts_homepage_chartgroup = week` in the `[[new-belchertown]] [[[Extras]]]` stanza in `weewx.conf`. Reload or restart WeeWX after changing `weewx.conf`, then run `weectl report run` or wait for an archive interval.
 
 - You can add charts to any New Belchertown page that supports `.inc` files, such as the Records page, About page, and home page hooks. For the About page, add an `[about]` chart group in `charts.conf`, then add this to the top of `about.inc`: `<script type='text/javascript'>showChart("about");</script>`. Place `<div id="YOUR-CHART-ID"></div>` where the chart should appear, replacing `YOUR-CHART-ID` with the chart ID from `charts.conf`.
 

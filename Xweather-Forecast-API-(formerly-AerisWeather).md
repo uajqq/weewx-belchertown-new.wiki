@@ -14,7 +14,7 @@ Xweather is an optional forecast provider for New Belchertown v2.0. A basic v2.0
 
 ```
 [StdReport]
-    [[Belchertown]]
+    [[new-belchertown]]
         [[[Extras]]]
             forecast_enabled = 1
             forecast_provider = xweather

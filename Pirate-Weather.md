@@ -6,7 +6,7 @@ Use Pirate Weather if you prefer its forecast data or if it is a better fit for 
 
 ```
 [StdReport]
-    [[Belchertown]]
+    [[new-belchertown]]
         [[[Extras]]]
             forecast_enabled = 1
             forecast_provider = pirateweather
