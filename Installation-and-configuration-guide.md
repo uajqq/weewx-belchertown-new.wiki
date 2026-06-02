@@ -30,6 +30,10 @@ These station settings are required. In `weewx.conf`, under `[Station]`, make su
 * `latitude` - used for forecasting and earthquake data
 * `longitude` - used for forecasting and earthquake data
 
+## Recommended: Skyfield almanac data
+
+Older versions of WeeWX use the old Pyephem package for sun/moon data. That package has been deprecated and is getting more and more out of date. It's strongly advised to install the newer Skyfield extension for much more detail and accuracy, especially with the new 2.0 features. See https://github.com/roe-dl/weewx-skyfield-almanac for details. 
+
 ## Minimal report stanza
 
 The installer normally creates or updates this for you. If you are configuring by hand, use this structure:
