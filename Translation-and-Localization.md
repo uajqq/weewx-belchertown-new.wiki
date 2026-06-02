@@ -10,7 +10,16 @@ Display units, such as °C or °F, are controlled from `weewx.conf` like other W
 
 ## Translating the Skin
 
-Copy the labels you want to change into the `[new-belchertown]` report section in `weewx.conf`. Put them under `[[[Labels]]]` and `[[[[Generic]]]]` as shown below:
+For supported languages (v2.0 includes language files for Catalan `ca`, Danish `da`, German `de`, Spanish `es`, French `fr`, Italian `it`, Norwegian Bokmal `nb` or `no`, Dutch `nl`, Polish `pl`, Portuguese `pt`, and Swedish `sv`), this can be done with a single setting by changing the global WeeWX report language: 
+
+```
+[StdReports]
+...
+    [[Defaults]]
+        lang = [language code here]
+```
+
+To tweak any of the labels, copy the labels you want to change into the `[new-belchertown]` report section in `weewx.conf`. Put them under `[[[Labels]]]` and `[[[[Generic]]]]` as shown below:
 
 ```
     [[new-belchertown]]
@@ -27,10 +36,6 @@ Copy the labels you want to change into the `[new-belchertown]` report section i
                 rain = My Custom Rain Label
                 charts_page_all_button = All
 ```
-
-## Included language files
-
-v2.0 includes language files for Catalan (`ca`), Danish (`da`), German (`de`), Spanish (`es`), French (`fr`), Italian (`it`), Norwegian Bokmal (`nb`), Dutch (`nl`), Polish (`pl`), Portuguese (`pt`), and Swedish (`sv`).
 
 Set `belchertown_locale` only when you need to override the server locale. The matching locale must be installed on the WeeWX server.
 
