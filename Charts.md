@@ -146,25 +146,6 @@ The v2.0 configuration file is `charts.conf`. Legacy `graphs.conf` is read with 
 
 The syntax of the stanzas within `charts.conf` file **_must_** be carefully followed. If the charts fail to load, check the syntax for errors and revert any errors.
 
-## Default Color Palette
-
-The New Belchertown default color palette for the charts has been based on the need for light and dark themes. These colors show good contrast and visibility when the light or dark theme is enabled. Below you can see the reference table used when comparing the New Belchertown Default to the Highcharts Default. For example, black cannot be used because it will not show up in dark mode. Colors have been moved up and substituted for a slight alternative that works better between the light and dark modes.
-
-| Series Number | New Belchertown Default | Preview                                           | [Highcharts Default](https://api.highcharts.com/highcharts/colors) | Preview                                           |
-| ------------- | ------------------- | ------------------------------------------------- | ------------------------------------------------------------------ | ------------------------------------------------- |
-| #1            | Blue                | ![New Belchertown blue swatch](https://via.placeholder.com/28/7cb5ec/7cb5ec) | Blue                                                               | ![Highcharts blue swatch](https://via.placeholder.com/28/7cb5ec/7cb5ec) |
-| #2            | Green               | ![New Belchertown green swatch](https://via.placeholder.com/28/b2df8a/b2df8a) | Black                                                              | ![Highcharts black swatch](https://via.placeholder.com/28/434348/434348) |
-| #3            | Orange              | ![New Belchertown orange swatch](https://via.placeholder.com/28/f7a35c/f7a35c) | Green                                                              | ![Highcharts green swatch](https://via.placeholder.com/28/90ed7d/90ed7d) |
-| #4            | Purple              | ![New Belchertown purple swatch](https://via.placeholder.com/28/8c6bb1/8c6bb1) | Orange                                                             | ![Highcharts orange swatch](https://via.placeholder.com/28/f7a35c/f7a35c) |
-| #5            | Pink                | ![New Belchertown pink swatch](https://via.placeholder.com/28/dd3497/dd3497) | Purple                                                             | ![Highcharts purple swatch](https://via.placeholder.com/28/8085e9/8085e9) |
-| #6            | Yellow              | ![New Belchertown yellow swatch](https://via.placeholder.com/28/e4d354/e4d354) | Pink                                                               | ![Highcharts pink swatch](https://via.placeholder.com/28/f15c80/f15c80) |
-| #7            | Dark Blue           | ![New Belchertown dark blue swatch](https://via.placeholder.com/28/268bd2/268bd2) | Yellow                                                             | ![Highcharts yellow swatch](https://via.placeholder.com/28/e4d354/e4d354) |
-| #8            | Red                 | ![New Belchertown red swatch](https://via.placeholder.com/28/f45b5b/f45b5b) | Teal Green                                                         | ![Highcharts teal green swatch](https://via.placeholder.com/28/2b908f/2b908f) |
-| #9            | Dark Purple         | ![New Belchertown dark purple swatch](https://via.placeholder.com/28/6a3d9a/6a3d9a) | Red                                                                | ![Highcharts red swatch](https://via.placeholder.com/28/f45b5b/f45b5b) |
-| #10           | Dark Green          | ![New Belchertown dark green swatch](https://via.placeholder.com/28/33a02c/33a02c) | Sky Blue                                                           | ![Highcharts sky blue swatch](https://via.placeholder.com/28/91e8e1/91e8e1) |
-
-There have been multiple sources used to create this hybrid color palette and [this list](https://nagix.github.io/chartjs-plugin-colorschemes/colorchart.html) has been a great help.
-
 ## The rainTotal observation
 
 The built in "rain" observation is really "bucket tips". The chart will show when the bucket tipped and that's it. Using the special built in `rainTotal` observation - unique to New Belchertown - will increment those bucket tips across the timespan, showing you the total rain for that timespan.
