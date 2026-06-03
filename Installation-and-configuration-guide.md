@@ -9,7 +9,7 @@ Note: New Belchertown v2.0 requires WeeWX 5.0 or newer.
 2. Install the downloaded archive, an unpacked folder, or a local clone:
 
 ```
-sudo weectl extension install [downloaded tar.gz or folder]
+weectl extension install [downloaded tar.gz or folder]
 ```
 
    See the WeeWX [`weectl extension`](https://weewx.com/docs/latest/utilities/weectl-extension/) docs for the full command syntax.
@@ -20,7 +20,7 @@ sudo weectl extension install [downloaded tar.gz or folder]
 
 5. [Restart WeeWX](https://weewx.com/docs/latest/usersguide/running/).
 
-6. Wait for an archive interval, or run `sudo weectl report run` to force an update.
+6. Wait for an archive interval, or run `weectl report run` to force an update.
 
 7. Browse to your website.
 

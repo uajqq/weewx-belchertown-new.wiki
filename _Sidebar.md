@@ -7,7 +7,6 @@
 - [[Skin options]]
 - [[Translation and Localization]]
 - [[Custom CSS]]
-- [[Dark mode]]
 
 ## Features
 - [[Charts]]
