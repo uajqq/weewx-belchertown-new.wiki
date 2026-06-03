@@ -92,4 +92,4 @@
 * A: Older databases may not use the `wview-extended` schema expected by current WeeWX reports. See [Database schema](Database-schema).
 ---
 * Q: How do I uninstall this skin?
-* A: Run `sudo weectl extension uninstall "New Belchertown"`.
+* A: Run `weectl extension uninstall "New Belchertown"`.
