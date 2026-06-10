@@ -29,5 +29,5 @@ If you show inside temperature and humidity, consider shortening the labels for 
             inTemp = In Temp
             inHumidity = In Humid
 ```
-<img width="1276" height="939" alt="Screenshot 2026-06-10 at 14 21 37" src="https://github.com/user-attachments/assets/fb39e3c9-4b79-4003-9c5a-ef453bbb8658" />
+<img alt="Screenshot 2026-06-10 at 14 21 37" src="https://github.com/user-attachments/assets/fb39e3c9-4b79-4003-9c5a-ef453bbb8658" />
 
