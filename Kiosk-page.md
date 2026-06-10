@@ -1,4 +1,4 @@
-The Kiosk page is similar to the Raspberry Pi console page, but with more information for a 1280x800 display. It can run on a Raspberry Pi, laptop, wall display, or home dashboard. Like the Pi page, it does not time out when MQTT WebSockets are enabled.
+The Kiosk page is similar to the Raspberry Pi console page, but with more information for a larger display. The layout is optimized for 1280x800 but the layout remains responsive, so it can be displayed on almost any size screen. It can run on a Raspberry Pi, laptop, wall display, or home dashboard. Like the Pi page, it does not time out when MQTT WebSockets are enabled.
 
 It uses a homepage-like layout with current observations and forecast only. It does not include the navigation bar, logo, `header.inc`, or charts. The `index_hook_after_*.inc` checks are commented out; remove the comment markers from `kiosk.html.tmpl` if you want to re-enable them.
 
