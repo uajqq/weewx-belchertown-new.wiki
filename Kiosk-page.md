@@ -1,4 +1,4 @@
-The Kiosk page is similar to the Raspberry Pi console page, but with more information for a larger display. The layout is optimized for 1280x800 but the layout remains responsive, so it can be displayed on almost any size screen. It can run on a Raspberry Pi, laptop, wall display, or home dashboard. Like the Pi page, it does not time out when MQTT WebSockets are enabled.
+The Kiosk page is similar to the Raspberry Pi console page, but with more information for a larger display. Layout remains responsive, so it can be displayed on almost any size screen. It can run on a Raspberry Pi, laptop, wall display, or home dashboard. Like the Pi page, it does not time out when MQTT WebSockets are enabled.
 
 It uses a homepage-like layout with current observations and forecast only. It does not include the navigation bar, logo, `header.inc`, or charts. The `index_hook_after_*.inc` checks are commented out; remove the comment markers from `kiosk.html.tmpl` if you want to re-enable them.
 
@@ -29,4 +29,5 @@ If you show inside temperature and humidity, consider shortening the labels for 
             inTemp = In Temp
             inHumidity = In Humid
 ```
-![kiosk page](https://raw.githubusercontent.com/poblabs/weewx-belchertown/master/assets/kiosk.png)
+<img width="1276" height="939" alt="Screenshot 2026-06-10 at 14 21 37" src="https://github.com/user-attachments/assets/fb39e3c9-4b79-4003-9c5a-ef453bbb8658" />
+
