@@ -20,15 +20,17 @@ Use Pirate Weather if you prefer its forecast data or if it is a better fit for 
 Pirate Weather uses the shared forecast options:
 
 ```
-forecast_units = us
+forecast_units = auto
 forecast_lang = en
 forecast_stale = 3540
 ```
 
-Supported unit values are `us`, `si`, `ca`, and `uk2`.
+`auto` is the 2.1 default and follows WeeWX `[StdConvert] target_unit`. Explicit supported values are `us`, `si`, `ca`, and `uk2`.
 
 ## AQI
 
-Pirate Weather does not provide New Belchertown-compatible AQI directly. In v2.0, `aqi_enabled = 1` can still use the Open-Meteo air-quality fallback when forecast coordinates are available.
+Pirate Weather does not provide New Belchertown-compatible AQI directly. With `aqi_enabled = 1`, the default `aqi_source = "auto"` can still show local archive `pm2_5_aqi` or `pm2_5` when those observations are available.
+
+If you want forecast-backed AQI instead of local PM2.5, use an AQI-capable forecast provider such as NWS/Open-Meteo or Xweather and set `aqi_source = "forecast"`.
 
 For NWS/Open-Meteo defaults and AQI details, see [Default Forecasts (NWS and Open-Meteo)](Default-Forecasts-%28NWS-and-Open-Meteo%29).

@@ -10,7 +10,6 @@ Although specifying and defining the charts displayed can seem complex at first,
 - [Key Files](#key-files)
 - [File Structure](#file-structure)
 - [Syntax within charts.conf](#syntax-within-chartsconf)
-- [Default Color Palette](#default-color-palette)
 - [The rainTotal observation](#the-raintotal-observation)
 - [The weatherRange observation](#the-weatherrange-observation)
 - [Detailed Configuration Settings Overview](#detailed-configuration-settings-overview)
@@ -20,6 +19,7 @@ Although specifying and defining the charts displayed can seem complex at first,
   - [credits_position](#credits_position)
   - [title](#title)
   - [page_content](#page_content)
+  - [Localized labels in charts.conf](#localized-labels-in-chartsconf)
   - [time_length](#time_length)
   - [start_at_midnight](#start_at_midnight)
   - [start_at_whole_hour](#start_at_whole_hour)
@@ -34,6 +34,7 @@ Although specifying and defining the charts displayed can seem complex at first,
   - [color](#color)
   - [name](#name)
   - [observation_type](#observation_type)
+  - [wind_obs](#wind_obs)
   - [generate](#generate)
   - [unit](#unit)
   - [numberFormat](#numberformat)
@@ -49,18 +50,21 @@ Although specifying and defining the charts displayed can seem complex at first,
   - [yAxis_min and yAxis_max](#yaxis_min-and-yaxis_max)
   - [yAxis_softmin and yAxis_softmax](#yaxis_softmin-and-yaxis_softmax)
   - [yAxis_tickInterval](#yaxis_tickinterval)
+  - [yAxis plotLine options](#yaxis-plotline-options)
   - [gapSize](#gapsize)
   - [connectNulls](#connectnulls)
   - [zIndex](#zindex)
   - [exporting](#exporting)
+  - [zoom and zoom_range](#zoom-and-zoom_range)
   - [legend](#legend)
   - [tooltip_date_format](#tooltip_date_format)
-  - [Almost every Highcharts Series options are accepted!](#almost-every-highcharts-series-options-are-accepted)
+  - [Almost every Highcharts Series option is accepted](#almost-every-highcharts-series-option-is-accepted)
 - [Example plot definitions](#example-plot-definitions)
   - [Tooltip date time formatting](#tooltip-date-time-formatting)
   - [Decimal point, thousands grouping and the number of digits after the decimal point - string formatting](#decimal-point-thousands-grouping-and-the-number-of-digits-after-the-decimal-point---string-formatting)
   - [Example Chart Types](#example-chart-types)
     - [Wind Chart with scatter, area, and line plots](#wind-chart-with-scatter-area-and-line-plots)
+    - [Wind barb chart](#wind-barb-chart)
     - [Wind Rose](#wind-rose)
     - [Hays Chart](#hays-chart)
     - [Air Quality Index (AQI) chart](#aqi-chart)
@@ -263,6 +267,23 @@ Here's an example on each way to use it:
     """
 ```
 
+### Localized labels in `charts.conf`
+
+In the 2.1 series, chart-facing text can reference the active `[Labels][Generic]` dictionary with `${label_key}`. This allows one `charts.conf` to use the language selected for each report, useful for those who run two different versions of the site. The brackets are included to distinguish the syntax from Cheetah tags. Use `$$` for a literal dollar sign.
+
+```
+[day]
+    title = "${charts_page_header}"
+    button_text = "${snapshot_period_day}"
+
+    [[temperature]]
+        title = "${outTemp}"
+        [[[outTemp]]]
+            name = "${outTemp}"
+```
+
+If a token has no matching label, it is left unchanged and a warning naming its `charts.conf` location is logged once. See [Translation and Localization](Translation-and-Localization#localizing-charts).
+
 ### time_length
 
 This is the time length the chart will show. There are two ways to define this.
@@ -440,6 +461,19 @@ You do not need to specify this configuration item frequently since it is automa
             observation_type = outTemp
             aggregate_type = min
             color = "#7cb5ec"
+```
+
+### wind_obs
+
+- Example config: `wind_obs = windGust`
+
+For `windBarb` and `windRose`, this chooses the speed observation. The default is `windSpeed`. When set to `windGust`, a wind rose pairs gust speeds with `windGustDir`; a wind-barb chart uses gust speed while retaining its normal direction fallback logic.
+
+```
+[[gustRose]]
+    title = Gust Wind Rose
+    [[[windRose]]]
+        wind_obs = windGust
 ```
 
 ### generate
@@ -713,6 +747,38 @@ And here is an example of `yAxis_tickInterval = 0.1`
 
 ![tick interval 0.1](https://user-images.githubusercontent.com/3484775/58595072-7b9ccb80-823d-11e9-92ec-ff98225e3b21.png)
 
+### yAxis plotLine options
+
+The 2.1 series can draw up to 20 fixed horizontal reference lines on the y-axis used by a series. The unnumbered keys define line 1; insert the line number before the final suffix for later lines, such as `yAxis_plotLine2_value` and `yAxis_plotLine2_color`.
+
+| Option | Required | Description |
+| ------ | -------- | ----------- |
+| `yAxis_plotLine_value` | Yes | Value at which to draw the line. |
+| `yAxis_plotLine_label` | No | Label text. May use `${label_key}` substitution. |
+| `yAxis_plotLine_color` | No | Line and label color. Defaults to `#dc322f`. Surround hex colors with quotes so `#` is not parsed as a comment. |
+| `yAxis_plotLine_dashStyle` | No | Highcharts dash style, such as `Solid`, `Dash`, or `ShortDash`. Defaults to `ShortDash`. |
+| `yAxis_plotLine_width` | No | Line width in pixels. Defaults to `2`. |
+| `yAxis_plotLine_zIndex` | No | Drawing order. Defaults to `5`. |
+| `yAxis_plotLine_labelAlign` | No | `left`, `center`, or `right`. Defaults to `right`. |
+| `yAxis_plotLine_labelVerticalAlign` | No | `top`, `middle`, or `bottom`. Useful for separating nearby labels. |
+
+Repeat the same suffixes with numbers 2 through 20. Multiple series may also add lines to the same axis.
+
+```
+[[windGraph]]
+    title = Wind gusts
+    [[[windGust]]]
+        yAxis_plotLine_value = 4
+        yAxis_plotLine_label = "Light breeze"
+        yAxis_plotLine_color = "#dc322f"
+        yAxis_plotLine2_value = 24
+        yAxis_plotLine2_label = "Fresh breeze"
+        yAxis_plotLine2_color = "#7f0000"
+        yAxis_plotLine2_dashStyle = Dash
+        yAxis_plotLine2_width = 3
+        yAxis_plotLine2_labelVerticalAlign = bottom
+```
+
 ### gapSize
 
 - Example config: `gapSize = 3600000`
@@ -747,6 +813,30 @@ The zIndex allows you to bring chart points to the front or back of other points
 
 Exporting enables the menu on the chart to allow exporting the chart as an image, pdf or make it printable. This will allow any visitor to your site to save the chart as an image, pdf, etc.
 
+The 2.1 export/context menu is localizable under `[Texts][[Highcharts]]`; see [Translation and Localization](Translation-and-Localization#localizing-charts).
+
+### zoom and zoom_range
+
+- Example config: `zoom = true`
+- Example config: `zoom_range = week`
+
+`zoom = true` enables horizontal drag and mouse-wheel zoom, a navigator, scrollbar, and range-selector buttons for compatible time-series charts. It does not enable stock controls for wind roses or ordinary categorical-axis charts.
+
+`zoom_range` optionally limits the initial display to the most recent part of the generated data. Supported keywords are `hour`, `day`, `today`, `week`, `month`, and `year`. A positive number is treated as seconds. The full configured `time_length` is still generated and is available through the navigator or range buttons.
+
+**Be careful when enabling on very long time series -- processing requirements can go up dramatically.**
+
+```
+[[longTemperatureHistory]]
+    title = Temperature History
+    time_length = year
+    zoom = true
+    zoom_range = month
+    [[[outTemp]]]
+```
+
+Range-selector buttons and titles are localized with the `charts_range_selector_*` labels in `[Labels][Generic]`.
+
 ### legend
 
 - Example config:
@@ -764,7 +854,7 @@ This setting allows you to enable or disable the legend on the chart. This optio
 
 - Example config: `tooltip_date_format = "dddd LL"`
 
-Charts use tooltips to show values on hover. Date and time formatting is automatic by default and follows your locale. Use `tooltip_date_format` to override that format. Tooltip dates use [Moment.js format strings](https://momentjs.com/docs/#/parsing/string-format/).
+Charts use tooltips to show values on hover. Date and time formatting is automatic by default and follows your locale. Use `tooltip_date_format` to override that format. The 2.1 series uses [Day.js format strings](https://day.js.org/docs/en/display/format), which are compatible with the Moment-style tokens used by earlier versions.
 
 In the example above, `dddd LL` returns a value such as `Friday May 31 2019` for a United States English locale. `LL` is locale-aware.
 
@@ -789,7 +879,7 @@ Please share any unique charts with the community!
 
 ### Tooltip date time formatting
 
-Highcharts uses Moment.js format strings to display tooltip dates and times.
+New Belchertown 2.1 uses Day.js with Moment-compatible format strings to display tooltip dates and times.
 
 Add `tooltip_date_format` to the chart group and define the format you want. `LLL` is locale-aware, so it adjusts month and day order for the selected locale. To avoid locale-aware formatting, use explicit tokens such as `DD/MM`.
 
@@ -950,6 +1040,15 @@ To create the wind rose, use this in your charts.conf:
 [[roseplt]]
     title = Wind Rose
     [[[windRose]]]
+```
+
+By default the rose uses `windSpeed` and `windDir`. In the 2.1 series, set `wind_obs = windGust` to group gust speeds by `windGustDir` instead:
+
+```
+[[gustRose]]
+    title = Gust Wind Rose
+    [[[windRose]]]
+        wind_obs = windGust
 ```
 
 **OPTIONAL**: You can also change the colors of each wind speed group (known as beauford group) by specifying the color as a hex option like below. Group 0 is the first group representing the slowest wind speed all the way up through to group 6 which is the fastest.
@@ -1724,7 +1823,13 @@ Setting the yAxis label is easy! Just see one of the examples above.
 
 ## Tips
 
-- **_Caution!_** The more charts you have, the slower things can become. This is especially true for charts defined beneath the `[year]` Chart Group (charts which are displayed on the Charts YEAR page). Charts are interactive and have to be generated from the database on every archive interval. This could result in large file sizes that are generated, and that your website visitors have to download. You're welcome to customize as many charts as you want, but be warned things could slow down if you do too much!
+- In the 2.1 series, rendered chart groups request fresh JSON when the page becomes visible, regains focus, is restored from browser history, or comes back online. Resume refreshes are limited to once per minute. MQTT archive packets continue to schedule a separate homepage chart refresh after generation has had time to finish.
+
+- Highstock client-side data grouping is disabled for normal-size charts so the browser preserves the archive resolution generated by New Belchertown. Hays charts retain their specialized grouping behavior.
+
+- If one observation is missing or invalid, 2.1 skips that chart, displays an unavailable placeholder, and continues rendering the remaining charts. Check the WeeWX and browser logs for the affected observation name.
+
+- **_Caution!_** The more charts you have, the slower things can become. This is especially true for charts defined beneath the `[year]` Chart Group (charts which are displayed on the Charts YEAR page), and especially when zooming is enabled. Charts are interactive and have to be generated from the database on every archive interval. This could result in large file sizes that are generated, and that your website visitors have to download. You're welcome to customize as many charts as you want, but be warned things could slow down if you do too much!
   The defaults in this skin have proven to be a good baseline for the number of charts and options without overwhelming your system.
 
 - A line plot (like `windSpeed`) and a scatter plot (like `windDir`) cannot exist on the same chart and have working tooltips (the bubble that pops up). But according to this post, you can "trick" highcharts into doing almost the same thing. [https://stackoverflow.com/a/43992380/1177153](https://stackoverflow.com/a/43992380/1177153 "Line and Scatter plots on same Chart"). However the chart which has `windSpeed` and `windDir` inside **charts.conf.example** utilize line charts. The line chart for `windDir` has the line width removed, so it appears as a scatter chart. I have been referring to this trick as a `line-as-scatter`.

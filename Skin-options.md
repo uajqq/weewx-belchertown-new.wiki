@@ -1,4 +1,4 @@
-To change an, edit `weewx.conf`, find `[StdReport]`, then uncomment and change values under `[[new-belchertown]]` and `[[[Extras]]]`.
+To change an option, edit `weewx.conf`, find `[StdReport]`, then uncomment and change values under `[[new-belchertown]]` and `[[[Extras]]]`.
 
 Values in `weewx.conf` survive skin upgrades. Values changed directly in `skin.conf` can be overwritten, so don't change that file unless you have some other reason.
 
@@ -9,8 +9,7 @@ Restart WeeWX after changing options, then wait for an archive interval or run `
 | Name | Default | Description |
 | ---- | ------- | ----------- |
 | `belchertown_locale` | `"auto"` | Locale used by the skin. Locale affects labels, decimal separators, and time formatting. `"auto"` uses the server locale. To override it, use `locale.encoding` format, such as `"en_US.UTF-8"` or `"de_DE.UTF-8"`. The locale must already be installed on your server. |
-| `theme` | `"auto"` | Site theme. Options are `light`, `dark`, and `auto`. Auto uses the system theme if available, otherwise switches at sunrise and sunset using the station latitude and longitude. Add `?theme=dark` or `?theme=light` to the site URL to force a theme. Example: `https://belchertownweather.com/?theme=dark`|
-| `theme_toggle_enabled` | `1` | Show the light/dark toggle in the navigation menu. |
+| `theme` | `"auto"` | Site theme. Options are `light`, `dark`, `auto`, and `sun`. `auto` uses the browser/system theme if available and otherwise uses sunrise/sunset. `sun` always follows sunrise/sunset. Visitors can use the Appearance menu to choose Light, Dark, or Auto. Add `?theme=dark`, `?theme=light`, `?theme=auto`, or `?theme=sun` to the URL to force a mode for the browser session. The v2.0 `theme_toggle_enabled` option was removed; the Appearance menu is always available. |
 | `site_title` | `"My Weather Website"` | Text used when `logo_image` is not set. |
 | `logo_image` | `""` | Full URL to the light-theme logo image. 330 by 80 pixels works best without custom CSS. |
 | `logo_image_dark` | `""` | Full URL to the dark-theme logo image. Falls back to `logo_image` when empty. |
@@ -23,7 +22,9 @@ Restart WeeWX after changing options, then wait for an archive interval or run `
 | Name | Default | Description |
 | ---- | ------- | ----------- |
 | `station_observations` | `"barometer", "dewpoint", "outHumidity", "rainWithRainRate"` | Observations displayed in the station information area. Add, remove, or reorder values. Values normally match WeeWX observation names. New Belchertown also supports special values such as `rainWithRainRate`, `aqi`, `visibility`, and `cloud_cover` when their data is available. You can specify a data binding with `leafTemp2(data_binding=sdr_binding)`. |
-| `aqi_enabled` | `0` | Enable AQI display. Xweather can provide AQI directly; v2.0 can also use Open-Meteo air-quality fallback data when coordinates are available. |
+| `aqi_enabled` | `0` | Enable AQI display. AQI can come from local archive observations, Xweather, or Open-Meteo air-quality data depending on `aqi_source`, `aqi_scale`, and `forecast_provider`. |
+| `aqi_source` | `"auto"` | AQI source selection. For the U.S. and European scales, `auto` uses local `pm2_5_aqi` or `pm2_5` first, then falls back to the configured forecast AQI provider. `local` only uses local archive AQI/PM2.5. `forecast` ignores local AQI/PM2.5 and only uses Xweather or Open-Meteo AQI. Canada and UK scales use forecast pollutant data because local `pm2_5_aqi` is a U.S.-scale observation. |
+| `aqi_scale` | `"auto"` | AQI scale: `auto`, `us`, `european`, `canada`, or `uk`. `auto` reuses the configured alert country/geocode first, then a `forecast_place` country suffix (`CA`, `GB`, or `UK`), then the station IANA timezone. It falls back to `us` when no location-specific scale can be resolved. |
 | `aqi_location_enabled` | `0` | Show the AQI reporting location under the AQI value when the provider includes one. |
 | `almanac_extras` | `1` | Show extra sun, moon, and almanac details when available. Detailed celestial timings require PyEphem/Skyfield support from the WeeWX environment. |
 | `align_solar_path` | `"transit"` | Controls how the sun/moon path diagram is aligned. `transit` aligns the sun and moon curve so the apex is always in the center. `now` aligns the sun and moon to the center at all times. `off` turns off all alignment. |
@@ -31,6 +32,7 @@ Restart WeeWX after changing options, then wait for an archive interval or run `
 | `beaufort_category_gusts` | `0` | Use wind gust speed for the Beaufort category. `beaufort_category` must also be enabled. |
 | `wind_compass_marker` | `""` | Wind compass marker style. Set to `triangle` or `windbarb`, which adds notches to the indicator based on wind speed. Empty uses the default marker. |
 | `wind_compass_source` | `""` | Wind speed source for wind-barb markers. Use `windSpeed` or `windGust`; empty uses the default. |
+| `unit_switching` | `0` | Set to `1` to add a visitor Units selector to the Appearance menu. Choices are Default, US Customary, UK, Metric, Scandinavia, Canada, and Nautical. The browser saves the choice in local storage and updates supported observations, records, forecasts, charts, and MQTT values without reloading. NOAA reports and unknown custom unit types keep their generated units. |
 | `back_to_top_button_enabled` | `0` | Show a floating back-to-top button on all pages. |
 | `back_to_top_button_position` | `0` | Button position. `0` = right side, `1` = left side. |
 | `back_to_top_button_opacity` | `0.8` | Button opacity from `0.1` to `1.0`. |
@@ -63,6 +65,8 @@ Restart WeeWX after changing options, then wait for an archive interval or run `
 | `highcharts_thousands` | `"auto"` | Thousands separator for chart labels. `"auto"` uses the active locale. |
 
 The v2.0 chart config file is `charts.conf`. Legacy `graphs.conf` is still read with a warning, but should be renamed.
+
+The 2.1 series adds per-chart `zoom`/`zoom_range`, per-series `yAxis_plotLine_*` thresholds, gust-based `windRose` selection with `wind_obs`, and `${label_key}` text substitution. See [Charts](Charts) for syntax and examples.
 
 ## MQTT WebSockets Options
 
@@ -103,7 +107,7 @@ Forecasts are enabled by default in v2.0. The default provider is NWS, with Open
 | `forecast_provider` | `"nws"` | Provider. Exact values are `nws`, `open-meteo`, `xweather`, `aeris`, and `pirateweather`. Invalid values log a warning and fall back to `nws`. `aeris` is accepted as the Xweather compatibility value. |
 | `forecast_api_id` | `""` | Xweather client ID or Pirate Weather API key. Not needed for NWS or Open-Meteo. |
 | `forecast_api_secret` | `""` | Xweather client secret. Not needed for NWS, Open-Meteo, or Pirate Weather. |
-| `forecast_units` | `"us"` | Forecast units. Supported values are `us`, `si`, `ca`, and `uk2`. |
+| `forecast_units` | `"auto"` | Forecast units. `auto` maps WeeWX `[StdConvert] target_unit`: `US` to `us`, `METRIC` to `ca`, and `METRICWX` to `si`. Explicit `us`, `si`, `ca`, and `uk2` values are also supported. |
 | `forecast_interval_hours` | `24` | Initial forecast interval shown in the browser. Supported values are `0`, `1`, `3`, and `24`; `0` hides forecast periods. |
 | `nws_station_id` | `""` | Optional NWS observation station override, such as `KBOS`. |
 | `forecast_lang` | `"en"` | Forecast language when supported by the provider. |
@@ -148,7 +152,7 @@ Related label options live under `[[[Labels]]][[[[Generic]]]]`: `twitter_owner`,
 | Name | Default | Description |
 | ---- | ------- | ----------- |
 | `pi_kiosk_bold` | `"false"` | Make the `/pi` page text bold for small displays. |
-| `pi_theme` | `"auto"` | Theme for the `/pi` page: `light`, `dark`, or `auto`. |
+| `pi_theme` | `"auto"` | Theme for the `/pi` page: `light`, `dark`, `auto`, or `sun`. |
 | `radar_html_kiosk` | `""` | Kiosk-specific radar URL or embed HTML. Leave blank to use the homepage radar. |
 | `radar_width_kiosk` | `490` | Kiosk radar width. |
 | `radar_height_kiosk` | `362` | Kiosk radar height. |
@@ -156,7 +160,7 @@ Related label options live under `[[[Labels]]][[[[Generic]]]]`: `twitter_owner`,
 | `mqtt_websockets_port_kiosk` | `""` | Kiosk MQTT WebSocket port override. |
 | `mqtt_websockets_ssl_kiosk` | `""` | Kiosk MQTT SSL/TLS override. |
 | `forecast_interval_hours_kiosk` | `24` | Initial forecast interval shown on the kiosk page. |
-| `aqi_enabled_kiosk` | `0` | Enable AQI on the kiosk page. If disabled, the kiosk shows inside temperature and humidity when available. |
+| `aqi_enabled_kiosk` | `0` | Enable AQI on the kiosk page. Uses the same `aqi_source` selection as the main page. If disabled, the kiosk shows inside temperature and humidity when available. |
 
 ## Dev and Debug Options
 
@@ -177,8 +181,14 @@ Labels live under `[[[Labels]]][[[[Generic]]]]`, not under `[[[Extras]]]`. Copy 
 | `records_page_header` | `"Weather Observation Records"` | Header text on the Records page. |
 | `about_page_header` | `"About This Weather Station"` | Header text on the About page. |
 | `powered_by` | `"Observations are powered by a Personal Weather Station"` | Text below the page header. |
+| `appearance_heading` | `"Appearance"` | Heading and accessible label for the display Settings menu. |
+| `theme_light` | `"Light"` | Light-mode button label. |
+| `theme_dark` | `"Dark"` | Dark-mode button label. |
+| `theme_auto` | `"Auto"` | Automatic-mode button label. `theme = sun` also uses this visible label. |
 | `footer_copyright_text` | `"My Weather Website"` | Text shown after the year in the footer copyright. |
 | `footer_disclaimer_text` | `"Never make important decisions from this website."` | Footer disclaimer text. |
 | `charts_page_all_button` | `"All"` | Charts page All button label. |
 
-`skin.conf` includes many additional labels for observation names, forecast codes, alerts, AQI categories, almanac text, record snapshots, and MQTT status messages. Use [Translation and Localization](Translation-and-Localization) for the override pattern.
+The 2.1 series also adds labels for the chart range selector, the Records page Today/average-temperature/sunshine fields, and `ETTotal`, `rainTotal`, `rainDurTotal`, `hailDurTotal`, `sunshineDurTotal`, `lightning_strike_count`, and `lightning_distance`.
+
+Highcharts export and context-menu strings live under `[Texts][[Highcharts]]`, including `contextButtonTitle`, `downloadCSV`, `downloadJPEG`, `downloadPDF`, `downloadPNG`, `downloadSVG`, `downloadXLS`, `exitFullscreen`, `hideData`, `printChart`, `viewData`, and `viewFullscreen`. Use [Translation and Localization](Translation-and-Localization) for both override patterns.

@@ -1,10 +1,10 @@
-Note: New Belchertown v2.0 requires WeeWX 5.0 or newer.
+Note: New Belchertown v2.0 and the 2.1 beta series require WeeWX 5.0 or newer.
 
 ## Installing New Belchertown skin
 
 0. Make a backup of your prior installation!!
 
-1. Download the New Belchertown v2.0 release archive you want to install from [GitHub releases](https://github.com/uajqq/weewx-belchertown-new/releases), or use a local clone while testing unreleased changes.
+1. Download the New Belchertown release archive you want to install from [GitHub releases](https://github.com/uajqq/weewx-belchertown-new/releases).
 
 2. Install the downloaded archive, an unpacked folder, or a local clone:
 

@@ -46,7 +46,7 @@ Named place strings are mainly for Xweather. Use coordinates for NWS and Open-Me
 | ---- | ------- | ----------- |
 | `forecast_enabled` | `1` | Enable or disable forecast generation. |
 | `forecast_provider` | `"nws"` | Exact supported values: `nws`, `open-meteo`, `xweather`, `aeris`, and `pirateweather`. Invalid values log a warning and fall back to `nws`. `aeris` is accepted as the Xweather compatibility value. |
-| `forecast_units` | `"us"` | Supported values: `us`, `si`, `ca`, and `uk2`. |
+| `forecast_units` | `"auto"` | `auto` maps WeeWX `[StdConvert] target_unit`: `US` to `us`, `METRIC` to `ca`, and `METRICWX` to `si`. Explicit `us`, `si`, `ca`, and `uk2` values are supported. |
 | `forecast_interval_hours` | `24` | Initial forecast interval shown in the browser. Supported values are `0`, `1`, `3`, and `24`; `0` hides forecast periods. |
 | `forecast_lang` | `"en"` | Forecast language when the provider supports it. |
 | `forecast_stale` | `3540` | Seconds before forecast data is refreshed. |
@@ -74,7 +74,18 @@ The fallback reads the whole country feed unless you add optional filters. Use t
 
 ## AQI and pollutants
 
-Set `aqi_enabled = 1` to show AQI. In v2.0, AQI can come from Xweather when Xweather is selected, or from the Open-Meteo air-quality fallback for other providers when coordinates are available.
+Set `aqi_enabled = 1` to show AQI. The default `aqi_scale = "auto"` selects the scale from alert/forecast location data and then the station timezone: U.S. AQI, European AQI, Canada AQHI, or UK DAQI. If no location-specific scale can be resolved, it falls back to U.S. AQI. The selected scale and the location signal used are logged at INFO level.
+
+For the U.S. and European scales, `aqi_source = "auto"` uses local archive observations first: `pm2_5_aqi` when available, then `pm2_5` converted to the selected scale. If no local AQI/PM2.5 value is available, the skin falls back to forecast-backed AQI. Canada AQHI and UK DAQI require their respective pollutant inputs, so they use forecast-backed pollutant data; `aqi_source = "local"` does not produce an AQI for those scales.
+
+For NWS and Open-Meteo forecast configurations, forecast-backed AQI comes from Open-Meteo air-quality data when coordinates are available. If you want to ignore local PM2.5 readings and always use Open-Meteo AQI, set:
+
+```
+aqi_enabled = 1
+aqi_source = "forecast"
+```
+
+Set `aqi_source = "local"` to require local archive AQI/PM2.5 and avoid provider AQI fallback.
 
 The chart system can also use forecast-backed pollutant observations when data is available:
 

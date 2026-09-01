@@ -1,5 +1,5 @@
 * Q: What version of WeeWX do I need?
-* A: New Belchertown v2.0 requires WeeWX 5.0 or newer.
+* A: New Belchertown v2.0+ requires WeeWX 5.0 or newer.
 ---
 * Q: What should the report section be called?
 * A: Use `[[new-belchertown]]` with `skin = new-belchertown`. The project display name is New Belchertown, and the installed skin directory/report skin name is `new-belchertown`.
@@ -19,8 +19,8 @@
 * Q: Can I still use Pirate Weather?
 * A: Yes. Set `forecast_provider = pirateweather` and put your Pirate Weather API key in `forecast_api_id`. See [Pirate Weather](Pirate-Weather).
 ---
-* Q: Where does AQI come from?
-* A: AQI can come from Xweather when Xweather is selected, from Open-Meteo air-quality fallback data when coordinates are available, or from your own database if you store AQI observations. Enable display with `aqi_enabled = 1`.
+* Q: Where does AQI come from, and how is its scale selected?
+* A: Enable display with `aqi_enabled = 1`. The default `aqi_scale = "auto"` resolves U.S., European, Canada, or UK AQI from the configured alert/forecast location and then the station timezone, with U.S. AQI as the fallback. The resolved scale and location signal are logged at INFO level. For U.S. and European scales, `aqi_source = "auto"` uses local archive `pm2_5_aqi` or `pm2_5` first, then falls back to Xweather or Open-Meteo AQI when the selected forecast provider supports it. Canada and UK scales use forecast pollutants. Use `aqi_source = "forecast"` to ignore local PM2.5 readings, or `aqi_source = "local"` to require local archive AQI/PM2.5 where supported.
 ---
 * Q: Do I have to use MQTT?
 * A: No. Without MQTT, WeeWX still generates the website on each archive interval. MQTT adds live browser updates without reloading the page.
@@ -38,7 +38,7 @@
 * A: On standard pages with MQTT WebSockets enabled, click the info button beside the last-updated status. It shows the live update status, displayed time, exact time, and latest MQTT packet fields.
 ---
 * Q: My units are wrong in an MQTT-enabled field.
-* A: Configure the MQTT extension to publish the units you want. For example, if MQTT publishes rain in centimeters but you want millimeters, use a `weewx-mqtt` input override:
+* A: The 2.1 skin can convert conventional raw MQTT fields when their source units are clear. Publish unit metadata or suffixed fields such as `_C`, `_mps`, `_mbar`, and `_mm`. Enable `unit_switching = 1` if visitors should choose units. For custom payload names, you can still configure `weewx-mqtt` to publish the desired unit; for example:
 ```
 [[MQTT]]
         [[[inputs]]]
@@ -66,10 +66,16 @@
 * A: Charts can take a few extra seconds to generate, so automatic chart updates wait before loading new data.
 ---
 * Q: Do the charts on the Charts page update automatically with MQTT?
-* A: No, only the front page is automatically updated. Other pages need to be refreshed to see newly generated information.
+* A: MQTT archive packets still schedule the homepage chart refresh. In 2.1, any rendered chart group also fetches fresh JSON when its page regains focus, becomes visible, is restored from browser history, or returns online. Resume refreshes are rate-limited to once per minute.
 ---
 * Q: Why does the skin take a while to generate sometimes?
-* A: Chart generation reads archive data for the configured chart groups. Large databases, all-time charts, high chart counts, and slower systems can take longer.
+* A: Chart generation reads archive data for the configured chart groups. Large databases, all-time charts, high chart counts, and slower systems can take longer. The 2.1 series caches shared records/SQL results once per report run, which improves multi-page generation on very large databases. Use the chart-group `generate` option to regenerate expensive long-range charts less often.
+---
+* Q: What happened to `theme_toggle_enabled`?
+* A: It was removed in 2.1. The navigation now always includes an Appearance menu with Auto, Light, and Dark choices. Use `theme = sun` if the site's automatic default should always follow sunrise/sunset instead of the browser color preference.
+---
+* Q: How do I enable visitor unit switching?
+* A: Set `unit_switching = 1` under `[[[Extras]]]`. The Appearance menu then offers Default, US Customary, UK, Metric, Scandinavia, Canada, and Nautical. The choice is stored in the visitor's browser and does not alter the database or NOAA text reports.
 ---
 * Q: How can I tell if the skin downloaded new forecast, current-condition, AQI, or earthquake data?
 * A: Check your system log. New Belchertown logs successful downloads and errors from forecast, current-condition, AQI, and earthquake refreshes.

@@ -10,3 +10,13 @@ You can also customize the radar area with `skins/new-belchertown/index_radar.in
 Visual reference:
 
 ![New Belchertown Skin Custom Content](https://user-images.githubusercontent.com/3484775/49245323-fba5be00-f3df-11e8-982e-dc6363e9f1d1.png)
+
+## Custom navigation menu
+
+The 2.1 series uses one optional menu include for both desktop navigation and the mobile offcanvas drawer:
+
+1. Copy `skins/new-belchertown/nav-menu-custom.inc.example` to `skins/new-belchertown/nav-menu-custom.inc`.
+2. Edit only `nav-menu-custom.inc`. Reorder or remove the supplied list items, or add flat items and dropdowns using the examples in the file.
+3. Run `weectl report run` or wait for the next archive interval.
+
+Upgrades do not overwrite `nav-menu-custom.inc`. The menu uses Bootstrap 5 markup; customized Bootstrap 3 attributes such as `data-toggle` and `data-target` need their `data-bs-*` equivalents.

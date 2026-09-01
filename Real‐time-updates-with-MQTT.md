@@ -25,6 +25,8 @@ Your WeeWX server **publishes** weather data to the broker with the [weewx-mqtt]
 
 With `weewx-mqtt` installed, each WeeWX LOOP packet can update the website in real time. When an ARCHIVE record is published, New Belchertown can refresh forecast data, earthquake data, and charts automatically.
 
+In the 2.1 series, an ARCHIVE packet schedules three independent refresh paths: generated `weewx_data.json` after 10 seconds, forecast/current-condition data after 10 seconds, and homepage charts after 30 seconds. The main-data refresh verifies that the JSON timestamp is at least as new as the archive packet and retries stale or failed responses. Returning to a previously hidden MQTT tab also requests fresh generated data immediately.
+
 A sample `weewx-mqtt` configuration is below. These settings belong to the `weewx-mqtt` extension, not New Belchertown `[Extras]`. Update them for your broker and unit preferences.
 
 ```
@@ -51,6 +53,8 @@ On standard pages, New Belchertown disconnects live updates after `disconnect_li
 The `/pi` and `kiosk.html` pages are display pages and do not use the visitor timeout.
 
 If no MQTT message is received for `last_updated_alert_threshold` seconds, the browser marks the connection as lost and shows a continue button. Clicking the button reconnects. The status line also includes an info button on standard pages; it opens live update details, including the displayed time, exact time, status, and latest MQTT packet fields.
+
+When `unit_switching = 1`, MQTT values are converted to the visitor's selected unit system. With switching disabled, the 2.1 browser code still normalizes raw MQTT values back to the report's configured display units. Publish unit metadata or conventional suffixed fields such as `_C`, `_mps`, `_mbar`, and `_mm` so the source unit is unambiguous.
 
 ### MQTT Brokers
 

@@ -44,10 +44,13 @@ Xweather can return all units in one API call, but New Belchertown still needs t
 
 Available values:
 
+* `auto`: follow WeeWX `[StdConvert] target_unit` (`US` → `us`, `METRIC` → `ca`, `METRICWX` → `si`)
 * `us`: Imperial units
 * `ca`: same as `si`, except wind speed and wind gust are kilometers per hour
 * `uk2`: same as `si`, except visibility is miles, and wind speed and wind gust are miles per hour
 * `si`: SI units
+
+`auto` is the 2.1 default. Set an explicit value when forecast units should differ from the WeeWX target unit system.
 
 SI units are:
 
@@ -58,10 +61,13 @@ SI units are:
 
 ## AQI
 
-With `forecast_provider = xweather` and `aqi_enabled = 1`, New Belchertown uses the Xweather air-quality endpoint. AQI is read from the nearest reporting station Xweather returns. If Xweather has no nearby station, no AQI value may be available.
+With `forecast_provider = xweather` and `aqi_enabled = 1`, New Belchertown can use the Xweather air-quality endpoint. AQI is read from the nearest reporting station Xweather returns. If Xweather has no nearby station, no AQI value may be available.
+
+The default `aqi_source = "auto"` still prefers local archive `pm2_5_aqi` or `pm2_5` when those observations are available. To always show Xweather AQI instead of a local PM2.5 sensor, set `aqi_source = "forecast"`:
 
 ```
 aqi_enabled = 1
+aqi_source = "forecast"
 aqi_location_enabled = 1
 ```
 
