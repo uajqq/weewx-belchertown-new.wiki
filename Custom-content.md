@@ -20,3 +20,6 @@ The 2.1 series uses one optional menu include for both desktop navigation and th
 3. Run `weectl report run` or wait for the next archive interval.
 
 Upgrades do not overwrite `nav-menu-custom.inc`. The menu uses Bootstrap 5 markup; customized Bootstrap 3 attributes such as `data-toggle` and `data-target` need their `data-bs-*` equivalents.
+
+## Custom forecast page
+User @ManfredK1968 put together an example of a custom forecast page, for those that wish to compare multiple sources. You can find the discussion [here](https://github.com/uajqq/weewx-belchertown-new/discussions/185#discussioncomment-17181837).
