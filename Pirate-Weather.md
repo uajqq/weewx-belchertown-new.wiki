@@ -1,6 +1,6 @@
 # Pirate Weather
 
-[Pirate Weather](https://pirateweather.net/) is an optional forecast provider. A basic New Belchertown v2.0 install does not require it because the default forecast provider is NWS with Open-Meteo fallback.
+[Pirate Weather](https://pirateweather.net/) is an optional forecast provider. A basic New Belchertown install does not require it because the default forecast provider is NWS with Open-Meteo fallback.
 
 Use Pirate Weather if you prefer its forecast data or if it is a better fit for your location.
 
@@ -25,12 +25,17 @@ forecast_lang = en
 forecast_stale = 3540
 ```
 
-`auto` is the 2.1 default and follows WeeWX `[StdConvert] target_unit`. Explicit supported values are `us`, `si`, `ca`, and `uk2`.
+`auto` is the default and follows WeeWX `[StdConvert] target_unit`. Explicit supported values are `us`, `si`, `ca`, and `uk2`.
 
 ## AQI
 
-Pirate Weather does not provide New Belchertown-compatible AQI directly. With `aqi_enabled = 1`, the default `aqi_source = "auto"` can still show local archive `pm2_5_aqi` or `pm2_5` when those observations are available.
+Keep `forecast_provider = pirateweather` for weather forecasts. With `aqi_enabled = 1` and the default `aqi_source = auto`, the skin tries fresh local readings first and falls back to Open-Meteo air quality at the forecast coordinates.
 
-If you want forecast-backed AQI instead of local PM2.5, use an AQI-capable forecast provider such as NWS/Open-Meteo or Xweather and set `aqi_source = "forecast"`.
+To always use Open-Meteo for AQI, add these settings to the same `[[[Extras]]]` section as your Pirate Weather API key.
+
+```ini
+aqi_enabled = 1
+aqi_source = forecast
+```
 
 For NWS/Open-Meteo defaults and AQI details, see [Default Forecasts (NWS and Open-Meteo)](Default-Forecasts-%28NWS-and-Open-Meteo%29).

@@ -13,7 +13,7 @@ Visual reference:
 
 ## Custom navigation menu
 
-The 2.1 series uses one optional menu include for both desktop navigation and the mobile offcanvas drawer:
+The desktop navigation and mobile drawer share one optional menu file.
 
 1. Copy `skins/new-belchertown/nav-menu-custom.inc.example` to `skins/new-belchertown/nav-menu-custom.inc`.
 2. Edit only `nav-menu-custom.inc`. Reorder or remove the supplied list items, or add flat items and dropdowns using the examples in the file.

@@ -22,9 +22,10 @@ Restart WeeWX after changing options, then wait for an archive interval or run `
 | Name | Default | Description |
 | ---- | ------- | ----------- |
 | `station_observations` | `"barometer", "dewpoint", "outHumidity", "rainWithRainRate"` | Observations displayed in the station information area. Add, remove, or reorder values. Values normally match WeeWX observation names. New Belchertown also supports special values such as `rainWithRainRate`, `aqi`, `visibility`, and `cloud_cover` when their data is available. You can specify a data binding with `leafTemp2(data_binding=sdr_binding)`. |
-| `aqi_enabled` | `0` | Enable AQI display. AQI can come from local archive observations, Xweather, or Open-Meteo air-quality data depending on `aqi_source`, `aqi_scale`, and `forecast_provider`. |
-| `aqi_source` | `"auto"` | AQI source selection. For the U.S. and European scales, `auto` uses local `pm2_5_aqi` or `pm2_5` first, then falls back to the configured forecast AQI provider. `local` only uses local archive AQI/PM2.5. `forecast` ignores local AQI/PM2.5 and only uses Xweather or Open-Meteo AQI. Canada and UK scales use forecast pollutant data because local `pm2_5_aqi` is a U.S.-scale observation. |
-| `aqi_scale` | `"auto"` | AQI scale: `auto`, `us`, `european`, `canada`, or `uk`. `auto` reuses the configured alert country/geocode first, then a `forecast_place` country suffix (`CA`, `GB`, or `UK`), then the station IANA timezone. It falls back to `us` when no location-specific scale can be resolved. |
+| `aqi_enabled` | `0` | Show the homepage AQI badge. AQI can still be requested by the kiosk or an `aqi` station observation. AQI works with `forecast_enabled = 0`. |
+| `aqi_source` | `"auto"` | `auto` tries fresh local readings first, then the provider. `local` uses sensors only. `forecast` uses Xweather for Xweather forecasts and Open-Meteo for NWS, Open-Meteo or Pirate Weather. |
+| `aqi_scale` | `"auto"` | `auto` checks the alert country or geocode, forecast location and time zone, falling back to `us`. Choose `us`, `european`, `uk` or `canada` to override it. See [local sensor requirements](Default-Forecasts-%28NWS-and-Open-Meteo%29#choosing-a-scale). |
+| `aqi_local_max_age` | `7200` | Maximum age of a local air quality reading in seconds. The default is two hours. Set `0` to disable the age check. |
 | `aqi_location_enabled` | `0` | Show the AQI reporting location under the AQI value when the provider includes one. |
 | `almanac_extras` | `1` | Show extra sun, moon, and almanac details when available. Detailed celestial timings require PyEphem/Skyfield support from the WeeWX environment. |
 | `align_solar_path` | `"transit"` | Controls how the sun/moon path diagram is aligned. `transit` aligns the sun and moon curve so the apex is always in the center. `now` aligns the sun and moon to the center at all times. `off` turns off all alignment. |
@@ -64,9 +65,9 @@ Restart WeeWX after changing options, then wait for an archive interval or run `
 | `highcharts_decimal` | `"auto"` | Decimal separator for chart labels. `"auto"` uses the active locale. |
 | `highcharts_thousands` | `"auto"` | Thousands separator for chart labels. `"auto"` uses the active locale. |
 
-The v2.0 chart config file is `charts.conf`. Legacy `graphs.conf` is still read with a warning, but should be renamed.
+The chart config file is `charts.conf`. Legacy `graphs.conf` is still read with a warning, but should be renamed.
 
-The 2.1 series adds per-chart `zoom`/`zoom_range`, per-series `yAxis_plotLine_*` thresholds, gust-based `windRose` selection with `wind_obs`, and `${label_key}` text substitution. See [Charts](Charts) for syntax and examples.
+Charts support per-chart `zoom`/`zoom_range`, per-series `yAxis_plotLine_*` thresholds, gust-based `windRose` selection with `wind_obs`, and `${label_key}` text substitution. See [Charts](Charts) for syntax and examples.
 
 ## MQTT WebSockets Options
 
@@ -99,7 +100,7 @@ The 2.1 series adds per-chart `zoom`/`zoom_range`, per-series `yAxis_plotLine_*`
 
 ## Forecast Options
 
-Forecasts are enabled by default in v2.0. The default provider is NWS, with Open-Meteo fallback. See [Default Forecasts (NWS and Open-Meteo)](Default-Forecasts-%28NWS-and-Open-Meteo%29).
+Forecasts are enabled by default. The default provider is NWS, with Open-Meteo fallback. See [Default Forecasts (NWS and Open-Meteo)](Default-Forecasts-%28NWS-and-Open-Meteo%29).
 
 | Name | Default | Description |
 | ---- | ------- | ----------- |
@@ -110,7 +111,7 @@ Forecasts are enabled by default in v2.0. The default provider is NWS, with Open
 | `forecast_units` | `"auto"` | Forecast units. `auto` maps WeeWX `[StdConvert] target_unit`: `US` to `us`, `METRIC` to `ca`, and `METRICWX` to `si`. Explicit `us`, `si`, `ca`, and `uk2` values are also supported. |
 | `forecast_interval_hours` | `24` | Initial forecast interval shown in the browser. Supported values are `0`, `1`, `3`, and `24`; `0` hides forecast periods. |
 | `nws_station_id` | `""` | Optional NWS observation station override, such as `KBOS`. |
-| `forecast_lang` | `"en"` | Forecast language when supported by the provider. |
+| `forecast_lang` | `"en"` | Forecast language for providers that support it. Open-Meteo descriptions use the report language and skin labels. |
 | `forecast_stale` | `3540` | Seconds before forecast data is refreshed. |
 | `current_conditions_stale` | `3540` | Seconds before current-condition data is refreshed. |
 | `forecast_aeris_use_metar` | `1` | Xweather only. Use METAR observations from airports/permanent stations. Set to `0` to use local personal weather stations. |
@@ -119,7 +120,7 @@ Forecasts are enabled by default in v2.0. The default provider is NWS, with Open
 | `forecast_show_daily_forecast_link` | `0` | Show a link beneath each forecast day to an external detailed forecast. |
 | `forecast_daily_forecast_link` | `""` | External detailed forecast URL. `YYYY`, `MM`, and `DD` are replaced for each forecast day. |
 | `forecast_show_humidity_dewpoint` | `0` | `0` disables the extra line, `1` shows humidity, and `2` shows dew point when data is available. |
-| `forecast_place` | `""` | Forecast location override. For NWS and Open-Meteo use `latitude,longitude`. Xweather also supports its provider-specific place strings. |
+| `forecast_place` | `""` | Forecast location override. For NWS and Open-Meteo use `latitude,longitude`. Xweather also supports place names and PWS IDs. For a `PWS_` ID, AQI uses the station coordinates. |
 | `current_conditions` | `"obs"` | Xweather current-condition source. Use `obs`, `conds`, or `obs-on-fail-conds`. |
 | `current_conditions_timestamp_enabled` | `0` | Show the current observation timestamp. |
 
@@ -134,6 +135,9 @@ Advanced MeteoAlarm override/filter options are supported but are not needed for
 | `earthquake_stale` | `10740` | Seconds before earthquake data is refreshed. The default is just under 3 hours. |
 | `earthquake_server` | `USGS` | Source. Supported values are `USGS`, `GeoNet`, and `EMSC`. `ReNaSS` is no longer supported and is automatically mapped to `EMSC`. |
 | `earthquake_minmag` | `2` | Minimum earthquake magnitude to display. |
+| `earthquake_max_latitude` | Unset | GeoNet only. Exclude events north of this latitude in decimal degrees. Omit it to allow all latitudes. |
+
+GeoNet returns recent New Zealand earthquakes. The skin skips retracted events and shows the newest one that meets all filters. For example, `earthquake_max_latitude = -40` includes events at 40°S and farther south, within the configured radius and magnitude limits.
 
 ## Social Options
 
@@ -189,6 +193,6 @@ Labels live under `[[[Labels]]][[[[Generic]]]]`, not under `[[[Extras]]]`. Copy 
 | `footer_disclaimer_text` | `"Never make important decisions from this website."` | Footer disclaimer text. |
 | `charts_page_all_button` | `"All"` | Charts page All button label. |
 
-The 2.1 series also adds labels for the chart range selector, the Records page Today/average-temperature/sunshine fields, and `ETTotal`, `rainTotal`, `rainDurTotal`, `hailDurTotal`, `sunshineDurTotal`, `lightning_strike_count`, and `lightning_distance`.
+You can also customize labels for the chart range selector, the Records page Today/average-temperature/sunshine fields, and `ETTotal`, `rainTotal`, `rainDurTotal`, `hailDurTotal`, `sunshineDurTotal`, `lightning_strike_count`, and `lightning_distance`.
 
 Highcharts export and context-menu strings live under `[Texts][[Highcharts]]`, including `contextButtonTitle`, `downloadCSV`, `downloadJPEG`, `downloadPDF`, `downloadPNG`, `downloadSVG`, `downloadXLS`, `exitFullscreen`, `hideData`, `printChart`, `viewData`, and `viewFullscreen`. Use [Translation and Localization](Translation-and-Localization) for both override patterns.

@@ -146,7 +146,7 @@ The basic structure looks like this:
             color = "#7cb5ec"
 ```
 
-The v2.0 configuration file is `charts.conf`. Legacy `graphs.conf` is read with a warning and should be renamed.
+The configuration file is `charts.conf`. Legacy `graphs.conf` is read with a warning and should be renamed.
 
 The syntax of the stanzas within `charts.conf` file **_must_** be carefully followed. If the charts fail to load, check the syntax for errors and revert any errors.
 
@@ -269,7 +269,7 @@ Here's an example on each way to use it:
 
 ### Localized labels in `charts.conf`
 
-In the 2.1 series, chart-facing text can reference the active `[Labels][Generic]` dictionary with `${label_key}`. This allows one `charts.conf` to use the language selected for each report, useful for those who run two different versions of the site. The brackets are included to distinguish the syntax from Cheetah tags. Use `$$` for a literal dollar sign.
+Chart-facing text can reference the active `[Labels][Generic]` dictionary with `${label_key}`. This allows one `charts.conf` to use the language selected for each report, useful for those who run two different versions of the site. The brackets are included to distinguish the syntax from Cheetah tags. Use `$$` for a literal dollar sign.
 
 ```
 [day]
@@ -749,7 +749,7 @@ And here is an example of `yAxis_tickInterval = 0.1`
 
 ### yAxis plotLine options
 
-The 2.1 series can draw up to 20 fixed horizontal reference lines on the y-axis used by a series. The unnumbered keys define line 1; insert the line number before the final suffix for later lines, such as `yAxis_plotLine2_value` and `yAxis_plotLine2_color`.
+The skin can draw up to 20 fixed horizontal reference lines on the y-axis used by a series. The unnumbered keys define line 1. Insert the line number before the final suffix for later lines, such as `yAxis_plotLine2_value` and `yAxis_plotLine2_color`.
 
 | Option | Required | Description |
 | ------ | -------- | ----------- |
@@ -813,7 +813,7 @@ The zIndex allows you to bring chart points to the front or back of other points
 
 Exporting enables the menu on the chart to allow exporting the chart as an image, pdf or make it printable. This will allow any visitor to your site to save the chart as an image, pdf, etc.
 
-The 2.1 export/context menu is localizable under `[Texts][[Highcharts]]`; see [Translation and Localization](Translation-and-Localization#localizing-charts).
+To translate the export and context menus, use `[Texts][[Highcharts]]`. See [Translation and Localization](Translation-and-Localization#localizing-charts).
 
 ### zoom and zoom_range
 
@@ -854,7 +854,7 @@ This setting allows you to enable or disable the legend on the chart. This optio
 
 - Example config: `tooltip_date_format = "dddd LL"`
 
-Charts use tooltips to show values on hover. Date and time formatting is automatic by default and follows your locale. Use `tooltip_date_format` to override that format. The 2.1 series uses [Day.js format strings](https://day.js.org/docs/en/display/format), which are compatible with the Moment-style tokens used by earlier versions.
+Charts use tooltips to show values on hover. Date and time formatting is automatic by default and follows your locale. Use `tooltip_date_format` to override that format. The skin uses [Day.js format strings](https://day.js.org/docs/en/display/format), which are compatible with the Moment-style tokens used by earlier versions.
 
 In the example above, `dddd LL` returns a value such as `Friday May 31 2019` for a United States English locale. `LL` is locale-aware.
 
@@ -879,7 +879,7 @@ Please share any unique charts with the community!
 
 ### Tooltip date time formatting
 
-New Belchertown 2.1 uses Day.js with Moment-compatible format strings to display tooltip dates and times.
+New Belchertown uses Day.js with Moment-compatible format strings to display tooltip dates and times.
 
 Add `tooltip_date_format` to the chart group and define the format you want. `LLL` is locale-aware, so it adjusts month and day order for the selected locale. To avoid locale-aware formatting, use explicit tokens such as `DD/MM`.
 
@@ -1042,7 +1042,7 @@ To create the wind rose, use this in your charts.conf:
     [[[windRose]]]
 ```
 
-By default the rose uses `windSpeed` and `windDir`. In the 2.1 series, set `wind_obs = windGust` to group gust speeds by `windGustDir` instead:
+By default the rose uses `windSpeed` and `windDir`. Set `wind_obs = windGust` to group gust speeds by `windGustDir` instead:
 
 ```
 [[gustRose]]
@@ -1197,9 +1197,11 @@ Use the `time_length`, `aggregate_type`, and `aggregate_interval` options togeth
 
 #### AQI chart
 
-If you have AQI data in your database, or if `aqi_enabled = 1` and forecast-backed AQI data is available, you can configure a gauge chart that displays current AQI. Xweather can provide AQI directly. v2.0 can also use Open-Meteo air-quality fallback data for NWS, Open-Meteo, and Pirate Weather configurations when coordinates are available.
+The `aqi` gauge uses WeeWX data when available. If the archive lookup fails or returns no usable readings, the chart can use a single current reading from `current_conditions.json` or `forecast.json`. This fallback supplies a current value only. A historical chart needs archived readings.
 
-The categories use default US-EPA labels in American English: "good", "moderate", "unhealthy for some", "unhealthy", "very unhealthy", and "hazardous". You can update those labels in `weewx.conf` or `skin.conf`; see [Translating the Skin](Translation-and-Localization#translating-the-skin).
+For provider data, enable forecasts and AQI. NWS, Open-Meteo and Pirate Weather use Open-Meteo air quality. Xweather supplies its own data. The standalone `aqi.json` cache used when forecasts are off does not feed this chart. See [AQI and pollutants](Default-Forecasts-%28NWS-and-Open-Meteo%29#aqi-and-pollutants).
+
+This example uses fixed U.S. AQI breakpoints. If you use a different scale, adjust the color positions and axis limits to match it. You can [translate category labels](Translation-and-Localization#translating-the-skin) in `weewx.conf`.
 
 The special `aqiChart` observation has been removed as of v1.8. Use the standard gauge chart with the `aqi` observation instead, as shown below:
 
@@ -1229,7 +1231,7 @@ The special `aqiChart` observation has been removed as of v1.8. Use the standard
 
 ![AQI gauge chart example](https://user-images.githubusercontent.com/46248396/103173801-70e85500-482b-11eb-8382-27ec7a16d989.jpeg)
 
-With this config, the color of the chart changes to match the US-EPA AQI category standards: green for healthy, up through dark maroon for hazardous. The colors have been adjusted a little bit to match the skin colors better.
+The gauge changes color as the AQI crosses each configured threshold.
 
 #### Stacked Column Chart
 
@@ -1823,11 +1825,11 @@ Setting the yAxis label is easy! Just see one of the examples above.
 
 ## Tips
 
-- In the 2.1 series, rendered chart groups request fresh JSON when the page becomes visible, regains focus, is restored from browser history, or comes back online. Resume refreshes are limited to once per minute. MQTT archive packets continue to schedule a separate homepage chart refresh after generation has had time to finish.
+- Rendered chart groups request fresh JSON when the page becomes visible, regains focus, returns from browser history or comes back online. Resume refreshes are limited to once per minute. On MQTT pages, a newer WeeWX report also triggers a [homepage chart refresh](Real‐time-updates-with-MQTT#how-live-readings-and-reports-refresh).
 
 - Highstock client-side data grouping is disabled for normal-size charts so the browser preserves the archive resolution generated by New Belchertown. Hays charts retain their specialized grouping behavior.
 
-- If one observation is missing or invalid, 2.1 skips that chart, displays an unavailable placeholder, and continues rendering the remaining charts. Check the WeeWX and browser logs for the affected observation name.
+- If one observation is missing or invalid, the skin skips that chart, displays an unavailable placeholder, and continues rendering the remaining charts. Check the WeeWX and browser logs for the affected observation name.
 
 - **_Caution!_** The more charts you have, the slower things can become. This is especially true for charts defined beneath the `[year]` Chart Group (charts which are displayed on the Charts YEAR page), and especially when zooming is enabled. Charts are interactive and have to be generated from the database on every archive interval. This could result in large file sizes that are generated, and that your website visitors have to download. You're welcome to customize as many charts as you want, but be warned things could slow down if you do too much!
   The defaults in this skin have proven to be a good baseline for the number of charts and options without overwhelming your system.

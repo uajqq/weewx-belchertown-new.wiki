@@ -4,4 +4,4 @@ Create `custom.css` in the generated site directory for this report, usually the
 
 Keep custom CSS small and specific. If you are changing layout, test both light and dark mode and check the mobile view.
 
-The 2.1 series uses Bootstrap 5.3.3 and native Bootstrap color modes. Review older custom CSS for Bootstrap 3 selectors, and do not depend on the removed `new-belchertown-dark.min.css`. Dark-specific skin rules can continue to target `.dark`, while Bootstrap components also respond to `html[data-bs-theme="dark"]`.
+The skin uses Bootstrap 5.3.3 and native Bootstrap color modes. Review older custom CSS for Bootstrap 3 selectors, and do not depend on the removed `new-belchertown-dark.min.css`. Dark-specific skin rules can continue to target `.dark`, while Bootstrap components also respond to `html[data-bs-theme="dark"]`.

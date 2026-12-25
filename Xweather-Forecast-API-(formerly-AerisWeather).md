@@ -1,6 +1,6 @@
 # Xweather Forecast API (formerly AerisWeather)
 
-Xweather is an optional forecast provider for New Belchertown v2.0. A basic v2.0 install works without Xweather because forecasts default to NWS with Open-Meteo fallback. Use Xweather when you want Xweather current conditions, forecast data, icons, alerts, AQI, or Xweather static maps.
+Xweather is an optional forecast provider for New Belchertown. A basic install works without Xweather because forecasts default to NWS with Open-Meteo fallback. Use Xweather when you want Xweather current conditions, forecast data, icons, alerts, AQI, or Xweather static maps.
 
 **You must sign up to use Xweather.** New Belchertown does not provide Xweather credentials. Xweather's PWS Contributor plan provides API access when you share your personal weather station data with PWSWeather.com. Check Xweather's current terms and limits before relying on a specific quota.
 
@@ -22,7 +22,7 @@ Xweather is an optional forecast provider for New Belchertown v2.0. A basic v2.0
             forecast_api_secret = "your_xweather_client_secret"
 ```
 
-The legacy provider value `aeris` still works and uses Xweather, but `xweather` is the clearer v2.0 value.
+Use `forecast_provider = xweather` for new installations. The legacy value `aeris` also works.
 
 ## Current conditions source
 
@@ -50,7 +50,7 @@ Available values:
 * `uk2`: same as `si`, except visibility is miles, and wind speed and wind gust are miles per hour
 * `si`: SI units
 
-`auto` is the 2.1 default. Set an explicit value when forecast units should differ from the WeeWX target unit system.
+`auto` is the default. Set an explicit value when forecast units should differ from the WeeWX target unit system.
 
 SI units are:
 
@@ -63,7 +63,9 @@ SI units are:
 
 With `forecast_provider = xweather` and `aqi_enabled = 1`, New Belchertown can use the Xweather air-quality endpoint. AQI is read from the nearest reporting station Xweather returns. If Xweather has no nearby station, no AQI value may be available.
 
-The default `aqi_source = "auto"` still prefers local archive `pm2_5_aqi` or `pm2_5` when those observations are available. To always show Xweather AQI instead of a local PM2.5 sensor, set `aqi_source = "forecast"`:
+When `forecast_place` is a personal weather station ID beginning with `PWS_`, the forecast still uses that ID. The air quality request uses the latitude and longitude in `[Station]`. An empty `forecast_place` also uses the station coordinates.
+
+The default `aqi_source = auto` prefers [fresh local readings](Default-Forecasts-%28NWS-and-Open-Meteo%29#choosing-a-scale). To always request AQI from Xweather, use these settings.
 
 ```
 aqi_enabled = 1

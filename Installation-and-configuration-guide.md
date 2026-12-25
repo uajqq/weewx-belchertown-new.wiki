@@ -1,4 +1,4 @@
-Note: New Belchertown v2.0 and the 2.1 beta series require WeeWX 5.0 or newer.
+**New Belchertown requires WeeWX 5.0 or newer.**
 
 ## Installing New Belchertown skin
 
@@ -50,6 +50,12 @@ The installer normally creates or updates this for you. If you are configuring b
 
 Values in `weewx.conf` survive skin upgrades. Avoid editing `skins/new-belchertown/skin.conf` directly unless you are developing the skin itself.
 
+## Upgrading from 2.1 to 2.2
+
+If you use local air quality sensors, check how often they report. By default, the skin ignores readings older than two hours. Adjust `aqi_local_max_age` under `[[[Extras]]]` if your sensor reports less often. See [AQI settings](Default-Forecasts-%28NWS-and-Open-Meteo%29#choosing-a-scale).
+
+GeoNet users can optionally set a northern boundary for earthquake results. See [Earthquake options](Skin-options#earthquake-options).
+
 ## Upgrading from 1.x
 
 The installer will automatically upgrade your existing Belchertown installation. The old folder will still be there: `skins/Belchertown`. Make sure you copy over any custom files into the new folder, `skins/new-belchertown`. The most important file for most users to copy will be `charts.conf`. If you still have the old `graphs.conf`, copy that over and rename it. 
@@ -63,4 +69,4 @@ The installer can migrate several old option names during upgrade, but not all. 
 | `highcharts_homepage_graphgroup` | `highcharts_homepage_chartgroup` |
 | `graphs.conf` | `charts.conf` |
 
-Forecasts are enabled by default in v2.0. The default provider is `nws`, with Open-Meteo fallback, so a forecast API key is no longer required for a basic install. See [Default Forecasts (NWS and Open-Meteo)](Default-Forecasts-%28NWS-and-Open-Meteo%29).
+Forecasts are enabled by default. The default provider is `nws`, with Open-Meteo fallback, so a forecast API key is no longer required for a basic install. See [Default Forecasts (NWS and Open-Meteo)](Default-Forecasts-%28NWS-and-Open-Meteo%29).

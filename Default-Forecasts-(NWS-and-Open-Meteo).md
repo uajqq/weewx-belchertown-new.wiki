@@ -1,6 +1,6 @@
 # Default Forecasts (NWS and Open-Meteo)
 
-New Belchertown v2.0 enables forecasts by default. The default provider is `nws`, and no API key is required for a basic forecast.
+New Belchertown enables forecasts by default. The default provider is `nws`, and no API key is required for a basic forecast.
 
 For locations covered by the U.S. National Weather Service, the skin uses `api.weather.gov` for forecast, current observation, and alert data. If NWS data is unavailable for a report cycle, the skin falls back to Open-Meteo.
 
@@ -8,7 +8,7 @@ Open-Meteo can also be selected directly and does not require an API key. When O
 
 ## Minimal config
 
-These are the v2.0 defaults, so you only need to add them if you want the config to be explicit:
+The following settings are already active by default. To set them explicitly, use this section in `weewx.conf`.
 
 ```
 [StdReport]
@@ -28,6 +28,8 @@ Use Open-Meteo directly:
             forecast_provider = open-meteo
 ```
 
+Forecasts show a compass direction next to the wind speed when the provider supplies a wind bearing. Open-Meteo condition descriptions follow the [report language](Translation-and-Localization#translating-the-skin), including when Open-Meteo fills in for NWS.
+
 ## Location
 
 By default, the forecast uses `[Station]` `latitude` and `longitude` from `weewx.conf`.
@@ -35,7 +37,7 @@ By default, the forecast uses `[Station]` `latitude` and `longitude` from `weewx
 For NWS and Open-Meteo, `forecast_place` can override the station coordinates when set to `latitude,longitude`:
 
 ```
-forecast_place = 42.223,-72.374
+forecast_place = "42.223,-72.374"
 ```
 
 Named place strings are mainly for Xweather. Use coordinates for NWS and Open-Meteo.
@@ -72,22 +74,56 @@ The fallback reads the whole country feed unless you add optional filters. Use t
 | `meteoalarm_area` | `""` | One or more area names to match. |
 | `meteoalarm_feed_url` | `""` | Full MeteoAlarm Atom feed URL. Overrides all country-derived feed selection. |
 
+The skin skips expired MeteoAlarm alerts when it reads the feed. An open page also removes alert badges when the provider’s expiration time passes.
+
 ## AQI and pollutants
 
-Set `aqi_enabled = 1` to show AQI. The default `aqi_scale = "auto"` selects the scale from alert/forecast location data and then the station timezone: U.S. AQI, European AQI, Canada AQHI, or UK DAQI. If no location-specific scale can be resolved, it falls back to U.S. AQI. The selected scale and the location signal used are logged at INFO level.
+Set `aqi_enabled = 1` under `[[[Extras]]]` to show the air quality index on the homepage. The kiosk has its own switch, `aqi_enabled_kiosk`. Adding `aqi` to `station_observations` also requests air quality data.
 
-For the U.S. and European scales, `aqi_source = "auto"` uses local archive observations first: `pm2_5_aqi` when available, then `pm2_5` converted to the selected scale. If no local AQI/PM2.5 value is available, the skin falls back to forecast-backed AQI. Canada AQHI and UK DAQI require their respective pollutant inputs, so they use forecast-backed pollutant data; `aqi_source = "local"` does not produce an AQI for those scales.
+### Choosing a source
 
-For NWS and Open-Meteo forecast configurations, forecast-backed AQI comes from Open-Meteo air-quality data when coordinates are available. If you want to ignore local PM2.5 readings and always use Open-Meteo AQI, set:
+| `aqi_source` | How the skin gets a reading |
+| --- | --- |
+| `auto` (default) | Try local sensors first. If the readings are stale, missing or insufficient for the selected scale, try the provider. |
+| `local` | Use only local readings. If the skin cannot calculate the index, the display has no value. |
+| `forecast` | Use only the provider, even when local readings are available. |
 
+For NWS, Open-Meteo and [Pirate Weather](Pirate-Weather#aqi), the skin requests air quality from Open-Meteo using the forecast coordinates. [Xweather](Xweather-Forecast-API-%28formerly-AerisWeather%29#aqi) uses its own air quality service.
+
+To show Open-Meteo AQI without displaying a weather forecast, use these settings in `weewx.conf`.
+
+```ini
+[StdReport]
+    [[new-belchertown]]
+        [[[Extras]]]
+            forecast_enabled = 0
+            forecast_provider = open-meteo
+            aqi_enabled = 1
+            aqi_source = forecast
 ```
-aqi_enabled = 1
-aqi_source = "forecast"
-```
 
-Set `aqi_source = "local"` to require local archive AQI/PM2.5 and avoid provider AQI fallback.
+With forecasts disabled, the skin caches provider readings in `json/aqi.json` and uses `forecast_stale` to decide when to refresh them.
 
-The chart system can also use forecast-backed pollutant observations when data is available:
+### Choosing a scale
+
+With `aqi_scale = auto`, the skin checks the MeteoAlarm country or geocode, then the country suffix in `forecast_place`, then the available location time zone. It can use the system time zone when no location time zone is available. The fallback is U.S. AQI. Open the AQI observation details to see the scale when available. The DEBUG log shows how the skin chose it.
+
+To override automatic selection, set `aqi_scale` to one of the values below.
+
+| `aqi_scale` | Index | Local readings needed |
+| --- | --- | --- |
+| `us` | U.S. AQI | A `pm2_5_aqi` value from a WeeWX XType such as `weewx-purple`, an archived AQI value, or PM2.5. The skin uses NowCast when enough hourly PM2.5 data is available. |
+| `european` | European AQI | PM2.5 |
+| `uk` | UK DAQI | PM2.5 |
+| `canada` | Canadian AQHI | PM2.5, ozone (`o3` or `ozone`) and nitrogen dioxide (`no2` or `nitrogen_dioxide`) |
+
+The skin discovers PM2.5 archive columns automatically, including names with suffixes. For Canadian AQHI, use matching suffixes on all three readings, for example `pm2_5_outdoor`, `o3_outdoor` and `no2_outdoor`. A U.S. `pm2_5_aqi` reading alone cannot supply the other scales.
+
+By default, local readings older than two hours are ignored. Set `aqi_local_max_age` in seconds to change that limit. For example, `aqi_local_max_age = 1800` accepts readings up to 30 minutes old. Set it to `0` to disable the age check.
+
+### Chart data
+
+When the forecast files contain air quality data, [charts](Charts#aqi-chart) can use a current reading for any of these observations.
 
 * `aqi`
 * `pm2_5`

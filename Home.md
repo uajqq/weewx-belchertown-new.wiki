@@ -1,8 +1,9 @@
 # New Belchertown Wiki
 
-New Belchertown is a WeeWX 5 skin based on the original Belchertown skin by [Pat O'Brien](https://github.com/poblabs).
+New Belchertown is a WeeWX 5 skin based on the original Belchertown skin by [Pat O'Brien](https://github.com/poblabs). The [original Belchertown project](https://github.com/poblabs/weewx-belchertown) is active again. New Belchertown receives occasional maintenance for users who prefer this interface.
 
 Start with the [Installation and configuration guide](Installation-and-configuration-guide), then review [Skin options](Skin-options). Values should normally be customized in `weewx.conf` so they survive skin upgrades.
+
 ## Common starting points
 
 | Task | Page |
@@ -10,6 +11,7 @@ Start with the [Installation and configuration guide](Installation-and-configura
 | Install or upgrade the skin | [Installation and configuration guide](Installation-and-configuration-guide) |
 | Put New Belchertown at the web root | [Setting New Belchertown as default skin](Setting-New-Belchertown-as-default-skin) |
 | Find supported options and defaults | [Skin options](Skin-options) |
+| Choose an air quality source and scale | [AQI and pollutants](Default-Forecasts-%28NWS-and-Open-Meteo%29#aqi-and-pollutants) |
 | Configure built-in forecasts | [Default Forecasts (NWS and Open-Meteo)](Default-Forecasts-%28NWS-and-Open-Meteo%29) |
 | Configure Xweather or Pirate Weather | [Xweather](Xweather-Forecast-API-%28formerly-AerisWeather%29), [Pirate Weather](Pirate-Weather) |
 | Configure charts | [Charts](Charts) |
